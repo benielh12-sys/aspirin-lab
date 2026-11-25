@@ -3,6 +3,7 @@
 An interactive 3D model of aspirin (acetylsalicylic acid, C₉H₈O₄) showing how its acetyl group transfers to Ser530 of cyclooxygenase. Built for a Grade 12 chemistry presentation.
 
 - **Explore**: rotate and zoom the molecule, click any atom or bond for details.
+- **Bonding**: hybridization (sp² and sp³ atoms, orbital lobes, lone pairs, bond angles), σ and π bonds, polarity (electronegativity, δ+ and δ−, bond and net dipoles) and hydrogen bonding between two aspirin molecules.
 - **Functional groups**: aromatic ring, carboxylic acid, ester and acetyl group.
 - **Acetyl transfer**: a five-stage animation of aspirin acetylating Ser530 (a simplified educational representation).
 - **Hand controls** (optional): webcam hand tracking with MediaPipe. Video is processed locally in the browser and is not uploaded.

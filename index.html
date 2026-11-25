@@ -148,7 +148,7 @@ button { font: inherit; color: inherit; }
 }
 
 .modes {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   padding: 4px; gap: 4px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
@@ -292,6 +292,56 @@ button { font: inherit; color: inherit; }
 .cap-chip { margin-left: auto; font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 999px; color: #ffd2a8; border: 1px solid rgba(255, 154, 60, 0.35); background: rgba(255, 154, 60, 0.08); }
 .cap-text { margin: 0; font-size: 17px; font-weight: 400; line-height: 1.45; letter-spacing: -0.01em; text-wrap: balance; }
 .cap-nav { display: flex; align-items: center; gap: 10px; }
+
+/* Bonding views: one card at the bottom explains the idea on screen. */
+#concept {
+  --c: var(--violet);
+  position: fixed; left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 32px));
+  padding: 16px 16px 14px 20px;
+  display: grid; gap: 12px;
+}
+#concept.off { transform: translate(-50%, 10px); }
+#concept .cap-stage { color: var(--c); }
+.con-visual { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.con-key {
+  --k: var(--violet);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 11px 6px 9px; border-radius: 10px;
+  font-size: 12.5px; color: #d6dbec;
+  background: color-mix(in srgb, var(--k) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k) 38%, transparent);
+}
+.con-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--k); box-shadow: 0 0 10px var(--k); flex: none; }
+.con-key b { font-weight: 600; color: color-mix(in srgb, var(--k) 55%, white); }
+.con-key.dash i { background: none; width: 16px; height: 0; border-top: 2px dashed var(--k); border-radius: 0; box-shadow: none; }
+.con-num { display: inline-flex; align-items: baseline; gap: 6px; padding-right: 10px; }
+.con-num b { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: var(--k); line-height: 1; }
+.con-num span { font-size: 12.5px; color: #cdd2e4; }
+.con-note { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.en-scale { flex-basis: 100%; height: 72px; }
+.en-scale svg { width: 100%; height: 100%; overflow: visible; }
+.con-dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
+.con-dots button { width: 26px; height: 18px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; align-items: center; }
+.con-dots button i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); transition: background 0.2s ease; }
+.con-dots button[aria-current="true"] i { background: var(--c); }
+
+/* Structure facts in the atom and bond card. */
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 12.5px; }
+.facts dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
+.facts dd { margin: 0; color: #dfe3f0; }
+.facts dd small { color: var(--muted); }
+.orbitals { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; }
+.ob { display: grid; justify-items: center; gap: 3px; }
+.ob span { width: 34px; height: 26px; display: grid; place-items: center; border-radius: 7px; font-size: 14px; letter-spacing: -0.12em; color: var(--fg); border: 1.5px solid #a58bff; background: rgba(165, 139, 255, 0.1); }
+.ob.lp span { border-color: var(--orange); background: rgba(255, 154, 60, 0.1); }
+.ob.p span { border-style: dashed; }
+.ob em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.ob-key { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.ob-key b { font-weight: 500; color: #c9b8ff; }
+.ob-key b.lp { color: #ffc285; }
 .dots { display: flex; gap: 6px; flex: 1; }
 .dots button { flex: 1; height: 18px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; align-items: center; }
 .dots button i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; position: relative; }
@@ -350,6 +400,8 @@ button { font: inherit; color: inherit; }
 .tag.on { opacity: 1; }
 .tag.big { font-size: 12px; font-weight: 500; padding: 6px 11px; border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 0 22px -8px var(--c); }
 .tag.plain { background: transparent; border-color: transparent; }
+.tag.mini { font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+.tag.charge { font-size: 15px; font-weight: 600; padding: 1px 7px; background: rgba(4, 6, 12, 0.6); }
 
 /* ---------- Hand tracking ---------- */
 #pip {
@@ -452,6 +504,7 @@ button { font: inherit; color: inherit; }
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .side-guide:hover { color: var(--fg); border-color: var(--line-hi); }
+body.has-info .side-guide { opacity: 0; pointer-events: none; }
 .side-guide svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .tutorial { background: rgba(2, 3, 8, 0.84); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -562,7 +615,9 @@ button { font: inherit; color: inherit; }
   .tool span.lbl { display: none; }
   .keys { display: none; }
   #info { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-  #caption { bottom: max(12px, env(safe-area-inset-bottom, 0px)); padding: 14px; }
+  #caption, #concept { bottom: max(12px, env(safe-area-inset-bottom, 0px)); padding: 14px; }
+  body.has-info #concept { display: none; }
+  .modes button { font-size: 9.5px; letter-spacing: 0.06em; }
   .cap-text { font-size: 15px; }
   .cap-chip { margin-left: 0; }
   #pip { width: 140px; top: calc(max(12px, env(safe-area-inset-top, 0px)) + 96px); right: 12px; bottom: auto; }
@@ -615,12 +670,19 @@ button { font: inherit; color: inherit; }
   <div class="notch-panel" id="notchPanel">
     <div class="modes" role="tablist" aria-label="Mode">
       <button type="button" role="tab" data-mode="explore" aria-selected="true">EXPLORE</button>
+      <button type="button" role="tab" data-mode="bonding" aria-selected="false">BONDING</button>
       <button type="button" role="tab" data-mode="groups" aria-selected="false">FUNCTIONAL GROUPS</button>
       <button type="button" role="tab" data-mode="transfer" aria-selected="false">ACETYL TRANSFER</button>
     </div>
 
     <div class="row" data-for="explore">
       <p class="row-note">Click any atom or bond to inspect it. <span class="mono">21 atoms · 9 C · 8 H · 4 O</span></p>
+    </div>
+    <div class="row" data-for="bonding" hidden>
+      <button class="chip" type="button" data-concept="hybrid" style="--c:#8b7bff" aria-pressed="true"><i></i>Hybridization</button>
+      <button class="chip" type="button" data-concept="sigma" style="--c:#ffa64d" aria-pressed="false"><i></i>σ and π bonds</button>
+      <button class="chip" type="button" data-concept="polar" style="--c:#ff4fd8" aria-pressed="false"><i></i>Polarity</button>
+      <button class="chip" type="button" data-concept="imf" style="--c:#46e0a2" aria-pressed="false"><i></i>Hydrogen bonding</button>
     </div>
     <div class="row" data-for="groups" hidden>
       <button class="chip" type="button" data-group="ring" style="--c:#8b7bff" aria-pressed="true"><i></i>Aromatic ring</button>
@@ -671,7 +733,7 @@ button { font: inherit; color: inherit; }
       </div>
     </div>
 
-    <p class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> modes · <kbd>Space</kbd> play/pause · <kbd>[</kbd><kbd>]</kbd> stage or group · <kbd>R</kbd> reset · <kbd>M</kbd> model · <kbd>H</kbd> hydrogens · <kbd>Esc</kbd> deselect</p>
+    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> modes · <kbd>Space</kbd> play/pause · <kbd>[</kbd><kbd>]</kbd> next step · <kbd>R</kbd> reset · <kbd>M</kbd> model · <kbd>H</kbd> hydrogens · <kbd>Esc</kbd> deselect</p>
   </div>
 </nav>
 
@@ -684,6 +746,8 @@ button { font: inherit; color: inherit; }
     <button class="icon-btn" type="button" id="infoClose" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <span class="pill" id="infoGroup"><i></i><span></span></span>
+  <dl class="facts" id="infoFacts"></dl>
+  <div id="infoOrbWrap" hidden><div class="info-label">Valence orbitals</div><div class="orbitals" id="infoOrbitals"></div><div class="ob-key"><b>Purple</b>: electron used in a bond · <b class="lp">orange</b>: lone pair</div></div>
   <div id="infoBondsWrap"><div class="info-label" id="infoBondsLabel">Bonds</div><ul class="bond-list" id="infoBonds"></ul></div>
   <p class="info-text" id="infoText"></p>
 </aside>
@@ -705,6 +769,20 @@ button { font: inherit; color: inherit; }
     <button class="icon-btn" type="button" id="capPrev" aria-label="Previous stage"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="dots" id="dots"></div>
     <button class="icon-btn" type="button" id="capNext" aria-label="Next stage"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<section class="card fade-card off" id="concept" aria-live="polite">
+  <div class="cap-top">
+    <span class="cap-stage" id="conStep">Bonding · 1 of 4</span>
+    <span class="cap-title" id="conTitle">Hybridization</span>
+  </div>
+  <p class="cap-text" id="conText"></p>
+  <div class="con-visual" id="conVisual"></div>
+  <div class="cap-nav">
+    <button class="icon-btn" type="button" id="conPrev" aria-label="Previous idea"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="con-dots" id="conDots"></div>
+    <button class="icon-btn" type="button" id="conNext" aria-label="Next idea"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -1583,6 +1661,7 @@ const state = {
   selected: null,
   hover: null,
   group: 'ring',
+  concept: 'hybrid',
   t: 0,
   playing: false,
   speed: 1,
@@ -1618,7 +1697,7 @@ function rotateBy(yaw, pitch) {
   ctrl.qT.premultiply(_q1).premultiply(_q2).normalize();
 }
 
-const cam = { target: V(), dist: 18, dir: V(0, 0.2, 1).normalize() };
+const cam = { target: V(), dist: 18, dir: V(0, 0.2, 1).normalize(), lift: 0 };
 
 // Spin around the line of sight, like turning a steering wheel.
 function spinBy(angle) {
@@ -1716,6 +1795,21 @@ function computeTargets(time) {
       setGlow(s.rec.a, 0.6, COL.select);
       setGlow(s.rec.b, 0.6, COL.select);
     }
+  } else if (mode === 'bonding') {
+    const c = state.concept;
+    for (const r of aspirinAtoms) {
+      if (c === 'hybrid') { const f = FACTS.get(r); if (f.hyb) setGlow(r, 0.3, COLB[f.hyb]); }
+      else if (c === 'polar') { const q = CHARGE.get(r); if (Math.abs(q) > 0.3) setGlow(r, 0.55 + 0.3 * Math.min(1, Math.abs(q) / 2), q < 0 ? COLB.neg : COLB.pos); }
+      else if (c === 'imf' && (r === A[8] || r === A[10])) setGlow(r, 1.1, COLB.hbond);
+    }
+    for (const b of aspirinBonds) {
+      if (c === 'sigma') { b.glowT = 0.5; b.gcT.copy(COLB.sigma); }
+      else if (c === 'polar' && POLAR.has(b)) { b.glowT = 0.9; b.gcT.copy(COLB.polar); }
+    }
+    const h = state.hover, s = state.selected;
+    if (h?.type === 'atom') setGlow(h.rec, 0.4, COL.hover);
+    if (s?.type === 'atom') setGlow(s.rec, 1.6, COL.select);
+    if (s?.type === 'bond') { s.rec.glowT = 1.8; s.rec.gcT.copy(COL.select); }
   } else if (mode === 'groups') {
     const g = GROUPS[state.group];
     const gc = new THREE.Color(g.color);
@@ -2108,6 +2202,507 @@ function updateEffects(time) {
 }
 
 /* ============================================================
+   Bonding views: hybridization, σ and π bonds, polarity and hydrogen bonding, shown on aspirin itself
+   ============================================================ */
+
+// Pauling electronegativities, and lone pairs on each element in neutral aspirin.
+const EN = { H: 2.2, C: 2.55, O: 3.44 };
+const LONE_PAIRS = { H: 0, C: 0, O: 2 };
+const neighbours = (r) => aspirinBonds.filter((b) => b.a === r || b.b === r).map((b) => (b.a === r ? b.b : b.a));
+
+// Hybridization from the electron-group count (bonded atoms + lone pairs), as in VSEPR: 3 groups → sp², 4 → sp³.
+const FACTS = new Map(aspirinAtoms.map((r) => {
+  if (r.el === 'H') return [r, { hyb: null, n: 1, lp: 0 }];
+  const n = neighbours(r).length, lp = LONE_PAIRS[r.el];
+  return [r, { hyb: n + lp === 4 ? 'sp3' : 'sp2', n, lp }];
+}));
+// Electronegativity difference: up to 0.45 non-polar covalent, up to 1.7 polar covalent, above that ionic.
+function bondPolarity(b) {
+  const d = Math.abs(EN[b.a.el] - EN[b.b.el]);
+  return { d, kind: d <= 0.45 ? 'non-polar covalent' : d <= 1.7 ? 'polar covalent' : 'ionic' };
+}
+const POLAR = new Set(aspirinBonds.filter((b) => bondPolarity(b).kind === 'polar covalent'));
+// Partial charge from polar bonds: the more electronegative end is δ−, the other δ+. Positive means δ+.
+const CHARGE = new Map(aspirinAtoms.map((r) => {
+  let q = 0;
+  for (const b of POLAR) if (b.a === r || b.b === r) q += (EN[(b.a === r ? b.b : b.a).el] - EN[r.el]) * (b.order === 2 ? 1.5 : 1);
+  return [r, q];
+}));
+const SIGMA_COUNT = aspirinBonds.length;
+const PI_COUNT = aspirinBonds.filter((b) => b.order === 2).length + aspirinBonds.filter((b) => b.order === 'ar').length / 2;
+
+const CONCEPT_ORDER = ['hybrid', 'sigma', 'polar', 'imf'];
+const CONCEPTS = {
+  hybrid: {
+    title: 'Hybridization', color: '#8b7bff',
+    text: 'Each atom mixes its s and p orbitals into hybrids that point at its bonds and lone pairs. Count the electron groups to get the shape.',
+  },
+  sigma: {
+    title: 'σ and π bonds', color: '#ffa64d',
+    text: 'Every bond is one σ bond: orbitals overlapping head-on. A double bond adds one π bond: parallel p orbitals overlapping above and below.',
+  },
+  polar: {
+    title: 'Polarity', color: '#ff4fd8',
+    text: 'Oxygen pulls shared electrons harder than carbon or hydrogen, so C–O and O–H bonds are polar. Their dipoles don’t cancel, so aspirin is a polar molecule.',
+  },
+  imf: {
+    title: 'Hydrogen bonding', color: '#46e0a2',
+    text: 'The O–H of one aspirin is attracted to the C=O of another. Aspirin molecules pair up like this in the solid, and the same polar groups let it hydrogen-bond with water.',
+  },
+};
+const HYB_COUNT = { sp2: 0, sp3: 0 };
+for (const f of FACTS.values()) if (f.hyb) HYB_COUNT[f.hyb]++;
+const EN_ROWS = [['C–C', 0], ['C–H', EN.C - EN.H], ['C–O', EN.O - EN.C], ['O–H', EN.O - EN.H]];
+function enScale() {
+  // Difference in electronegativity, 0 to 2.4, with the course's cut-offs at 0.45 and 1.7.
+  const x = (v) => 3 + (v / 2.4) * 94;
+  const mono = 'font-family="IBM Plex Mono, monospace"';
+  const marks = EN_ROWS.map(([name, d]) => {
+    const polar = d > 0.45;
+    return `<line x1="${x(d)}%" x2="${x(d)}%" y1="18" y2="30" stroke="${polar ? '#ff4fd8' : '#8d95ae'}" stroke-width="2"/>
+      <text x="${x(d)}%" y="12" text-anchor="middle" fill="${polar ? '#ffb3ef' : '#aab1c6'}" font-size="11" ${mono}>${name} ${d.toFixed(2)}</text>`;
+  }).join('');
+  return `<div class="en-scale"><svg aria-label="Electronegativity difference scale">
+    <rect x="${x(0)}%" y="30" width="${x(0.45) - x(0)}%" height="8" fill="rgba(141,149,174,0.4)"/>
+    <rect x="${x(0.45)}%" y="30" width="${x(1.7) - x(0.45)}%" height="8" fill="rgba(255,79,216,0.4)"/>
+    <rect x="${x(1.7)}%" y="30" width="${x(2.4) - x(1.7)}%" height="8" fill="rgba(255,154,60,0.4)"/>
+    <text x="${x(0.45)}%" y="52" text-anchor="middle" fill="#8d95ae" font-size="10" ${mono}>0.45</text>
+    <text x="${x(1.7)}%" y="52" text-anchor="middle" fill="#8d95ae" font-size="10" ${mono}>1.7</text>
+    <text x="${x(0.2)}%" y="66" text-anchor="middle" fill="#aab1c6" font-size="10.5" ${mono}>NON-POLAR</text>
+    <text x="${x(1.07)}%" y="66" text-anchor="middle" fill="#ff9ae9" font-size="10.5" ${mono}>POLAR COVALENT</text>
+    <text x="${x(2.05)}%" y="66" text-anchor="middle" fill="#ffc285" font-size="10.5" ${mono}>IONIC</text>
+    ${marks}</svg></div>`;
+}
+const conKey = (color, html, cls = '') => `<span class="con-key ${cls}" style="--k:${color}"><i></i>${html}</span>`;
+CONCEPTS.hybrid.visual = () => conKey('#8b7bff', `<b>sp²</b> ${HYB_COUNT.sp2} atoms · trigonal planar · 120°`)
+  + conKey('#5ce1c6', `<b>sp³</b> ${HYB_COUNT.sp3} atoms · tetrahedral · 109.5°`)
+  + conKey('#cfd5ea', '<b>H</b> 1s, not hybridized');
+CONCEPTS.sigma.visual = () => `<span class="con-num" style="--k:#45e0ea"><b>${SIGMA_COUNT}</b><span>σ bonds</span></span>`
+  + `<span class="con-num" style="--k:#ffa64d"><b>${PI_COUNT}</b><span>π bonds</span></span>`
+  + '<span class="con-note">Double bond = 1 σ + 1 π. Two π bonds sit in the C=O groups; three are spread around the ring (delocalized).</span>';
+CONCEPTS.polar.visual = () => conKey('#ff4d5e', '<b>δ−</b> oxygen') + conKey('#4f8bff', '<b>δ+</b> atoms bonded to O')
+  + conKey('#ff4fd8', '<b>Net dipole</b> → polar') + `<span class="con-note">Electronegativity: H ${EN.H.toFixed(2)} · C ${EN.C.toFixed(2)} · O ${EN.O.toFixed(2)}</span>` + enScale();
+CONCEPTS.imf.visual = () => conKey('#46e0a2', '<b>Hydrogen bond</b> O–H···O', 'dash')
+  + conKey('#ff4fd8', '<b>Dipole–dipole</b> polar groups') + conKey('#8b7bff', '<b>London dispersion</b> ring to ring');
+
+const COLB = {
+  sp2: new THREE.Color(0x8b7bff), sp3: new THREE.Color(0x5ce1c6), sigma: new THREE.Color(0x45e0ea),
+  neg: new THREE.Color(0xff4d5e), pos: new THREE.Color(0x4f8bff), polar: new THREE.Color(0xff4fd8), hbond: new THREE.Color(0x46e0a2),
+};
+
+// Translucent, softly glowing material for orbitals, clouds and arrows. Opacity is set per frame (fades).
+function glowMat(color, opacity, extra = {}) {
+  const m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.5, roughness: 0.35, metalness: 0, transparent: true, opacity: 0, depthWrite: false, ...extra });
+  m.userData.base = opacity;
+  return m;
+}
+// One orbital lobe along +y from the nucleus: a teardrop with a small back lobe, the textbook hybrid shape.
+function lobeGeometry(len, radius, back) {
+  const pts = [];
+  for (let i = 0; i <= 8 && back > 0; i++) { const s = i / 8; pts.push(new THREE.Vector2(Math.sin(Math.PI * s) * radius * 0.42, -len * back * (1 - s))); }
+  for (let i = back > 0 ? 1 : 0; i <= 28; i++) { const t = i / 28; pts.push(new THREE.Vector2(Math.max(1e-4, Math.sin(Math.PI * Math.pow(t, 1.6)) * radius), len * t)); }
+  return new THREE.LatheGeometry(pts, 28);
+}
+
+const bondingG = new THREE.Group();
+root.add(bondingG);
+// Each view is a layer that fades in and out with its own materials.
+function layer() {
+  const g = new THREE.Group();
+  bondingG.add(g);
+  return { g, mats: [], vis: 0 };
+}
+const LY = { hybrid: layer(), sigma: layer(), polar: layer(), imf: layer() };
+const lmat = (l, ...args) => { const m = glowMat(...args); l.mats.push(m); return m; };
+
+// --- Hybridization: hybrid lobes, lone pairs, the leftover p orbital and a bond angle on the focus atoms.
+const hybLobeGeo = lobeGeometry(0.92, 0.25, 0.26);
+const lpLobeGeo = lobeGeometry(0.78, 0.31, 0.2);
+const pLobeGeo = lobeGeometry(1.05, 0.27, 0);
+const hybMats = { sp2: lmat(LY.hybrid, 0x8b7bff, 0.62), sp3: lmat(LY.hybrid, 0x5ce1c6, 0.62), lp: lmat(LY.hybrid, 0xffa64d, 0.58), p: lmat(LY.hybrid, 0xffa64d, 0.4), e: lmat(LY.hybrid, 0xfff1dc, 0.95) };
+const hybPool = Array.from({ length: 12 }, () => { const m = new THREE.Mesh(hybLobeGeo, hybMats.sp2); LY.hybrid.g.add(m); return m; });
+const ePool = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(sphereGeo, hybMats.e); m.scale.setScalar(0.045); LY.hybrid.g.add(m); return m; });
+const arcMat = lmat(LY.hybrid, 0xe9ecf6, 0.85);
+let arcMeshes = [], arcKey = '';
+const angleTags = [makeTag('ang0', '', '#e9ecf6', 'mini'), makeTag('ang1', '', '#e9ecf6', 'mini')];
+
+// --- σ and π: a σ overlap cloud along every bond, π clouds over the C=O bonds, two π rings over the benzene ring.
+const sigmaMat = lmat(LY.sigma, 0x45e0ea, 0.2);
+const piMat = lmat(LY.sigma, 0xffa64d, 0.3);
+const electronMat = lmat(LY.sigma, 0xfff1dc, 1, { emissiveIntensity: 1.4 });
+const sigmaClouds = aspirinBonds.map((b) => { const m = new THREE.Mesh(sphereGeo, sigmaMat); LY.sigma.g.add(m); return { b, m }; });
+const piBonds = aspirinBonds.filter((b) => b.order === 2).map((b) => {
+  const lobes = [0, 1].map(() => { const m = new THREE.Mesh(sphereGeo, piMat); LY.sigma.g.add(m); return m; });
+  return { b, lobes };
+});
+const ringAtoms = [1, 2, 3, 4, 5, 6].map((n) => A[n]);
+const piRings = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.17, 18, 72), piMat); LY.sigma.g.add(m); return m; });
+const piElectrons = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(sphereGeo, electronMat); m.scale.setScalar(0.07); LY.sigma.g.add(m); return m; });
+
+// --- Polarity: a dipole arrow on each polar bond (pointing to the δ− end, crossed at the δ+ tail) and the net dipole.
+const coneGeo = new THREE.ConeGeometry(1, 1, 24);
+function arrow(l, color, opacity, onTop = false) {
+  const mat = lmat(l, color, opacity, onTop ? { depthTest: false } : {});
+  const parts = { shaft: new THREE.Mesh(cylGeo, mat), head: new THREE.Mesh(coneGeo, mat), cross: new THREE.Mesh(cylGeo, mat) };
+  for (const m of Object.values(parts)) { l.g.add(m); if (onTop) m.renderOrder = 10; }
+  return parts;
+}
+const _ar = { d: V(), p: V(), q: V(), side: V() };
+// Lays an arrow from a to b; the cross bar near the tail marks the δ+ end.
+function placeArrow(ar, a, b, r, sideHint) {
+  _ar.d.subVectors(b, a);
+  const len = _ar.d.length();
+  _ar.d.divideScalar(len);
+  const head = Math.min(0.32, len * 0.3) * (r / 0.04);
+  placeCyl(ar.shaft, a, _ar.p.copy(a).addScaledVector(_ar.d, len - head * 0.9), r);
+  ar.head.position.copy(b).addScaledVector(_ar.d, -head / 2);
+  ar.head.quaternion.setFromUnitVectors(AX_Y, _ar.d);
+  ar.head.scale.set(r * 2.8, head, r * 2.8);
+  _ar.side.crossVectors(_ar.d, sideHint).normalize().multiplyScalar(r * 4);
+  _ar.q.copy(a).addScaledVector(_ar.d, Math.min(0.22, len * 0.18));
+  placeCyl(ar.cross, _ar.p.copy(_ar.q).sub(_ar.side), _ar.q.clone().add(_ar.side), r * 0.9);
+}
+const dipoleArrows = [...POLAR].map((b) => ({ b, ar: arrow(LY.polar, 0xff4fd8, 0.9) }));
+const netArrow = arrow(LY.polar, 0xff4fd8, 0.95, true);
+makeTag('net', 'Net dipole · aspirin is polar', '#ff9ae9', 'big');
+const chargeTags = aspirinAtoms.filter((r) => Math.abs(CHARGE.get(r)) > 0.3).map((r, i) => {
+  const id = `q${i}`;
+  makeTag(id, CHARGE.get(r) < 0 ? 'δ−' : 'δ+', CHARGE.get(r) < 0 ? '#ff7a86' : '#8fb4ff', 'charge');
+  return { r, id };
+});
+const hybTags = aspirinAtoms.filter((r) => FACTS.get(r).hyb).map((r, i) => {
+  const id = `hy${i}`;
+  const h = FACTS.get(r).hyb;
+  makeTag(id, h === 'sp3' ? 'sp³' : 'sp²', h === 'sp3' ? '#8ff0dd' : '#b9adff', 'mini');
+  return { r, id };
+});
+makeTag('piC1', '1 σ + 1 π', '#ffc285', 'mini');
+makeTag('piC2', '1 σ + 1 π', '#ffc285', 'mini');
+makeTag('piRing', 'Ring: 3 π bonds, delocalized', '#ffc285');
+makeTag('sigma1', 'Single bond: 1 σ', '#8ff0f5', 'mini');
+
+// --- Hydrogen bonding: a second aspirin, placed by inversion so its C=O meets this O–H (and the reverse) at
+// 1.7 Å, the usual O–H···O distance in a carboxylic acid pair.
+const HB_LEN = 1.7;
+const dimerMats = new Map();
+const ghostG = new THREE.Group();
+LY.imf.g.add(ghostG);
+const dimer = (() => {
+  const pos = new Map(aspirinAtoms.map((r) => [r, localPos(r, V())]));
+  const O1 = pos.get(A[8]), O2 = pos.get(A[9]), H1 = pos.get(A[10]);
+  const u = V().subVectors(H1, O2).normalize();
+  const c = V().addVectors(O1, H1).addScaledVector(u, HB_LEN).multiplyScalar(0.5);
+  const mirror = new Map([...pos].map(([r, p]) => [r, V().copy(c).multiplyScalar(2).sub(p)]));
+  for (const [r, p] of mirror) {
+    const mat = dimerMats.get(r.el) || lmat(LY.imf, ELEMENTS[r.el].color, 0.62, { emissiveIntensity: 0.12 });
+    dimerMats.set(r.el, mat);
+    const m = new THREE.Mesh(sphereGeo, mat);
+    m.position.copy(p);
+    m.scale.setScalar(ELEMENTS[r.el].bs);
+    ghostG.add(m);
+  }
+  for (const b of aspirinBonds) {
+    const pa = mirror.get(b.a), pb = mirror.get(b.b), pm = pa.clone().lerp(pb, 0.5);
+    for (const [r, from, to] of [[b.a, pa, pm], [b.b, pm, pb]]) {
+      const m = new THREE.Mesh(cylGeo, dimerMats.get(r.el));
+      placeCyl(m, from, to, 0.07);
+      ghostG.add(m);
+    }
+  }
+  const ghostCentre = [...mirror.values()].reduce((sum, v) => sum.add(v), V()).divideScalar(mirror.size);
+  return { c, ghostCentre, H1m: mirror.get(A[10]), O1m: mirror.get(A[8]) };
+})();
+const hb1 = dotLine(7, 0x46e0a2, 0.06), hb2 = dotLine(7, 0x46e0a2, 0.06);
+// Turn the pair so the two molecules sit side by side, this one on the left, with the ring facing you.
+let qDimer = null;
+const makeQDimer = () => {
+  const molCentre = dimer.c.clone().multiplyScalar(2).sub(dimer.ghostCentre);
+  const q1 = new THREE.Quaternion().setFromUnitVectors(dimer.ghostCentre.clone().sub(molCentre).normalize(), AX_X);
+  const n = planeNormal(A[4], V()).applyQuaternion(q1);
+  const t = V(0, cam.dir.y, cam.dir.z).normalize();
+  if (n.dot(t) < 0) n.negate();
+  const q2 = new THREE.Quaternion().setFromUnitVectors(V(0, n.y, n.z).normalize(), t);
+  return q2.multiply(q1);
+};
+// Orbitals and π clouds sit above and below the ring, so those views tip the molecule back to show them;
+// polarity arrows lie in the ring's plane, so that view faces it straight on.
+const qTilted = new THREE.Quaternion().setFromAxisAngle(AX_X, -0.6).multiply(qExplore);
+const conceptView = (c) => (c === 'imf' ? (qDimer ||= makeQDimer()) : c === 'polar' ? qExplore : qTilted);
+makeTag('hb', 'Hydrogen bonds  O–H···O', '#8ff5c8', 'big');
+makeTag('ghost', 'A second aspirin molecule', '#cfd5ea');
+
+const _b = { a: V(), b: V(), c: V(), m: V(), n: V(), t: V(), q: new THREE.Quaternion() };
+// Normal of the plane an sp² atom shares with its neighbours (for one neighbour, use that neighbour's plane).
+function planeNormal(r, out) {
+  let ns = neighbours(r);
+  let centre = r;
+  if (ns.length < 2) { centre = ns[0]; ns = neighbours(centre); }
+  const c = localPos(centre, _b.c);
+  const a = localPos(ns[0], _b.a).sub(c), b = localPos(ns[1], _b.b).sub(c);
+  return out.crossVectors(a, b).normalize();
+}
+// Directions of an atom's electron groups: its bonds, then its lone pairs (placed the VSEPR way).
+function groupDirs(r) {
+  const p = localPos(r, V());
+  const bonds = neighbours(r).map((o) => ({ dir: localPos(o, V()).sub(p).normalize(), lp: false }));
+  const f = FACTS.get(r);
+  if (!f.lp) return { p, dirs: bonds };
+  const lps = [];
+  if (f.hyb === 'sp3') {
+    // Two bonds: the lone pairs sit opposite their bisector, splayed out of the bond plane (tetrahedral).
+    const bis = bonds[0].dir.clone().add(bonds[1].dir).normalize().negate();
+    const perp = bonds[0].dir.clone().cross(bonds[1].dir).normalize();
+    const k = Math.cos(54.75 * DEG), s = Math.sin(54.75 * DEG);
+    lps.push(bis.clone().multiplyScalar(k).addScaledVector(perp, s).normalize(), bis.clone().multiplyScalar(k).addScaledVector(perp, -s).normalize());
+  } else {
+    // One double bond: the lone pairs sit in the molecule's plane, 120° from the C=O.
+    const n = planeNormal(r, V());
+    for (const a of [120, -120]) lps.push(bonds[0].dir.clone().applyAxisAngle(n, a * DEG));
+  }
+  return { p, dirs: [...bonds, ...lps.map((dir) => ({ dir, lp: true }))] };
+}
+function bondAngle(r, i, j) {
+  const p = localPos(r, V()), ns = neighbours(r);
+  const a = localPos(ns[i], V()).sub(p), b = localPos(ns[j], V()).sub(p);
+  return a.angleTo(b) / DEG;
+}
+
+function focusAtoms() {
+  const s = state.selected;
+  if (s?.type === 'atom' && FACTS.get(s.rec).hyb) return [s.rec];
+  return [A[14], A[4]]; // the CH₃ carbon (sp³) and a ring carbon (sp²), side by side
+}
+
+function buildArcs(focus) {
+  for (const m of arcMeshes) { LY.hybrid.g.remove(m); m.geometry.dispose(); }
+  arcMeshes = [];
+  focus.forEach((r) => {
+    const ns = neighbours(r);
+    if (ns.length < 2) return;
+    const p = localPos(r, V());
+    const a = localPos(ns[0], V()).sub(p).normalize(), b = localPos(ns[1], V()).sub(p).normalize();
+    const pts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24, ang = a.angleTo(b);
+      const v = a.clone().multiplyScalar(Math.sin((1 - t) * ang)).addScaledVector(b, Math.sin(t * ang)).divideScalar(Math.sin(ang));
+      pts.push(p.clone().addScaledVector(v, 0.52));
+    }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.014, 6), arcMat);
+    LY.hybrid.g.add(m);
+    arcMeshes.push(m);
+  });
+}
+
+function updateBonding(time, dt) {
+  const on = state.mode === 'bonding';
+  for (const [name, l] of Object.entries(LY)) {
+    const target = on && state.concept === name ? 1 : 0;
+    l.vis += (target - l.vis) * damp(7, dt);
+    if (l.vis < 0.003) l.vis = target;
+    l.g.visible = l.vis > 0.01;
+    for (const m of l.mats) m.opacity = m.userData.base * l.vis;
+  }
+  const showH = state.showH;
+
+  // Hybridization.
+  const hv = LY.hybrid.g.visible;
+  const focus = hv ? focusAtoms() : [];
+  const fk = focus.map((r) => r.n).join(',');
+  if (hv && fk !== arcKey) { arcKey = fk; buildArcs(focus); }
+  let k = 0, e = 0;
+  for (const r of focus) {
+    const { p, dirs } = groupDirs(r);
+    const hyb = FACTS.get(r).hyb;
+    for (const d of dirs) {
+      const m = hybPool[k++];
+      m.visible = true;
+      m.geometry = d.lp ? lpLobeGeo : hybLobeGeo;
+      m.material = d.lp ? hybMats.lp : hybMats[hyb];
+      m.position.copy(p);
+      m.quaternion.setFromUnitVectors(AX_Y, d.dir);
+      if (d.lp) {
+        // Two electrons in each lone pair.
+        _b.n.copy(d.dir).cross(Math.abs(d.dir.y) < 0.9 ? AX_Y : AX_X).normalize().multiplyScalar(0.07);
+        for (const s of [1, -1]) {
+          const em = ePool[e++];
+          em.visible = true;
+          em.position.copy(p).addScaledVector(d.dir, 0.56).addScaledVector(_b.n, s);
+        }
+      }
+    }
+    if (hyb === 'sp2') {
+      // The leftover p orbital stands straight out of the plane, above and below: this is what makes π bonds.
+      const n = planeNormal(r, _b.t);
+      for (const s of [1, -1]) {
+        const m = hybPool[k++];
+        m.visible = true;
+        m.geometry = pLobeGeo;
+        m.material = hybMats.p;
+        m.position.copy(p);
+        m.quaternion.setFromUnitVectors(AX_Y, _b.m.copy(n).multiplyScalar(s));
+      }
+    }
+  }
+  for (; k < hybPool.length; k++) hybPool[k].visible = false;
+  for (; e < ePool.length; e++) ePool[e].visible = false;
+  const tagsOn = (l) => l.vis > 0.6;
+  hybTags.forEach(({ r, id }) => showTag(id, localPos(r, tmpL), tagsOn(LY.hybrid), 12, -26));
+  angleTags.forEach((_, i) => {
+    const r = focus[i];
+    const ok = !!r && neighbours(r).length >= 2 && tagsOn(LY.hybrid);
+    const ang = ok ? bondAngle(r, 0, 1) : 0;
+    showTag(`ang${i}`, ok ? localPos(r, tmpL) : tmpL, ok, -64, 10, ok ? `${ang.toFixed(1)}°` : undefined);
+  });
+
+  // σ and π.
+  if (LY.sigma.g.visible) {
+    for (const { b, m } of sigmaClouds) {
+      m.visible = showH || (b.a.el !== 'H' && b.b.el !== 'H');
+      const pa = localPos(b.a, _b.a), pb = localPos(b.b, _b.b);
+      const len = pa.distanceTo(pb);
+      m.position.addVectors(pa, pb).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(AX_Y, _b.t.subVectors(pb, pa).normalize());
+      m.scale.set(0.2, len * 0.42, 0.2);
+    }
+    for (const { b, lobes } of piBonds) {
+      const n = planeNormal(b.a.el === 'C' ? b.a : b.b, _b.n);
+      const pa = localPos(b.a, V()), pb = localPos(b.b, V());
+      _b.m.addVectors(pa, pb).multiplyScalar(0.5);
+      const dir = _b.t.subVectors(pb, pa).normalize();
+      lobes.forEach((m, i) => {
+        m.position.copy(_b.m).addScaledVector(n, i ? -0.42 : 0.42);
+        m.quaternion.setFromUnitVectors(AX_Y, dir);
+        m.scale.set(0.17, pa.distanceTo(pb) * 0.55, 0.17);
+      });
+    }
+    const centre = ringAtoms.reduce((s, r) => s.add(localPos(r, _b.a)), V()).divideScalar(6);
+    const rn = planeNormal(A[4], V());
+    const rad = localPos(A[4], _b.a).distanceTo(centre);
+    _b.q.setFromUnitVectors(AX_Z, rn);
+    piRings.forEach((m, i) => {
+      m.position.copy(centre).addScaledVector(rn, i ? -0.5 : 0.5);
+      m.quaternion.copy(_b.q);
+      m.scale.setScalar(rad);
+    });
+    // Electrons running around the ring: the π electrons aren't stuck between two atoms.
+    const r0 = localPos(A[1], _b.a).sub(centre).normalize();
+    const r1 = V().crossVectors(rn, r0);
+    piElectrons.forEach((m, i) => {
+      const a = (reduceMotion ? 0 : time * 1.1) + (i % 3) * (Math.PI * 2 / 3) + (i < 3 ? 0 : Math.PI / 3);
+      m.position.copy(centre).addScaledVector(rn, i < 3 ? 0.5 : -0.5).addScaledVector(r0, Math.cos(a) * rad).addScaledVector(r1, Math.sin(a) * rad);
+    });
+    const [c1, c2] = piBonds;
+    showTag('piC1', c1.lobes[0].position, tagsOn(LY.sigma), 14, -20);
+    showTag('piC2', c2.lobes[0].position, tagsOn(LY.sigma), 14, -20);
+    showTag('piRing', piRings[0].position, tagsOn(LY.sigma), -90, -40);
+    showTag('sigma1', _b.m.addVectors(localPos(A[12], _b.a), localPos(A[14], _b.b)).multiplyScalar(0.5), tagsOn(LY.sigma), 12, 8);
+  } else for (const id of ['piC1', 'piC2', 'piRing', 'sigma1']) showTag(id, tmpL, false);
+
+  // Polarity.
+  if (LY.polar.g.visible) {
+    const centre = aspirinAtoms.reduce((s, r) => s.add(localPos(r, _b.a)), V()).divideScalar(aspirinAtoms.length);
+    const net = V();
+    for (const { b, ar } of dipoleArrows) {
+      // Point from the δ+ atom to the δ− (more electronegative) atom, beside the bond.
+      const [plus, minus] = EN[b.a.el] < EN[b.b.el] ? [b.a, b.b] : [b.b, b.a];
+      const pp = localPos(plus, V()), pm = localPos(minus, V());
+      const dir = pm.clone().sub(pp).normalize();
+      net.addScaledVector(dir, bondPolarity(b).d * (b.order === 2 ? 1.5 : 1));
+      const n = planeNormal(plus.el === 'C' ? plus : minus, V());
+      const side = dir.clone().cross(n).normalize();
+      if (side.dot(pp.clone().add(pm).multiplyScalar(0.5).sub(centre)) < 0) side.negate();
+      const mid = pp.clone().add(pm).multiplyScalar(0.5).addScaledVector(side, 0.38);
+      const half = pp.distanceTo(pm) * 0.42;
+      placeArrow(ar, mid.clone().addScaledVector(dir, -half), mid.clone().addScaledVector(dir, half), 0.035, n);
+    }
+    net.normalize();
+    placeArrow(netArrow, centre.clone().addScaledVector(net, -2.3), centre.clone().addScaledVector(net, 2.3), 0.075, planeNormal(A[4], V()));
+    showTag('net', centre.clone().addScaledVector(net, 2.4), tagsOn(LY.polar), 14, -14);
+  } else showTag('net', tmpL, false);
+  chargeTags.forEach(({ r, id }) => showTag(id, localPos(r, tmpL), tagsOn(LY.polar) && (showH || r.el !== 'H'), 10, -30));
+
+  // Hydrogen bonding.
+  const iv = LY.imf.vis;
+  placeDots(hb1, localPos(A[10], _b.a), dimer.O1m, iv * 0.95, time, false);
+  placeDots(hb2, dimer.H1m, localPos(A[8], _b.b), iv * 0.95, time, false);
+  showTag('hb', dimer.c, tagsOn(LY.imf), 16, -40);
+  showTag('ghost', dimer.ghostCentre, tagsOn(LY.imf), 16, 14);
+}
+
+// The bottom card for the bonding views.
+const conDots = $('conDots');
+conDots.innerHTML = CONCEPT_ORDER.map((c) => `<button type="button" aria-label="${CONCEPTS[c].title}"><i></i></button>`).join('');
+[...conDots.children].forEach((b, i) => b.addEventListener('click', () => setConcept(CONCEPT_ORDER[i])));
+function setConcept(c) {
+  if (state.mode === 'bonding' && c !== state.concept) {
+    ctrl.qT.copy(conceptView(c));
+    ctrl.vYaw = ctrl.vPitch = ctrl.vRoll = 0;
+    state.zoomT = 1;
+  }
+  state.concept = c;
+  for (const b of document.querySelectorAll('[data-concept]')) b.setAttribute('aria-pressed', String(b.dataset.concept === c));
+  updateConceptUI();
+}
+function updateConceptUI() {
+  const on = state.mode === 'bonding';
+  $('concept').classList.toggle('off', !on);
+  if (!on) return;
+  const c = CONCEPTS[state.concept], i = CONCEPT_ORDER.indexOf(state.concept);
+  $('concept').style.setProperty('--c', c.color);
+  $('conStep').textContent = `Bonding · ${i + 1} of ${CONCEPT_ORDER.length}`;
+  $('conTitle').textContent = c.title;
+  $('conText').textContent = c.text;
+  $('conVisual').innerHTML = c.visual();
+  [...conDots.children].forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
+}
+function cycleConcept(dir) {
+  const i = CONCEPT_ORDER.indexOf(state.concept);
+  setConcept(CONCEPT_ORDER[(i + dir + CONCEPT_ORDER.length) % CONCEPT_ORDER.length]);
+}
+for (const b of document.querySelectorAll('[data-concept]')) b.addEventListener('click', () => setConcept(b.dataset.concept));
+$('conPrev').addEventListener('click', () => cycleConcept(-1));
+$('conNext').addEventListener('click', () => cycleConcept(1));
+
+// Facts for the atom and bond card, in every mode.
+const sup = (h) => (h === 'sp3' ? 'sp³' : 'sp²');
+function atomFactsHTML(r) {
+  const f = FACTS.get(r), q = CHARGE.get(r);
+  const rows = [];
+  if (f.hyb) {
+    const shape = f.hyb === 'sp2' ? (f.n === 3 ? 'trigonal planar' : 'end of a C=O') : f.n === 4 ? 'tetrahedral' : 'bent';
+    rows.push(['Hybridization', `${sup(f.hyb)} <small>· ${f.n + f.lp} electron groups (${f.n} bonded, ${f.lp} lone pair${f.lp === 1 ? '' : 's'})</small>`]);
+    const angles = [];
+    const ns = neighbours(r);
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) angles.push(bondAngle(r, i, j));
+    const ideal = f.hyb === 'sp2' ? '120°' : '109.5°';
+    rows.push(['Shape', `${shape}${angles.length ? ` <small>· ideal ${ideal}, here ${angles.map((a) => `${a.toFixed(0)}°`).join(' / ')}</small>` : ''}`]);
+  } else rows.push(['Orbital', '1s <small>· hydrogen does not hybridize</small>']);
+  rows.push(['Electroneg.', `${EN[r.el].toFixed(2)}`]);
+  rows.push(['Charge', Math.abs(q) > 0.3 ? (q < 0 ? 'δ− <small>· pulls electrons in</small>' : 'δ+ <small>· electrons pulled away</small>') : 'about neutral']);
+  return rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+// Valence orbital boxes after hybridizing, in the style of the course notes.
+function orbitalBoxes(r) {
+  const f = FACTS.get(r);
+  const box = (label, e, cls = '') => `<div class="ob ${cls}"><span>${e}</span><em>${label}</em></div>`;
+  if (!f.hyb) return box('1s', '↑');
+  const h = sup(f.hyb), out = [];
+  for (let i = 0; i < f.lp; i++) out.push(box(h, '↑↓', 'lp'));
+  const bonds = f.hyb === 'sp3' ? 4 - f.lp : 3 - f.lp;
+  for (let i = 0; i < bonds; i++) out.push(box(h, '↑'));
+  if (f.hyb === 'sp2') out.push(box('p', '↑', 'p'));
+  return out.join('');
+}
+function bondFactsHTML(b) {
+  const pol = bondPolarity(b);
+  const sp = b.order === 2 ? '1 σ + 1 π' : b.order === 'ar' ? '1 σ + shared π <small>(the ring’s delocalized π system)</small>' : '1 σ';
+  const [lo, hi] = EN[b.a.el] <= EN[b.b.el] ? [b.a, b.b] : [b.b, b.a];
+  const d = `${pol.d.toFixed(2)} <small>(${EN[hi.el].toFixed(2)} − ${EN[lo.el].toFixed(2)})</small>`;
+  const rows = [['Bonds', sp], ['ΔEN', d], ['Type', pol.kind + (pol.kind === 'polar covalent' ? ` <small>· δ+ on ${lo.label}, δ− on ${hi.label}</small>` : '')]];
+  return rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+
+/* ============================================================
    UI: notch
    ============================================================ */
 
@@ -2167,27 +2762,34 @@ function setMode(mode) {
   const prev = state.mode;
   state.mode = mode;
   state.hover = null;
-  if (mode !== 'explore') clearSelection();
+  if (mode !== 'explore' && mode !== 'bonding') clearSelection();
   for (const b of document.querySelectorAll('.modes button')) b.setAttribute('aria-selected', String(b.dataset.mode === mode));
   for (const r of document.querySelectorAll('[data-for]')) r.hidden = r.dataset.for !== mode;
   $('eduBadge').hidden = mode !== 'transfer';
   document.body.dataset.mode = mode;
+  const steady = (m) => m === 'transfer' || m === 'bonding';
+  if (steady(mode) && !steady(prev)) { state.rotateBefore = state.autoRotate; setAutoRotate(false); }
+  if (!steady(mode) && steady(prev)) setAutoRotate(state.rotateBefore ?? !reduceMotion);
+  if (mode === 'bonding') {
+    ctrl.qT.copy(conceptView(state.concept));
+    ctrl.vYaw = ctrl.vPitch = ctrl.vRoll = 0;
+    state.zoomT = 1;
+    if (prev === 'transfer') state.playing = false;
+  }
   if (mode === 'transfer') {
-    state.rotateBeforeTransfer = state.autoRotate;
-    setAutoRotate(false);
     ctrl.qT.copy(qTransfer);
     state.t = 0;
     state.playing = true;
     state.zoomT = 1;
   } else {
-    if (prev === 'transfer') {
+    if (steady(prev) && mode !== 'bonding') {
       state.playing = false;
-      setAutoRotate(state.rotateBeforeTransfer ?? !reduceMotion);
       ctrl.qT.copy(qExplore);
       state.zoomT = 1;
     }
   }
   caption.classList.toggle('off', mode !== 'transfer');
+  updateConceptUI();
   updateHint();
   syncPlay();
   measureNotch();
@@ -2296,7 +2898,11 @@ function orderWord(o) { return o === 2 ? 'double' : o === 'ar' ? 'aromatic' : 's
 
 function select(sel) {
   state.selected = sel;
+  document.body.classList.toggle('has-info', !!sel);
   if (!sel) { info.classList.add('off'); return; }
+  $('infoFacts').innerHTML = sel.type === 'atom' ? atomFactsHTML(sel.rec) : bondFactsHTML(sel.rec);
+  $('infoOrbWrap').hidden = sel.type !== 'atom';
+  if (sel.type === 'atom') $('infoOrbitals').innerHTML = orbitalBoxes(sel.rec);
   const tile = $('infoTile');
   const pill = $('infoGroup');
   if (sel.type === 'atom') {
@@ -2337,21 +2943,22 @@ function clearSelection() { select(null); }
 $('infoClose').addEventListener('click', clearSelection);
 
 function onPick(hit) {
-  if (state.mode === 'explore') select(hit);
+  if (state.mode === 'explore' || state.mode === 'bonding') select(hit);
   else if (state.mode === 'groups' && hit?.type === 'atom') setGroup(hit.rec.group);
   else if (state.mode === 'groups' && hit?.type === 'bond') setGroup(hit.rec.a.group);
 }
 
 function updateHint() {
   if (hs.on || hs.starting) {
-    const on = !!hs.hint && state.mode !== 'transfer';
+    const on = !!hs.hint && state.mode !== 'transfer' && state.mode !== 'bonding';
     hint.classList.toggle('off', !on);
     if (on) hint.textContent = hs.hint;
     return;
   }
-  const show = state.mode !== 'transfer' && !state.hintDismissed;
+  const show = state.mode !== 'transfer' && state.mode !== 'bonding' && !state.hintDismissed;
   hint.classList.toggle('off', !show);
   if (state.mode === 'groups') hint.textContent = coarse ? 'Tap a group name in the notch, or tap an atom' : 'Click an atom to highlight its group · [ ] to cycle';
+  else if (state.mode === 'bonding') hint.textContent = coarse ? 'Tap an atom for its hybridization and charge' : 'Click an atom or bond for its details · [ ] for the next idea';
   else hint.textContent = coarse ? 'Drag to rotate · Pinch to zoom · Tap an atom' : 'Drag to rotate · Scroll to zoom · Click an atom or bond';
 }
 function dismissHint() {
@@ -2457,13 +3064,14 @@ document.addEventListener('keydown', (e) => {
   const onButton = tag === 'BUTTON';
   switch (k) {
     case '1': setMode('explore'); break;
-    case '2': setMode('groups'); break;
-    case '3': setMode('transfer'); break;
+    case '2': setMode('bonding'); break;
+    case '3': setMode('groups'); break;
+    case '4': setMode('transfer'); break;
     case ' ':
       if (onButton) return;
       e.preventDefault(); toast(togglePlay(), '#ff9a3c'); break;
-    case '[': state.mode === 'groups' ? cycleGroup(-1) : stepStage(-1); break;
-    case ']': state.mode === 'groups' ? cycleGroup(1) : stepStage(1); break;
+    case '[': state.mode === 'groups' ? cycleGroup(-1) : state.mode === 'bonding' ? cycleConcept(-1) : stepStage(-1); break;
+    case ']': state.mode === 'groups' ? cycleGroup(1) : state.mode === 'bonding' ? cycleConcept(1) : stepStage(1); break;
     case 'ArrowLeft': rotateBy(-0.18, 0); e.preventDefault(); break;
     case 'ArrowRight': rotateBy(0.18, 0); e.preventDefault(); break;
     case 'ArrowUp': rotateBy(0, -0.18); e.preventDefault(); break;
@@ -2751,16 +3359,29 @@ function onHandResult(res, now) {
   updateHandStatus(visible, now);
 }
 
+const MODE_ORDER = ['explore', 'bonding', 'groups', 'transfer'];
+const MODE_NAMES = { explore: 'Explore', bonding: 'Bonding', groups: 'Functional groups', transfer: 'Acetyl transfer' };
+// A swipe walks the whole presentation: through a mode's own steps first, then on to the next mode.
 function nav(dir) {
-  if (state.mode === 'transfer') {
-    if (dir < 0 && stageIndex(state.t) === 0 && state.t - STARTS[0] < 0.8) { setMode('groups'); return 'Functional groups'; }
+  const m = state.mode;
+  if (m === 'transfer' && !(dir < 0 && stageIndex(state.t) === 0 && state.t - STARTS[0] < 0.8)) {
     stepStage(dir);
     return `Stage ${stageIndex(state.t) + 1}: ${STAGES[stageIndex(state.t)].title}`;
   }
-  const order = ['explore', 'groups', 'transfer'];
-  const i = clamp(order.indexOf(state.mode) + dir, 0, 2);
-  setMode(order[i]);
-  return ['Explore', 'Functional groups', 'Acetyl transfer'][i];
+  if (m === 'bonding') {
+    const i = CONCEPT_ORDER.indexOf(state.concept) + dir;
+    if (i >= 0 && i < CONCEPT_ORDER.length) { setConcept(CONCEPT_ORDER[i]); return `Bonding · ${CONCEPTS[state.concept].title}`; }
+  }
+  if (m === 'groups') {
+    const i = GROUP_ORDER.indexOf(state.group) + dir;
+    if (i >= 0 && i < GROUP_ORDER.length) { setGroup(GROUP_ORDER[i]); return GROUPS[state.group].name; }
+  }
+  const next = MODE_ORDER[clamp(MODE_ORDER.indexOf(m) + dir, 0, MODE_ORDER.length - 1)];
+  setMode(next);
+  // Arriving from the right starts at the mode's last step, so swiping back retraces the way you came.
+  if (next === 'bonding') setConcept(CONCEPT_ORDER.at(dir < 0 ? -1 : 0));
+  if (next === 'groups') setGroup(GROUP_ORDER.at(dir < 0 ? -1 : 0));
+  return next === 'bonding' ? `Bonding · ${CONCEPTS[state.concept].title}` : next === 'groups' ? `Functional groups · ${GROUPS[state.group].name}` : MODE_NAMES[next];
 }
 
 const grabbing = (h) => h.gesture === 'Pinch' || h.gesture === 'Fist';
@@ -3991,7 +4612,7 @@ function frame(now) {
     evalTimeline();
   }
   state.enzymeVis += ((state.mode === 'transfer' ? 1 : 0) - state.enzymeVis) * damp(3, dt);
-  state.styleMix += ((state.style === 'space' ? 1 : 0) - state.styleMix) * damp(6, dt);
+  state.styleMix += ((state.style === 'space' && state.mode !== 'bonding' ? 1 : 0) - state.styleMix) * damp(6, dt);
 
   // Mouse hover picking, once per frame at most.
   if (hoverDirty && !ctrl.dragging && !hs.on) {
@@ -4031,6 +4652,10 @@ function frame(now) {
   if (state.mode === 'transfer') {
     stageFraming(framing);
     framing.p.y -= framing.d * 0.07; // lift the scene clear of the caption card
+  } else if (state.mode === 'bonding') {
+    const pair = state.concept === 'imf';
+    framing.p.copy(pair ? dimer.c : V());
+    framing.d = 17.5 * (pair ? 1.55 : state.concept === 'polar' ? 1.2 : 1.1);
   } else {
     framing.p.set(0, 0, 0);
     framing.d = 17.5 * (1 + 0.3 * state.styleMix);
@@ -4039,6 +4664,8 @@ function frame(now) {
   cam.target.lerp(framing.p, damp(4, dt));
   cam.dist += (framing.d * state.zoom * aspectFactor() - cam.dist) * damp(4, dt);
   _v1.copy(cam.target).applyQuaternion(root.quaternion);
+  cam.lift += ((state.mode === 'bonding' ? cam.dist * 0.065 : 0) - cam.lift) * damp(4, dt);
+  _v1.y -= cam.lift; // keeps the molecule clear of the bonding card at the bottom
   camera.position.copy(_v1).addScaledVector(cam.dir, cam.dist);
   camera.lookAt(_v1);
   camera.updateMatrixWorld();
@@ -4050,6 +4677,7 @@ function frame(now) {
   plinth.material.opacity = 0.22 * (1 - state.enzymeVis);
 
   updateEffects(time);
+  updateBonding(time, dt);
   updateTags(time);
   updateCaption();
   updateGroupLabel(dt);
