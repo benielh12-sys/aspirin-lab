@@ -436,8 +436,6 @@ button { font: inherit; color: inherit; }
 .hcursor[data-g="Pinch"] .ring { inset: 13px; background: color-mix(in srgb, var(--orange) 30%, transparent); }
 .hcursor[data-g="Fist"] { --c: var(--red); }
 .hcursor[data-g="Open palm"] .ring { inset: 2px; }
-.hcursor.armed .ring { inset: 3px; border-style: dashed; box-shadow: 0 0 24px -2px var(--c); }
-.hcursor.armed .dot { width: 8px; height: 8px; margin: -4px; }
 .hcursor .ripple { position: absolute; inset: 8px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
 .hcursor.clicked .ripple { animation: cursor-ripple 0.45s var(--ease-out); }
 @keyframes cursor-ripple { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
@@ -810,7 +808,7 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
 <div class="overlay tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
   <div class="card tut-card">
     <div class="tut-top">
-      <span class="tut-step" id="tutStep">Step 1 of 6</span>
+      <span class="tut-step" id="tutStep">Step 1 of 7</span>
       <button class="icon-btn" type="button" id="tutClose" aria-label="Close the hand guide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="tut-demo" id="tutDemo" aria-hidden="true">
@@ -840,11 +838,11 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
     <p>Control the molecule by moving your hands in front of your webcam.</p>
     <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Video is processed locally in your browser and is not uploaded.</span></div>
     <dl class="gesture-list">
-      <dt>Open hand</dt><dd>Move to rotate · hold still to pause</dd>
-      <dt>Point</dt><dd>Highlight an atom</dd>
-      <dt>Double-pinch</dt><dd>Click what you're pointing at · pinch and move to rotate</dd>
+      <dt>Open hand</dt><dd>Turn your hand to turn the molecule · hold still to pause</dd>
+      <dt>Point</dt><dd>Aim at an atom or a button</dd>
+      <dt>Pinch</dt><dd>Click what you're pointing at</dd>
       <dt>Both hands closed</dt><dd>Hold it: turn, spin like a wheel, pull apart to zoom</dd>
-      <dt>Swipe</dt><dd>Change mode or reaction stage</dd>
+      <dt>Swipe</dt><dd>Left for next, right for back</dd>
       <dt>Fist (hold)</dt><dd>Reset the view</dd>
     </dl>
     <p class="error" id="consentError" hidden></p>
@@ -3230,7 +3228,7 @@ class HandTracker {
 
 class OneEuro {
   // Low cutoff keeps a still hand steady; the high beta opens the filter up as soon as the hand moves, so it doesn't lag.
-  constructor(minCutoff = 1.7, beta = 14, dCutoff = 1) { this.minCutoff = minCutoff; this.beta = beta; this.dCutoff = dCutoff; this.x = null; this.dx = 0; this.t = null; }
+  constructor(minCutoff = 1.4, beta = 12, dCutoff = 1) { this.minCutoff = minCutoff; this.beta = beta; this.dCutoff = dCutoff; this.x = null; this.dx = 0; this.t = null; }
   static alpha(cutoff, dt) { return 1 / (1 + 1 / (2 * Math.PI * cutoff * dt)); }
   filter(v, t) {
     if (this.t === null) { this.t = t; this.x = v; return v; }
@@ -3240,12 +3238,13 @@ class OneEuro {
     this.x += OneEuro.alpha(this.minCutoff + this.beta * Math.abs(this.dx), dt) * (v - this.x);
     return this.x;
   }
+  reset() { this.x = null; this.dx = 0; this.t = null; }
 }
 
 const HAND_CONN = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
 const handVideo = $('handVideo'), pipCanvas = $('pipCanvas'), pipCtx = pipCanvas.getContext('2d');
 const cursorEl = $('handCursor');
-const HAND_GUIDE = 'Point to aim · Double-pinch to click · Grab with both hands to turn and zoom · Swipe for next';
+const HAND_GUIDE = 'Point to aim · Pinch to click · Turn an open hand to turn it · Grab with both hands to zoom · Swipe for next';
 // By default the middle of the camera frame maps to the whole screen, so small, comfortable hand movements
 // reach every corner. Calibrate replaces this with a box measured around your own hand.
 const DEFAULT_CALIB = { cx: 0.5, cy: 0.45, hh: 0.3 };
@@ -3257,20 +3256,26 @@ const hs = {
   hint: '', everSeen: false, guideUntil: 0,
   cursor: { x: innerWidth / 2, y: innerHeight / 2, sx: innerWidth / 2, sy: innerHeight / 2 },
   hoverHist: [], grip: null, gripEndedAt: 0, results: 0, fpsStart: performance.now(), fps: 0, lagSum: 0, lagN: 0, lag: 0, tookSum: 0, took: 0,
-  rotHist: [], lastActionAt: 0, armed: null,
+  rotHist: [], swipe: { dir: 0, t: 0 },
+  // The pointer has its own, stronger smoothing (in screen pixels): a slow, careful aim holds still, a big move
+  // still arrives quickly.
+  cfx: new OneEuro(0.8, 0.006), cfy: new OneEuro(0.8, 0.006), cursorKey: null, curHist: [],
 };
 let videoAspect = 4 / 3;
 
 function newHand(key) {
   return { key, pts: [], fx: [], fy: [], gesture: 'Hand', cand: 'Hand', candN: 0, pinching: false, lastSeen: 0, visible: false,
-    hist: [], palm: { x: 0, y: 0 }, prevPalm: null, size: 0.1, swipeReadyAt: 0, holdKind: null, holdStart: 0, holdAnchor: null, holdFired: false, holdP: 0,
-    pinchStart: 0, pinchFrom: null, pinchLast: null, pinchDragged: false, pinchTarget: null, stableSince: 0 };
+    hist: [], palm: { x: 0, y: 0 }, prevPalm: null, size: 0.1, swipeReadyAt: 0, holdKind: null, holdStart: 0, holdAnchor: null, holdFired: false, holdP: 0, holdQ: null,
+    pinchStart: 0, pinchCancelled: false, pinchDone: false, pinchTarget: null, pinchAt: null, lastOpenAt: 0, gaps: [], stableSince: 0,
+    tip: { x: 0, y: 0 }, qS: null, qPrev: null, qT: 0, qSpeed: 0, qJump: 0, turnLive: 0, turnRef: null, turnMax: 0 };
 }
-function resetHand(h) {
+// keepHist: the same hand, briefly lost or jumping during a fast move, keeps its recent path so a swipe still counts.
+function resetHand(h, keepHist = false) {
   h.fx = Array.from({ length: 21 }, () => new OneEuro());
   h.fy = Array.from({ length: 21 }, () => new OneEuro());
-  Object.assign(h, { gesture: 'Hand', cand: 'Hand', candN: 0, pinching: false, prevPalm: null, holdKind: null, holdP: 0, holdFired: false, pinchStart: 0, pinchDragged: false });
-  h.hist.length = 0;
+  Object.assign(h, { gesture: 'Hand', cand: 'Hand', candN: 0, pinching: false, prevPalm: null, holdKind: null, holdP: 0, holdFired: false,
+    pinchStart: 0, pinchCancelled: false, pinchDone: false, pinchAt: null, qS: null, turnLive: 0, turnRef: null, turnMax: 0 });
+  if (!keepHist) h.hist.length = 0;
 }
 
 const hDist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -3285,9 +3290,14 @@ function classify(h, now) {
   const ext = r.map((v) => v > 1.22), curled = r.map((v) => v < 1.02);
   const gap = hDist(P[4], P[8]) / size;
   h.pinching = h.pinching ? gap < 0.42 : gap < 0.26;
+  if (gap > 0.5) h.lastOpenAt = now; // thumb and index clearly apart: the next pinch is a deliberate one
+  h.gaps.push({ t: now, g: gap });
+  while (h.gaps.length && now - h.gaps[0].t > 800) h.gaps.shift();
   let g = 'Hand';
-  if (curled.every(Boolean)) g = 'Fist';
-  else if (h.pinching) g = 'Pinch';
+  // A pinch made from a pointing hand has the other fingers curled too, so it is told from a fist by the index:
+  // in a pinch its tip stays out to meet the thumb, in a fist it folds into the palm.
+  if (h.pinching && r[0] > 0.78) g = 'Pinch';
+  else if (curled.every(Boolean)) g = 'Fist';
   else if (ext.every(Boolean)) g = 'Open palm';
   else if (ext[0] && !ext[1] && !ext[2] && !ext[3]) g = 'Point';
   if (g === h.cand) h.candN++;
@@ -3295,6 +3305,41 @@ function classify(h, now) {
   const prev = h.gesture;
   if (h.candN >= 2 && g !== h.gesture) { h.gesture = g; h.stableSince = now; }
   return prev;
+}
+
+// The hand's 3D orientation from MediaPipe's landmarks, in the camera's own frame (x right, y down, z away from the
+// camera, unmirrored): "up" runs from the wrist to the knuckles, "across" from the little-finger knuckle to the
+// index knuckle, and the third axis comes out of the palm or the back of the hand.
+const _ho = { a: V(), u: V(), n: V(), w: V(), m: new THREE.Matrix4(), q: new THREE.Quaternion() };
+function handOrientation(lms, out) {
+  const p = (j, v) => v.set(lms[j].x * videoAspect, lms[j].y, (lms[j].z || 0) * videoAspect);
+  const { a, u, n, w } = _ho;
+  p(0, w);
+  u.set(0, 0, 0);
+  for (const j of [5, 9, 13, 17]) u.add(p(j, n));
+  u.multiplyScalar(0.25).sub(w).normalize();
+  p(5, a).sub(p(17, n));
+  a.addScaledVector(u, -a.dot(u)).normalize();
+  n.crossVectors(a, u);
+  return out.setFromRotationMatrix(_ho.m.makeBasis(a, u, n));
+}
+
+// Smooth that orientation the One Euro way: steady while the hand is still, quick to follow a real turn. A jump of
+// more than ~70° between two frames is a misread, so it is ignored unless it sticks for three frames.
+function trackTurn(h, lms, now) {
+  const q = handOrientation(lms, _ho.q);
+  if (!h.qS) { h.qS = q.clone(); h.qPrev = q.clone(); h.qT = now; h.qSpeed = 0; h.qJump = 0; return; }
+  const dt = Math.max((now - h.qT) / 1000, 1e-3);
+  h.qT = now;
+  h.qPrev.copy(h.qS);
+  const ang = h.qS.angleTo(q);
+  if (ang > 1.2) {
+    if (++h.qJump >= 3) { h.qS.copy(q); h.qPrev.copy(q); h.qJump = 0; }
+    return;
+  }
+  h.qJump = 0;
+  h.qSpeed += (ang / dt - h.qSpeed) * OneEuro.alpha(1, dt);
+  h.qS.slerp(q, OneEuro.alpha(1.1 + 0.9 * h.qSpeed, dt));
 }
 
 function calibBox() {
@@ -3333,17 +3378,21 @@ function onHandResult(res, now) {
     const key = keys[i];
     seen.add(key);
     const h = hs.hands[key] ||= (() => { const x = newHand(key); resetHand(x); return x; })();
-    if (now - h.lastSeen > 350 || (h.pts.length && hDist(wrist(i), h.pts[0]) > 0.3)) resetHand(h);
+    if (now - h.lastSeen > 350) resetHand(h);
+    else if (h.pts.length && hDist(wrist(i), h.pts[0]) > 0.3) resetHand(h, true);
     h.lastSeen = now;
     h.visible = true;
     const lms = res.landmarks[i];
     for (let j = 0; j < 21; j++) {
       h.pts[j] = { x: h.fx[j].filter((1 - lms[j].x) * videoAspect, now), y: h.fy[j].filter(lms[j].y, now) };
     }
+    // The pointer uses the raw fingertip and does its own smoothing, so it isn't smoothed twice.
+    h.tip = { x: (1 - lms[8].x) * videoAspect, y: lms[8].y };
+    trackTurn(h, lms, now);
     const prevG = classify(h, now);
     h.prevGesture = prevG;
   }
-  for (const h of Object.values(hs.hands)) if (!seen.has(h.key)) { if (h.visible && h.gesture === 'Pinch') endPinch(h, now, true); h.visible = false; }
+  for (const h of Object.values(hs.hands)) if (!seen.has(h.key)) { if (h.visible) Object.assign(h, { pinchDone: false, pinchAt: null }); h.visible = false; }
 
   hs.results++;
   // Latency: from the moment the camera frame was grabbed to the moment its result arrived here.
@@ -3385,6 +3434,8 @@ function nav(dir) {
 }
 
 const grabbing = (h) => h.gesture === 'Pinch' || h.gesture === 'Fist';
+const smooth01 = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const _tq = new THREE.Quaternion(), _tq2 = new THREE.Quaternion(), _ta = V();
 
 function handActions(visible, now) {
   if (visible.length === 2 && visible.every(grabbing)) {
@@ -3394,92 +3445,145 @@ function handActions(visible, now) {
   if (hs.grip) releaseGrip(now);
   const h = hs.primary;
   if (!h) return;
-  const P = h.pts;
   if (h.gesture === 'Point' && now - h.stableSince > 350) tutPractice('point');
 
-  // Cursor follows the index fingertip. Over a button it highlights the button; over the molecule, an atom.
-  const c = toScreen(P[8]);
-  hs.cursor.x = c.x; hs.cursor.y = c.y;
-  notchProximity(c.x, c.y);
+  // Pointer: the index fingertip, through its own smoothing. Switching hands starts it fresh rather than
+  // dragging it across the screen.
+  if (hs.cursorKey !== h.key) { hs.cfx.reset(); hs.cfy.reset(); hs.cursorKey = h.key; }
+  const raw = toScreen(h.tip);
+  let cx = hs.cfx.filter(raw.x, now), cy = hs.cfy.filter(raw.y, now);
+  hs.curHist.push({ t: now, x: cx, y: cy });
+  while (hs.curHist.length && now - hs.curHist[0].t > 800) hs.curHist.shift();
+
+  // Pinch = click. Curling the index in to meet the thumb drags the fingertip down, so the click goes to whatever
+  // the ring was on when the fingers started to close, and the ring stays there until you let go.
+  if (h.gesture === 'Pinch' && h.prevGesture !== 'Pinch') {
+    h.pinchStart = now;
+    h.pinchDone = false;
+    // Only a deliberate pinch clicks: thumb and index were clearly apart a moment ago, and it isn't the tail of a
+    // two-hand grab.
+    h.pinchCancelled = now - h.lastOpenAt > 600 || now - hs.gripEndedAt < 600;
+    const peak = Math.max(0, ...h.gaps.map((e) => e.g));
+    const lockT = (h.gaps.filter((e) => e.g >= Math.max(0.5, peak * 0.85)).pop() || { t: now - 90 }).t;
+    const at = hs.curHist.filter((e) => e.t <= lockT).pop() || hs.curHist[0];
+    h.pinchAt = { x: at.x, y: at.y };
+    const before = hs.hoverHist.filter((e) => e.t <= lockT).pop();
+    h.pinchTarget = before?.btn ? { dom: before.btn } : before?.hit || null;
+    if (before?.btn) setHandHover(before.btn);
+  }
+  if (h.gesture === 'Pinch' && h.pinchAt) { cx = h.pinchAt.x; cy = h.pinchAt.y; }
+
+  // Over a button the ring snaps onto it and holds on until it is clearly off, so it doesn't flicker at the edge.
+  let btn = null;
   if (h.gesture !== 'Pinch') {
-    const btn = buttonAt(c.x, c.y);
+    btn = buttonNear(cx, cy);
     setHandHover(btn);
-    const hit = !btn && !tut.open && (h.gesture === 'Point' || h.gesture === 'Hand') ? pickAt(c.x, c.y) : null;
+    const hit = !btn && !tut.open && (h.gesture === 'Point' || h.gesture === 'Hand') ? pickAt(cx, cy) : null;
     state.hover = hit;
     setCursorLabel(hit);
     hs.hoverHist.push({ t: now, hit, btn });
+  } else btn = handHoverEl;
+  while (hs.hoverHist.length && now - hs.hoverHist[0].t > 800) hs.hoverHist.shift();
+  if (btn) {
+    const r = btn.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, d = Math.hypot(dx, dy);
+    const pull = Math.min(d * 0.35, 14) / (d || 1);
+    cx += dx * pull; cy += dy * pull;
   }
-  while (hs.hoverHist.length && now - hs.hoverHist[0].t > 600) hs.hoverHist.shift();
+  hs.cursor.x = cx; hs.cursor.y = cy;
+  notchProximity(cx, cy);
 
-  // Pinch: two quick pinches click whatever you were pointing at (an atom, a bond or a button), like a mouse
-  // double-click. The target is locked when the first pinch starts, because closing the fingers moves the
-  // fingertip. A pinch held and moved rotates instead.
-  if (h.gesture === 'Pinch' && h.prevGesture !== 'Pinch') {
-    h.pinchStart = now;
-    h.pinchFrom = mid(P[4], P[8]);
-    h.pinchLast = h.pinchFrom;
-    h.pinchDragged = false;
-    if (hs.armed) h.pinchTarget = hs.armed.target;
-    else {
-      const before = hs.hoverHist.filter((e) => now - e.t > 80 && now - e.t < 450 && (e.hit || e.btn)).pop();
-      h.pinchTarget = before ? (before.btn ? { dom: before.btn } : before.hit) : null;
-    }
-  }
+  // The click fires as the fingers close. With a second hand in view it waits a moment, because both hands closing
+  // is a grab, not a click.
   if (h.gesture === 'Pinch') {
-    const m = mid(P[4], P[8]);
-    if (!h.pinchDragged && hDist(m, h.pinchFrom) > 0.035) { h.pinchDragged = true; disarm(); }
-    if (h.pinchDragged && !tut.open) rotateBy((m.x - h.pinchLast.x) * 4.4 * hs.sens, (m.y - h.pinchLast.y) * 4.4 * hs.sens);
-    h.pinchLast = m;
-  } else if (h.prevGesture === 'Pinch') {
-    endPinch(h, now, false);
-  }
-  if (hs.armed && now - hs.armed.t > DOUBLE_PINCH_MS) disarm();
-
-  // Open palm: move to rotate. Fast flicks are swipes, so they don't rotate. While the guide is open, hands
-  // don't move the molecule behind it.
-  if (h.prevPalm && h.gesture === 'Open palm' && now - h.stableSince > 150 && !tut.open) {
-    const dx = h.palm.x - h.prevPalm.x, dy = h.palm.y - h.prevPalm.y;
-    const speed = Math.hypot(dx, dy) / Math.max((now - h.prevPalmT) / 1000, 0.008);
-    if (speed < 1.1) {
-      const yaw = dx * 3.4 * hs.sens, pitch = dy * 2.8 * hs.sens;
-      rotateBy(yaw, pitch);
-      hs.rotHist.push({ t: now, yaw, pitch });
+    if (!h.pinchDone && !h.pinchCancelled && now - h.pinchStart >= (visible.length > 1 ? 220 : 0)) {
+      h.pinchDone = true;
+      handClick(h.pinchTarget);
     }
+  } else if (h.prevGesture === 'Pinch') {
+    if (!h.pinchDone && !h.pinchCancelled) handClick(h.pinchTarget); // a quick pinch, opened before the wait ended
+    h.pinchDone = false;
+    h.pinchAt = null;
   }
-  while (hs.rotHist.length && now - hs.rotHist[0].t > 350) hs.rotHist.shift();
+
+  // Open hand: the molecule turns the way your hand turns, as if it sat in your palm. Fast sideways sweeps are
+  // swipes, so they don't turn it. A brief misread of the hand's shape mid-turn doesn't let go.
+  const palmSpeed = h.prevPalm ? hDist(h.palm, h.prevPalm) / Math.max((now - h.prevPalmT) / 1000, 0.008) : 0;
+  const dtTurn = h.prevPalm ? Math.max((now - h.prevPalmT) / 1000, 0.008) : 0.033;
   h.prevPalm = { ...h.palm };
   h.prevPalmT = now;
+  if (h.gesture === 'Open palm' && now - h.stableSince > 120) h.turnLive = now;
+  const following = h.qS && now - h.turnLive < 300 && (h.gesture === 'Open palm' || h.gesture === 'Hand');
+  // How far the hand has really turned since it opened (jitter cancels out here, where a running sum wouldn't).
+  if (!following) { h.turnRef = null; h.turnMax = 0; }
+  else if (!h.turnRef) h.turnRef = h.qS.clone();
+  else h.turnMax = Math.max(h.turnMax, h.qS.angleTo(h.turnRef));
+  if (following && tut.open && h.turnMax > 0.9) tutPractice('turn');
+  if (following) {
+    ctrl.vYaw = ctrl.vPitch = ctrl.vRoll = 0;
+    const d = _tq.copy(h.qS).multiply(_tq2.copy(h.qPrev).invert());
+    if (d.w < 0) d.set(-d.x, -d.y, -d.z, -d.w);
+    const ang = 2 * Math.acos(Math.min(1, d.w));
+    // Ignore the tiny wobble of a still hand; a deliberate turn passes straight through.
+    const k = palmSpeed < 1.1 ? smooth01(ang / dtTurn, 0.1, 0.4) : 0;
+    const sinHalf = Math.sqrt(Math.max(0, 1 - d.w * d.w));
+    if (k > 0 && sinHalf > 1e-6) {
+      // The webcam faces you, so its x and y run opposite to yours: flip them to get the turn as you see it,
+      // then turn it from the view into the scene.
+      _ta.set(-d.x / sinHalf, -d.y / sinHalf, d.z / sinHalf).applyQuaternion(camera.quaternion);
+      // In the guide it is practice only: the molecule behind it stays put.
+      if (!tut.open) {
+        const q = new THREE.Quaternion().setFromAxisAngle(_ta, ang * k);
+        ctrl.qT.premultiply(q).normalize();
+        hs.rotHist.push({ t: now, q });
+      }
+    }
+  }
+  while (hs.rotHist.length && now - hs.rotHist[0].t > 400) hs.rotHist.shift();
 
-  // Swipe: quick horizontal sweep of an open hand.
-  h.hist.push({ x: h.palm.x, y: h.palm.y, t: now });
-  while (h.hist.length && now - h.hist[0].t > 260) h.hist.shift();
-  if ((h.gesture === 'Open palm' || h.gesture === 'Hand') && now > h.swipeReadyAt && h.hist.length > 3) {
-    const a = h.hist[0], b = h.hist[h.hist.length - 1];
-    const dx = b.x - a.x, dy = b.y - a.y;
-    if (Math.abs(dx) > 0.26 && Math.abs(dy) < Math.abs(dx) * 0.6) {
+  // Swipe: a quick sideways sweep. Any open-ish hand counts (a fast hand blurs, so its shape is often misread), but
+  // not a pinch or a fist. Straight after a swipe, a sweep back the other way is only your hand coming back, so
+  // it is ignored for a moment.
+  h.hist.push({ x: h.palm.x, y: h.palm.y, t: now, open: h.gesture === 'Open palm' || h.gesture === 'Hand' });
+  while (h.hist.length && now - h.hist[0].t > 400) h.hist.shift();
+  if (!grabbing(h) && now > h.swipeReadyAt && h.hist.length >= 4) {
+    const b = h.hist[h.hist.length - 1];
+    let a = h.hist[0];
+    for (const e of h.hist) if (Math.abs(b.x - e.x) > Math.abs(b.x - a.x)) a = e;
+    const dx = b.x - a.x, dy = b.y - a.y, dir = dx < 0 ? 1 : -1;
+    const speed = Math.abs(dx) / Math.max((b.t - a.t) / 1000, 0.05);
+    const openShare = h.hist.filter((e) => e.open).length / h.hist.length;
+    const comingBack = dir !== hs.swipe.dir && now - hs.swipe.t < 1100;
+    if (Math.abs(dx) > 0.2 && Math.abs(dy) < Math.abs(dx) * 0.7 && speed > 0.8 && openShare >= 0.5 && !comingBack) {
       if (tut.open) {
         // In the guide, swipes turn its pages.
         tutPractice('swipe');
-        stepTutorial(dx < 0 ? 1 : -1);
+        stepTutorial(dir);
       } else {
-        for (const r of hs.rotHist) rotateBy(-r.yaw, -r.pitch);
+        // Undo any turn the start of the sweep made.
+        for (let i = hs.rotHist.length - 1; i >= 0; i--) ctrl.qT.premultiply(hs.rotHist[i].q.invert());
+        ctrl.qT.normalize();
         hs.rotHist.length = 0;
-        const label = nav(dx < 0 ? 1 : -1);
-        toast(`${dx < 0 ? 'Swipe left → next' : 'Swipe right → back'} · ${label}`);
+        const label = nav(dir);
+        toast(`${dir > 0 ? 'Swipe left → next' : 'Swipe right → back'} · ${label}`);
       }
-      h.swipeReadyAt = now + 900;
+      hs.swipe = { dir, t: now };
+      h.swipeReadyAt = now + 650;
       h.hist.length = 0;
       h.holdKind = null;
     }
   }
 
-  // Hold still: open palm toggles pause, fist resets the view. Not straight after a two-hand grab, when the
-  // hand left over is often still a fist.
-  if ((h.gesture === 'Open palm' || h.gesture === 'Fist') && now - hs.gripEndedAt > 1200) {
-    if (h.holdKind !== h.gesture || !h.holdAnchor || hDist(h.palm, h.holdAnchor) > Math.max(0.02, h.size * 0.22)) {
-      h.holdKind = h.gesture; h.holdStart = now; h.holdAnchor = { ...h.palm }; h.holdFired = false;
+  // Hold still: open palm toggles pause, fist resets the view. A palm that has been turning the molecule is
+  // showing it off, not asking for a pause, so it doesn't count until the hand closes or leaves. Nor does the
+  // hand left over straight after a two-hand grab, which is often still a fist.
+  const palmHold = h.gesture === 'Open palm' && h.turnMax < 0.3;
+  if ((palmHold || h.gesture === 'Fist') && now - hs.gripEndedAt > 1200) {
+    if (h.holdKind !== h.gesture || !h.holdAnchor || hDist(h.palm, h.holdAnchor) > Math.max(0.02, h.size * 0.22)
+      || (h.qS && h.holdQ && h.qS.angleTo(h.holdQ) > 0.2)) {
+      h.holdKind = h.gesture; h.holdStart = now; h.holdAnchor = { ...h.palm }; h.holdFired = false; h.holdQ = h.qS?.clone() || null;
     }
-    h.holdP = clamp((now - h.holdStart) / (h.gesture === 'Fist' ? 800 : 1100), 0, 1);
+    h.holdP = clamp((now - h.holdStart) / (h.gesture === 'Fist' ? 800 : 1500), 0, 1);
     if (h.holdP >= 1 && !h.holdFired) {
       h.holdFired = true;
       if (tut.open) tutPractice('hold');
@@ -3497,8 +3601,8 @@ function grip(visible, now) {
   const d = hDist(a.palm, b.palm);
   const ang = Math.atan2(b.palm.y - a.palm.y, b.palm.x - a.palm.x);
   const m = mid(a.palm, b.palm);
-  for (const h of visible) { h.pinchDragged = true; h.holdKind = null; h.holdP = 0; }
-  disarm();
+  // Closing both hands is a grab, so neither pinch clicks.
+  for (const h of visible) { h.pinchCancelled = true; h.holdKind = null; h.holdP = 0; }
   const g = hs.grip;
   if (!g) {
     hs.grip = { d0: d, z0: state.zoomT, ang, m, t: now, a: { ...a.palm }, b: { ...b.palm }, vYaw: 0, vPitch: 0, vRoll: 0, moved: 0 };
@@ -3535,27 +3639,6 @@ function releaseGrip(now) {
   ctrl.vRoll = clamp(g.vRoll, -4, 4);
 }
 
-const DOUBLE_PINCH_MS = 800;
-
-function endPinch(h, now, lost) {
-  if (!lost && !h.pinchDragged && now - h.pinchStart < 650) {
-    if (hs.armed && now - hs.armed.t < DOUBLE_PINCH_MS) {
-      handClick(hs.armed.target);
-      disarm();
-    } else {
-      // First pinch of a double-pinch: remember the target and wait for the second.
-      hs.armed = { target: h.pinchTarget, t: now };
-      cursorEl.classList.add('armed');
-    }
-  }
-  h.pinchDragged = false;
-}
-
-function disarm() {
-  hs.armed = null;
-  cursorEl.classList.remove('armed');
-}
-
 function handClick(target) {
   tutPractice('click');
   cursorEl.classList.remove('clicked');
@@ -3590,6 +3673,17 @@ const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 function buttonAt(x, y) {
   const el = document.elementFromPoint(x, y);
   return el?.closest?.('button:not([disabled])') || null;
+}
+// The button under the ring, with some give: the one already hovered keeps hold until the ring is 16px clear of
+// it (while it is still on screen), and a ring just off a button's edge still finds it.
+function buttonNear(x, y) {
+  const cur = handHoverEl;
+  if (cur?.isConnected && !cur.disabled) {
+    const r = cur.getBoundingClientRect();
+    if (r.width && x > r.left - 16 && x < r.right + 16 && y > r.top - 16 && y < r.bottom + 16
+      && buttonAt(r.left + r.width / 2, r.top + r.height / 2) === cur) return cur;
+  }
+  return buttonAt(x, y) || buttonAt(x + 10, y) || buttonAt(x - 10, y) || buttonAt(x, y + 10) || buttonAt(x, y - 10);
 }
 let handHoverEl = null;
 function setHandHover(el) {
@@ -3656,7 +3750,7 @@ function drawPip(visible) {
   }
 }
 
-const GESTURE_TEXT = { 'Open palm': 'Open palm · rotate', Point: 'Point · highlight', Pinch: 'Pinch · select / rotate', Fist: 'Fist · hold to reset', Hand: 'Hand' };
+const GESTURE_TEXT = { 'Open palm': 'Open hand · turn it to turn the molecule', Point: 'Point · aim', Pinch: 'Pinch · click', Fist: 'Fist · hold to reset', Hand: 'Hand' };
 function updateHandStatus(visible, now = performance.now()) {
   // Hint: ask for a hand until one appears, then show the gesture guide for a while.
   if (visible.length && !hs.everSeen) { hs.everSeen = true; hs.guideUntil = now + 25000; }
@@ -3771,7 +3865,7 @@ $('btnCalib').addEventListener('click', startCalibration);
 $('sens').addEventListener('input', (e) => { hs.sens = Number(e.target.value); });
 
 /* ============================================================
-   Hand guide: a short tutorial shown on the first visit, reopened from the side button. Each step plays a 3D
+   Hand guide: a short tutorial shown every time the page opens, reopened from the side button. Each step plays a 3D
    virtual hand acting out one gesture on an example molecule, so you see what to do and what it does.
    ============================================================ */
 
@@ -4163,20 +4257,34 @@ const TUTORIAL = [
     },
   },
   {
-    title: 'Double-pinch to click',
-    text: 'Tap your thumb and index finger together twice, quickly. It clicks whatever the ring is on, like a mouse.',
-    try: 'click', dur: 6.6, keyT: 3.2,
+    title: 'Pinch to click',
+    text: 'Aim the ring, then tap your thumb and index finger together once. It clicks whatever the ring is on, like a mouse: an atom, or a button in the top bar.',
+    try: 'click', dur: 5.6, keyT: 2.2,
     play(t, s) {
-      const p = Math.max(pinchCurve(t, 1.2), pinchCurve(t, 1.9));
+      const p = pinchCurve(t, 1.6);
       setPose(s, 'aim', 'pinch', p);
       atHandDepth(molPoint(s, O1), s.at);
       s.anchor = 'pinch'; s.cursor = 'anchor';
       s.g = p > 0.6 ? 'Pinch' : 'Point';
       s.yaw = 0.55; s.pitch = -0.1; s.roll = 0.3;
-      s.armed = t > 1.64 && t < 2.34;
-      s.clickAt = 2.34;
-      s.sel = seg(t, 2.34, 2.6) * (1 - seg(t, 6.0, 6.4));
-      s.count = t > 1.3 && t < 1.95 ? '1' : t >= 1.95 && t < 2.9 ? '2' : '';
+      s.clickAt = 1.72;
+      s.sel = seg(t, 1.72, 1.98) * (1 - seg(t, 5.0, 5.4));
+    },
+  },
+  {
+    title: 'Turn your hand to turn it',
+    text: 'Hold your hand open and turn it slowly, as if the molecule sat in your palm. Turn your palm away to show the back of your hand, and the molecule turns round with it.',
+    try: 'turn', dur: 7.2, keyT: 3.0,
+    play(t, s) {
+      // Palm to the screen, round until the back of the hand faces it, a pause, then back: the molecule copies it.
+      const turn = ease.inOut(seg(t, 0.9, 3.0)) - ease.inOut(seg(t, 4.3, 6.3));
+      setPose(s, 'open', 'open');
+      s.anchor = 'palm';
+      s.at.set(13, -4, HAND_Z);
+      s.yaw = 0.25 + turn * 2.6; s.pitch = -0.1; s.roll = 0.05;
+      s.mol.yaw = turn * 2.6;
+      s.g = 'Open palm';
+      if (t > 1.0 && t < 6.3) s.badge = ['Turns with your hand', 'live'];
     },
   },
   {
@@ -4260,7 +4368,7 @@ function freshDemoState() {
     mol: { x: -8, y: 1.5, z: -6, yaw: 0, pitch: 0, roll: 0, scale: 1 },
     left: null, grip: 0,
     group: 0, sel: 0,
-    cursor: null, g: 'Point', armed: false, clickAt: -1, hold: 0, count: '',
+    cursor: null, g: 'Point', clickAt: -1, hold: 0, count: '',
     skel: 0, trail: false, chips: -1, badge: null,
   };
 }
@@ -4348,7 +4456,6 @@ function renderDemo(dt) {
   setUi('cursorOn', !!cur, (v) => ui.cursor.classList.toggle('on', v));
   if (cur) ui.cursor.style.transform = `translate(${cur.x.toFixed(1)}px, ${cur.y.toFixed(1)}px)`;
   setUi('g', s.g, (v) => { ui.cursor.dataset.g = v; });
-  setUi('armed', s.armed, (v) => ui.cursor.classList.toggle('armed', v));
   ui.cursor.style.setProperty('--p', s.hold.toFixed(3));
   if (s.clickAt >= 0 && demo.prevT < s.clickAt && t >= s.clickAt) {
     ui.cursor.classList.remove('clicked');
@@ -4429,7 +4536,6 @@ function drawDemoOverlay(s, worldOf) {
 }
 const ACID_COL = new THREE.Color(GROUPS.acid.color);
 
-const TUT_KEY = 'aspirinLab.handGuideSeen';
 const tut = { open: false, step: 0, done: false };
 const tutDots = $('tutDots');
 tutDots.innerHTML = TUTORIAL.map(() => '<i></i>').join('');
@@ -4481,7 +4587,6 @@ function openTutorial() {
 function closeTutorial() {
   tut.open = false;
   $('tutorial').hidden = true;
-  try { localStorage.setItem(TUT_KEY, '1'); } catch { /* storage blocked: the guide simply shows again next visit */ }
 }
 function stepTutorial(dir) {
   const next = tut.step + dir;
@@ -4489,11 +4594,10 @@ function stepTutorial(dir) {
   tut.step = Math.max(0, next);
   renderTutorial();
 }
+// The guide opens every time the page does, so whoever is in front of the camera learns the hands first.
+// (Not on the claude.ai copy, which can't use the camera.)
 function maybeShowTutorial() {
-  if (isHosted()) return;
-  let seen = false;
-  try { seen = localStorage.getItem(TUT_KEY) === '1'; } catch { /* treat as not seen */ }
-  if (!seen) openTutorial();
+  if (!isHosted()) openTutorial();
 }
 $('btnGuide').hidden = isHosted();
 $('btnGuide').addEventListener('click', openTutorial);
@@ -4503,7 +4607,7 @@ $('tutClose').addEventListener('click', closeTutorial);
 
 function updateCursor(dt) {
   if (cursorEl.hidden) return;
-  const k = damp(38, dt);
+  const k = damp(24, dt);
   hs.cursor.sx += (hs.cursor.x - hs.cursor.sx) * k;
   hs.cursor.sy += (hs.cursor.y - hs.cursor.sy) * k;
   cursorEl.style.transform = `translate(${hs.cursor.sx.toFixed(1)}px, ${hs.cursor.sy.toFixed(1)}px)`;
