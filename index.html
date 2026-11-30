@@ -148,16 +148,17 @@ button { font: inherit; color: inherit; }
 }
 
 .modes {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: flex;
   padding: 4px; gap: 4px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
 }
 .modes button {
+  flex: 1 1 auto; padding: 0 8px; white-space: nowrap;
   height: 38px; border: 0; border-radius: 10px;
   background: transparent; color: var(--muted);
-  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -294,7 +295,7 @@ button { font: inherit; color: inherit; }
 .cap-nav { display: flex; align-items: center; gap: 10px; }
 
 /* Bonding views: one card at the bottom explains the idea on screen. */
-#concept {
+#concept, #bodyCard {
   --c: var(--violet);
   position: fixed; left: 50%;
   bottom: max(20px, env(safe-area-inset-bottom, 0px));
@@ -303,8 +304,21 @@ button { font: inherit; color: inherit; }
   padding: 16px 16px 14px 20px;
   display: grid; gap: 12px;
 }
-#concept.off { transform: translate(-50%, 10px); }
-#concept .cap-stage { color: var(--c); }
+#concept.off, #bodyCard.off { transform: translate(-50%, 10px); }
+#concept .cap-stage, #bodyCard .cap-stage { color: var(--c); }
+/* In the body: same card, a little wider, with equations, a pH scale and a timeline chart. */
+#bodyCard { width: min(680px, calc(100vw - 32px)); gap: 10px; }
+#bodyCard .cap-text { font-size: 15.5px; text-wrap: pretty; }
+.con-eq {
+  flex-basis: 100%;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  padding: 10px 12px; border-radius: 10px;
+  font-family: var(--mono); font-size: 15px; color: var(--fg);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line);
+}
+.con-eq i { font-style: normal; color: var(--c); }
+.con-eq small { flex-basis: 100%; font-size: 11.5px; color: var(--muted); }
+.ph-strip, .t-chart { flex-basis: 100%; width: 100%; height: auto; display: block; overflow: visible; }
 .con-visual { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .con-key {
   --k: var(--violet);
@@ -613,8 +627,10 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
   .tool span.lbl { display: none; }
   .keys { display: none; }
   #info { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-  #caption, #concept { bottom: max(12px, env(safe-area-inset-bottom, 0px)); padding: 14px; }
+  #caption, #concept, #bodyCard { bottom: max(12px, env(safe-area-inset-bottom, 0px)); padding: 14px; }
   body.has-info #concept { display: none; }
+  #bodyCard .cap-text { font-size: 14px; }
+  .modes { flex-wrap: wrap; }
   .modes button { font-size: 9.5px; letter-spacing: 0.06em; }
   .cap-text { font-size: 15px; }
   .cap-chip { margin-left: 0; }
@@ -671,6 +687,7 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
       <button type="button" role="tab" data-mode="bonding" aria-selected="false">BONDING</button>
       <button type="button" role="tab" data-mode="groups" aria-selected="false">FUNCTIONAL GROUPS</button>
       <button type="button" role="tab" data-mode="transfer" aria-selected="false">ACETYL TRANSFER</button>
+      <button type="button" role="tab" data-mode="body" aria-selected="false">IN THE BODY</button>
     </div>
 
     <div class="row" data-for="explore">
@@ -699,6 +716,7 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
         <button type="button" data-speed="2" aria-pressed="false">2×</button>
       </div>
     </div>
+    <div class="row" data-for="body" id="bodyChips" hidden></div>
 
     <div class="divider"></div>
 
@@ -731,7 +749,7 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
       </div>
     </div>
 
-    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> modes · <kbd>Space</kbd> play/pause · <kbd>[</kbd><kbd>]</kbd> next step · <kbd>R</kbd> reset · <kbd>M</kbd> model · <kbd>H</kbd> hydrogens · <kbd>Esc</kbd> deselect</p>
+    <p class="keys"><kbd>1</kbd>–<kbd>5</kbd> modes · <kbd>Space</kbd> play/pause · <kbd>[</kbd><kbd>]</kbd> next step · <kbd>R</kbd> reset · <kbd>M</kbd> model · <kbd>H</kbd> hydrogens · <kbd>Esc</kbd> deselect</p>
   </div>
 </nav>
 
@@ -781,6 +799,20 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
     <button class="icon-btn" type="button" id="conPrev" aria-label="Previous idea"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="con-dots" id="conDots"></div>
     <button class="icon-btn" type="button" id="conNext" aria-label="Next idea"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<section class="card fade-card off" id="bodyCard" aria-live="polite">
+  <div class="cap-top">
+    <span class="cap-stage" id="bodyStepLbl">In the body · 1 of 7</span>
+    <span class="cap-title" id="bodyTitle">Stomach</span>
+  </div>
+  <p class="cap-text" id="bodyText"></p>
+  <div class="con-visual" id="bodyVisual"></div>
+  <div class="cap-nav">
+    <button class="icon-btn" type="button" id="bodyPrev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="con-dots" id="bodyDots"></div>
+    <button class="icon-btn" type="button" id="bodyNext" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -1660,6 +1692,8 @@ const state = {
   hover: null,
   group: 'ring',
   concept: 'hybrid',
+  bodyStep: 'stomach',
+  bt: 0, // seconds since the current In-the-body step started
   t: 0,
   playing: false,
   speed: 1,
@@ -1725,7 +1759,8 @@ const framing = { p: V(), d: 18 };
 
 function aspectFactor() {
   // Portrait screens need the camera further back to fit the scene's width.
-  return Math.max(1, (state.mode === 'transfer' ? 1.2 : 0.82) / camera.aspect);
+  const wide = state.mode === 'transfer' || (state.mode === 'body' && BODY_ORDER.indexOf(state.bodyStep) >= 5);
+  return Math.max(1, (wide ? 1.2 : 0.82) / camera.aspect);
 }
 
 /* ============================================================
@@ -1736,7 +1771,7 @@ const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 
 function pickAt(x, y) {
-  if (state.mode === 'transfer') return null;
+  if (state.mode === 'transfer' || state.mode === 'body') return null;
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const atomMeshes = aspirinAtoms.filter((r) => r.mesh.visible && r.sc > 0.05 && r.op > 0.05).map((r) => r.mesh);
@@ -1774,9 +1809,9 @@ function computeTargets(time) {
     r.gcT.copy(COL.black);
     r.opT = 1;
     r.scT = baseRadius(r);
-    if (r.kind === 'aspirin' && r.el === 'H' && !state.showH) r.scT = 0;
+    if ((r.kind === 'aspirin' || r.kind === 'body') && r.el === 'H' && !state.showH) r.scT = 0;
     if (r.kind === 'residue') r.opT = state.enzymeVis;
-    if (r.kind === 'aa') r.opT = 0;
+    if (r.kind === 'aa' || r.kind === 'body') r.opT = 0;
   }
   for (const b of bonds) { b.glowT = 0; b.gcT.copy(COL.black); }
 
@@ -1817,6 +1852,8 @@ function computeTargets(time) {
     }
     for (const b of aspirinBonds) if (b.a.group === state.group && b.b.group === state.group) { b.glowT = 1.0; b.gcT.copy(gc); }
     if (state.hover?.type === 'atom' && state.hover.rec.group !== state.group) state.hover.rec.opT = 0.45;
+  } else if (mode === 'body') {
+    // Set in bodyTargets() below, after the bond defaults.
   } else {
     const { stage, u } = tl;
     const acetylGlow = [0, 1.5 * seg(u, 0.25, 0.65), 1.8, 1.2, 1.0][stage];
@@ -1852,6 +1889,7 @@ function computeTargets(time) {
     serOHBond.visT = 1;
     salOHBond.visT = 0;
   }
+  bodyTargets(time);
 }
 
 // Returns true while any atom size, opacity or bond visibility is still changing (bond geometry then needs updating).
@@ -1926,7 +1964,7 @@ function updateBonds() {
     localPos(b.a, pa);
     localPos(b.b, pb);
     pm.addVectors(pa, pb).multiplyScalar(0.5);
-    const styled = b.aspirin || b.aa || b === esterBond;
+    const styled = b.aspirin || b.aa || b.body || b === esterBond;
     const styleK = styled ? 1 - state.styleMix : 1;
     const presence = clamp(Math.min(b.a.sc, b.b.sc) / 0.15, 0, 1);
     const visible = Math.min(b.a.op, b.b.op) > 0.01;
@@ -2061,12 +2099,19 @@ function updatePoses(dt) {
     aspirinG.quaternion.slerp(_q1.identity(), k);
     tl.aCur += (0 - tl.aCur) * k;
     tl.hgCur += (0 - tl.hgCur) * k;
-    tl.h1Cur += (0 - tl.h1Cur) * k;
+    // In the body, aspirin loses its acid H⁺ from the small intestine on.
+    const h1T = state.mode === 'body' && BODY_ORDER.indexOf(state.bodyStep) >= 1 ? 1 : 0;
+    tl.h1Cur += (h1T - tl.h1Cur) * (h1T ? damp(1.6, dt) : k);
     tl.salCur += (1 - tl.salCur) * k;
   }
   // Acetyl group: attached to aspirin, or carried across to Ser530.
   acetylG.position.copy(aspirinG.position).lerp(dStage, tl.aCur);
   acetylG.quaternion.copy(aspirinG.quaternion).slerp(qBound, tl.aCur);
+  // In the body: the acetyl group swings round on C8 and leaves as acetic acid, and later O2 leaves as water.
+  bodyOffsets(k);
+  acetylG.quaternion.premultiply(bodyOff.q);
+  acetylG.position.add(bodyOff.ac).add(_v1.copy(molPos[12])).sub(_v2.copy(molPos[12]).applyQuaternion(bodyOff.q));
+  A[9].mesh.position.copy(molPos[9]).add(bodyOff.o2);
 
   // Acid H drifts away as H+ when aspirin ionises.
   A[10].mesh.position.copy(molPos[10]).addScaledVector(_v1.subVectors(molPos[10], molPos[9]).normalize(), tl.h1Cur * 3.2);
@@ -2701,6 +2746,742 @@ function bondFactsHTML(b) {
 }
 
 /* ============================================================
+   In the body: what happens to aspirin after it's swallowed, acted out on the molecule itself (absorption,
+   hydrolysis, conjugation, excretion), then a platelet beside a stomach-lining cell to show why one COX-1 block
+   lowers clotting but raises the risk of stomach bleeding
+   ============================================================ */
+
+const RAD = Math.PI / 180;
+const PKA = 3.5;
+// Henderson–Hasselbalch: the share of aspirin still holding its H⁺ (neutral) at a given pH.
+const neutralPct = (pH) => 100 / (1 + Math.pow(10, pH - PKA));
+const fmtPct = (p) => (p >= 10 ? p.toFixed(0) : p >= 0.095 ? p.toFixed(1) : p.toFixed(2)) + '%';
+
+const BODY_ORDER = ['stomach', 'intestine', 'hydrolysis', 'liver', 'kidneys', 'cells', 'bleeding'];
+const BODY = {
+  stomach: {
+    title: 'Stomach', chip: 'Stomach', color: '#ff9a3c',
+    text: 'Stomach acid is about pH 1.5, far below aspirin’s pKa of 3.5, so the –COOH group keeps its H⁺. Neutral aspirin is non-polar enough to diffuse through cell membranes, so some of it is absorbed here.',
+  },
+  intestine: {
+    title: 'Small intestine', chip: 'Intestine', color: '#45e0ea',
+    text: 'At about pH 6.5, almost every aspirin molecule loses its H⁺ and becomes an ion. Ions cross membranes slowly, but the folds and villi of the intestine give it a huge surface area, so most of the dose is absorbed here.',
+  },
+  hydrolysis: {
+    title: 'Hydrolysis', chip: 'Hydrolysis', color: '#ff5a5f',
+    text: 'Esterase enzymes in the gut wall, blood and liver add water across the ester bond, splitting aspirin into salicylate and acetic acid. That is why aspirin’s half-life in the blood is only about 20 minutes.',
+  },
+  liver: {
+    title: 'Liver', chip: 'Liver', color: '#8b7bff',
+    text: 'Liver enzymes join salicylate to the amino acid glycine with a new amide bond, giving off water in a condensation reaction. The product, salicyluric acid, is the main form that leaves the body.',
+  },
+  kidneys: {
+    title: 'Kidneys and timing', chip: 'Kidneys', color: '#46e0a2',
+    text: 'The products are polar ions that hydrogen-bond with water, so they stay dissolved in the blood and the kidneys filter them into urine. The drug is mostly gone within a day, but its effect on platelets lasts much longer.',
+  },
+  cells: {
+    title: 'Platelets vs stomach cells', chip: 'Platelet vs stomach', color: '#f2c14e',
+    text: 'Aspirin acetylates COX-1 in both cells. A platelet has no nucleus, so it can’t make new COX-1: it stays blocked for the rest of its 7–10 day life and makes less thromboxane A₂. The stomach cell makes less prostaglandin E₂, which normally keeps its mucus shield thick.',
+  },
+  bleeding: {
+    title: 'Fewer clots, more bleeding', chip: 'Bleeding risk', color: '#ff5a5f',
+    text: 'Without thromboxane A₂, platelets don’t clump, which is why low-dose aspirin is prescribed to some people at risk of a heart attack or stroke. In the stomach, acid gets through the thinner shield and damages the lining, and platelets that can’t clump let that damage bleed.',
+  },
+};
+
+// --- Card visuals: a pH scale, reaction equations and a timeline chart.
+const MONO = 'font-family="IBM Plex Mono, monospace"';
+function phStrip(active) {
+  const x = (pH) => 18 + (pH / 8) * 564;
+  const col = BODY[active].color;
+  const spots = [['stomach', 'Stomach', 1.5, 'middle'], ['intestine', 'Intestine', 6.5, 'end'], ['blood', 'Blood', 7.4, 'middle']];
+  return `<svg class="ph-strip" viewBox="0 0 600 56" role="img" aria-label="pH scale: aspirin is neutral in the stomach and ionized in the intestine and blood">
+    <defs><linearGradient id="phGrad" x1="0" x2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="0.45" stop-color="#ff9a3c"/><stop offset="0.8" stop-color="#f2d38a"/><stop offset="1" stop-color="#46e0a2"/></linearGradient></defs>
+    <rect x="18" y="24" width="564" height="7" rx="3.5" fill="url(#phGrad)" opacity="0.5"/>
+    <line x1="${x(PKA)}" x2="${x(PKA)}" y1="17" y2="38" stroke="#e9ecf6" stroke-dasharray="3 3" opacity="0.7"/>
+    <text x="${x(PKA)}" y="51" text-anchor="middle" fill="#aab1c6" font-size="11" ${MONO}>pKa ${PKA}</text>
+    ${spots.map(([k, name, pH, anchor]) => {
+      const on = k === active, px = x(pH);
+      return `<circle cx="${px}" cy="27.5" r="${on ? 7 : 4.5}" fill="${on ? '#fff' : '#0b0e18'}" stroke="${on ? col : '#8d95ae'}" stroke-width="2"/>
+        <text x="${px}" y="12" text-anchor="${anchor}" fill="${on ? '#fff' : '#8d95ae'}" font-size="11.5" ${MONO}>${name} pH ${pH}</text>
+        <text x="${px}" y="51" text-anchor="${anchor}" fill="${on ? col : '#8d95ae'}" font-size="11" ${MONO}>${fmtPct(neutralPct(pH))} neutral</text>`;
+    }).join('')}
+  </svg>`;
+}
+const pkaNote = '<span class="con-note">Share still neutral = 1 ÷ (1 + 10<sup>pH − pKa</sup>). Neutral molecules cross the fatty cell membrane easily; ions don’t.</span>';
+const eqn = (l, r, words) => `<div class="con-eq"><span>${l}</span><i>→</i><span>${r}</span><small>${words}</small></div>`;
+
+// Relative levels after one dose: aspirin absorbed (t½ ≈ 10 min) and hydrolysed (t½ ≈ 20 min) to salicylate
+// (eliminated, t½ ≈ 2.5 h). Platelet COX-1 gets acetylated while aspirin is in the blood, then recovers only as new
+// platelets replace old ones, about 10% a day.
+let chartSVG = '';
+function timeChart() {
+  if (chartSVG) return chartSVG;
+  const ka = Math.LN2 / 10, ke = Math.LN2 / 20, ks = Math.LN2 / 150, kp = 0.09, LIFE = 10 * 1440;
+  const T0 = 3, T1 = 14 * 1440, N = 160, dt = 0.25;
+  let g = 1, a = 0, s = 0, p = 0, t = 0;
+  const rows = [];
+  for (let i = 0; i < N; i++) {
+    const m = T0 * Math.pow(T1 / T0, i / (N - 1));
+    while (t < m) {
+      const da = ka * g - ke * a, ds = ke * a - ks * s;
+      p += kp * (a / 0.5) * (1 - p) * dt;
+      g -= ka * g * dt; a += da * dt; s += ds * dt; t += dt;
+    }
+    rows.push([m, a, s, p * Math.max(0, 1 - m / LIFE)]);
+  }
+  const maxA = Math.max(...rows.map((r) => r[1])), maxS = Math.max(...rows.map((r) => r[2]));
+  const X = (m) => 44 + (Math.log(m / T0) / Math.log(T1 / T0)) * 540;
+  const Y = (v) => 98 - v * 82;
+  const path = (k, max) => rows.map((r, i) => `${i ? 'L' : 'M'}${X(r[0]).toFixed(1)} ${Y(r[k] / max).toFixed(1)}`).join('');
+  const ticks = [[10, '10 min'], [60, '1 h'], [360, '6 h'], [1440, '1 day'], [10080, '1 week']];
+  chartSVG = `<svg class="t-chart" viewBox="0 0 600 120" role="img" aria-label="Aspirin leaves the blood within hours and salicylate within a day, but platelets stay blocked for about a week">
+    <line x1="44" x2="584" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(160,175,255,0.28)"/>
+    <line x1="44" x2="44" y1="${Y(1)}" y2="${Y(0)}" stroke="rgba(160,175,255,0.28)"/>
+    <text x="38" y="${Y(1) + 4}" text-anchor="end" fill="#5d6582" font-size="10" ${MONO}>peak</text>
+    <text x="38" y="${Y(0) + 3}" text-anchor="end" fill="#5d6582" font-size="10" ${MONO}>0</text>
+    ${ticks.map(([m, l]) => `<line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(0) + 4}" stroke="rgba(160,175,255,0.4)"/><text x="${X(m)}" y="${Y(0) + 17}" text-anchor="middle" fill="#8d95ae" font-size="10.5" ${MONO}>${l}</text>`).join('')}
+    <path d="${path(3, 1)}L${X(T1)} ${Y(0)}L${X(T0)} ${Y(0)}Z" fill="rgba(139,123,255,0.13)"/>
+    <path d="${path(3, 1)}" fill="none" stroke="#8b7bff" stroke-width="2"/>
+    <path d="${path(2, maxS)}" fill="none" stroke="#45e0ea" stroke-width="2"/>
+    <path d="${path(1, maxA)}" fill="none" stroke="#ff9a3c" stroke-width="2.2"/>
+  </svg>`;
+  return chartSVG;
+}
+
+BODY.stomach.visual = () => phStrip('stomach') + pkaNote;
+BODY.intestine.visual = () => phStrip('intestine') + pkaNote;
+BODY.hydrolysis.visual = () => eqn('C₉H₇O₄⁻ + H₂O', 'C₇H₅O₃⁻ + CH₃COOH', 'acetylsalicylate + water → salicylate + acetic acid')
+  + '<span class="con-note">The same ester bond breaks when aspirin acetylates COX. There, the O–H of Ser530 attacks the acetyl carbon instead of water.</span>';
+BODY.liver.visual = () => eqn('C₇H₅O₃⁻ + C₂H₅NO₂', 'C₉H₈NO₄⁻ + H₂O', 'salicylate + glycine → salicylurate (salicyluric acid) + water')
+  + '<span class="con-note">Smaller amounts are joined to glucuronic acid instead, or leave the body unchanged.</span>';
+BODY.kidneys.visual = () => timeChart()
+  + conKey('#ff9a3c', '<b>Aspirin</b> t½ ≈ 20 min') + conKey('#45e0ea', '<b>Salicylate</b> t½ ≈ 2–3 h')
+  + conKey('#8b7bff', '<b>Platelets blocked</b> 7–10 days')
+  + '<span class="con-note">Approximate, for one adult dose. Each curve is scaled to its own peak, and time is on a log scale.</span>';
+BODY.cells.visual = () => conKey('#f2c14e', '<b>Platelet</b> COX-1 → TXA₂ → clumping')
+  + conKey('#ff7ad9', '<b>Stomach cell</b> COX-1 → PGE₂ → mucus + HCO₃⁻')
+  + conKey('#ff9a3c', '<b>Orange tag</b> acetylated');
+BODY.bleeding.visual = () => conKey('#46e0a2', '<b>Benefit</b> fewer clots in heart and brain arteries')
+  + conKey('#ff5a5f', '<b>Risk</b> stomach ulcers that bleed more easily');
+
+// --- Extra atoms for the reactions: water, glycine, and a few waters that dissolve the final product.
+const bodyAtoms = [];
+const bodyBonds = [];
+function bAtom(el) {
+  const r = addAtom(root, el, V(), { kind: 'body', label: el });
+  r.op = 0; r.opT = 0; r.pT = V(); r.init = false;
+  bodyAtoms.push(r);
+  return r;
+}
+function bBond(a, b, order, extra = {}) {
+  const bd = addBond(a, b, order, { body: true, vis: 0, visT: 0, ...extra });
+  bodyBonds.push(bd);
+  return bd;
+}
+const mp = (n) => molPos[n];
+const hohHalf = 52.25 * RAD; // half of water's 104.5° angle
+
+// Hydrolysis: water attacks the acetyl carbon (C8) from the more open face of its flat C=O group.
+const n8 = V().crossVectors(V().subVectors(mp(13), mp(12)), V().subVectors(mp(14), mp(12))).normalize();
+const roomAt = (p) => Math.min(...ATOM_DEFS.map((d) => molPos[d.n].distanceTo(p)));
+const att = roomAt(mp(12).clone().addScaledVector(n8, 2.4)) >= roomAt(mp(12).clone().addScaledVector(n8, -2.4)) ? n8 : n8.clone().negate();
+const leaveDir = V().subVectors(mp(12), mp(11)).normalize(); // the acetyl group leaves straight out along the old ester bond
+const wSide = V().crossVectors(att, leaveDir).normalize();
+// Water's H atoms sit on the far side of its O from the carbon it attacks.
+const wH = (s, out) => out.copy(att).multiplyScalar(Math.cos(hohHalf)).addScaledVector(wSide, s * Math.sin(hohHalf)).multiplyScalar(0.96);
+const wStart = mp(12).clone().addScaledVector(att, 9).addScaledVector(leaveDir, 2.5).addScaledVector(wSide, 2);
+const wAttack = mp(12).clone().addScaledVector(att, 1.6);
+const attLift = att.clone().multiplyScalar(0.7);
+// Acetic acid is the acetyl group plus water's O–H where O3 was; salicylate's O3 gets water's other H.
+const aceticOH = mp(11).clone().addScaledVector(V().subVectors(mp(2), mp(11)).normalize(), 0.97); // in the acetyl group's frame
+const phenolH = mp(11).clone().addScaledVector(leaveDir, 0.97);
+const bw = { O: bAtom('O'), Ha: bAtom('H'), Hb: bAtom('H') };
+const bwOHa = bBond(bw.O, bw.Ha, 1), bwOHb = bBond(bw.O, bw.Hb, 1);
+const bwOC8 = bBond(bw.O, A[12], 1);
+const bO3Hb = bBond(A[11], bw.Hb, 1);
+
+// Conjugation: glycine's N takes the place of the carboxylate's O2, forming an amide. Glycine arrives as –NH₃⁺;
+// two of those H atoms leave with O2 as water.
+const bC7O2 = aspirinBonds.find((b) => (b.a === A[9] && b.b === A[7]) || (b.a === A[7] && b.b === A[9]));
+const uN = V().subVectors(mp(9), mp(7)).normalize();
+const pN = V().crossVectors(V().subVectors(mp(8), mp(7)), V().subVectors(mp(9), mp(7))).normalize();
+const wN = V().crossVectors(pN, uN).normalize();
+const gp = { N: mp(7).clone().addScaledVector(uN, 1.34) };
+{
+  const salPts = ATOM_DEFS.filter((d) => !d.acetyl && d.n !== 9 && d.n !== 10).map((d) => molPos[d.n]).concat([phenolH]);
+  const clear = (p) => Math.min(...salPts.map((q) => q.distanceTo(p)));
+  const [dA, dB] = [1, -1].map((s) => uN.clone().multiplyScalar(0.5).addScaledVector(wN, s * Math.sin(120 * RAD)));
+  const dCA = clear(gp.N.clone().addScaledVector(dA, 1.45)) >= clear(gp.N.clone().addScaledVector(dB, 1.45)) ? dA : dB;
+  gp.Hn = gp.N.clone().addScaledVector(dCA === dA ? dB : dA, 1.01);
+  gp.CA = gp.N.clone().addScaledVector(dCA, 1.45);
+  // Zigzag chain in the amide plane: Cα–C' runs parallel to C7–N.
+  const aCA = V().subVectors(gp.N, gp.CA).normalize();
+  const wCA = V().crossVectors(pN, aCA).normalize();
+  const [c1, c2] = [1, -1].map((s) => aCA.clone().multiplyScalar(Math.cos(111 * RAD)).addScaledVector(wCA, s * Math.sin(111 * RAD)));
+  const dC = c1.dot(uN) > c2.dot(uN) ? c1 : c2;
+  gp.C = gp.CA.clone().addScaledVector(dC, 1.52);
+  const bis = aCA.clone().add(dC).normalize().negate();
+  [gp.HA1, gp.HA2] = [1, -1].map((s) => gp.CA.clone().addScaledVector(bis.clone().multiplyScalar(Math.cos(54.75 * RAD)).addScaledVector(pN, s * Math.sin(54.75 * RAD)), 1.09));
+  const cC = V().subVectors(gp.CA, gp.C).normalize();
+  const wC = V().crossVectors(pN, cC).normalize();
+  [gp.Oa, gp.Ob] = [1, -1].map((s) => gp.C.clone().addScaledVector(cC.clone().multiplyScalar(-0.5).addScaledVector(wC, s * Math.sin(120 * RAD)), 1.26));
+  [gp.Hx1, gp.Hx2] = [1, -1].map((s) => gp.N.clone().addScaledVector(uN.clone().multiplyScalar(-0.45).addScaledVector(pN, s * 0.89).normalize(), 1.02));
+}
+const GLY_KEYS = ['N', 'Hn', 'Hx1', 'Hx2', 'CA', 'HA1', 'HA2', 'C', 'Oa', 'Ob'];
+const gly = {};
+for (const k of GLY_KEYS) gly[k] = bAtom(k === 'N' ? 'N' : k === 'CA' || k === 'C' ? 'C' : k[0] === 'O' ? 'O' : 'H');
+const glyBonds = [
+  bBond(gly.N, gly.Hn, 1), bBond(gly.N, gly.CA, 1), bBond(gly.CA, gly.HA1, 1), bBond(gly.CA, gly.HA2, 1),
+  bBond(gly.CA, gly.C, 1), bBond(gly.C, gly.Oa, 2, { ref: gly.CA }), bBond(gly.C, gly.Ob, 1),
+];
+const glyNHx = [bBond(gly.N, gly.Hx1, 1), bBond(gly.N, gly.Hx2, 1)];
+const o2Hx = [bBond(A[9], gly.Hx1, 1), bBond(A[9], gly.Hx2, 1)];
+const amideBond = bBond(A[7], gly.N, 1);
+const gDir = uN.clone().addScaledVector(pN, 0.35).normalize(); // glycine comes in along here
+const o2Dir = (() => {
+  // O2 slides out sideways (away from O1, out of the plane) so it never meets the incoming N.
+  const side = wN.clone();
+  if (side.dot(V().subVectors(mp(8), mp(9))) > 0) side.negate();
+  return side.addScaledVector(pN, 0.7).addScaledVector(uN, -0.15).normalize();
+})();
+// The acetyl group turns on C8 as it leaves, so water's O ends up where O3 was: a correctly shaped acetic acid.
+const qAcetic = new THREE.Quaternion().setFromUnitVectors(leaveDir.clone().negate(), att);
+const uratePts = ATOM_DEFS.filter((d) => !d.acetyl && d.n !== 9 && d.n !== 10).map((d) => mp(d.n))
+  .concat([phenolH, gp.N, gp.Hn, gp.CA, gp.HA1, gp.HA2, gp.C, gp.Oa, gp.Ob]);
+const urateC = uratePts.reduce((s, p) => s.add(p), V()).divideScalar(uratePts.length);
+
+// Waters hydrogen-bonded to salicylurate's polar groups: a water O–H points at each acceptor O, and each N–H or
+// O–H of the product points at a water O.
+const shell = [
+  { kind: 'acc', at: mp(8), from: mp(7) },
+  { kind: 'acc', at: gp.Oa, from: gp.C },
+  { kind: 'acc', at: gp.Ob, from: gp.C },
+  { kind: 'don', at: gp.Hn, from: gp.N },
+  { kind: 'don', at: phenolH, from: mp(11) },
+].map((site, i) => {
+  const out = V().subVectors(site.at, site.from).normalize();
+  const pO = site.at.clone().addScaledVector(out, site.kind === 'acc' ? 2.8 : 1.9);
+  let pH1, pH2;
+  if (site.kind === 'acc') {
+    const d1 = V().subVectors(site.at, pO).normalize();
+    const q = V().crossVectors(d1, pN).normalize();
+    pH1 = pO.clone().addScaledVector(d1, 0.96);
+    pH2 = pO.clone().addScaledVector(d1.clone().multiplyScalar(Math.cos(104.5 * RAD)).addScaledVector(q, Math.sin(104.5 * RAD)), 0.96);
+  } else {
+    [pH1, pH2] = [1, -1].map((s) => pO.clone().addScaledVector(out.clone().multiplyScalar(Math.cos(hohHalf)).addScaledVector(pN, s * Math.sin(hohHalf)), 0.96));
+  }
+  const w = { site, pO, pH1, pH2, ph: i * 1.7, O: bAtom('O'), H1: bAtom('H'), H2: bAtom('H'), line: dotLine(4, 0x46e0a2, 0.05) };
+  w.b1 = bBond(w.O, w.H1, 1);
+  w.b2 = bBond(w.O, w.H2, 1);
+  return w;
+});
+
+// Views. Hydrolysis: water drops in from the top of the screen and acetic acid leaves to the right. Liver and
+// kidneys: the long product lies across the screen, ring on the left, glycine on the right.
+function viewFrom(x, y, tilt) {
+  const z = V().crossVectors(x, y);
+  const base = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z).transpose());
+  return new THREE.Quaternion().setFromEuler(tilt).multiply(base);
+}
+const qHyd = (() => {
+  // Ring face-on, the acetyl group leaving to the right, and the side the water comes from turned upward.
+  const z = ringNormalMol.clone();
+  const x = leaveDir.clone().addScaledVector(z, -leaveDir.dot(z)).normalize();
+  const y = V().crossVectors(z, x);
+  if (y.dot(att) < 0) y.negate();
+  return viewFrom(x, y, new THREE.Euler(0.1, 0.2, 0));
+})();
+const qUrate = (() => {
+  const z = ringNormalMol.clone();
+  const x = V().subVectors(gp.C, ringCentroidMol);
+  x.addScaledVector(z, -x.dot(z)).normalize();
+  return viewFrom(x, V().crossVectors(z, x), new THREE.Euler(-0.18, 0.3, 0));
+})();
+const qCells = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2, -0.3, 0));
+const bodyView = (k) => (k === 'cells' || k === 'bleeding' ? qCells : k === 'hydrolysis' ? qHyd : k === 'liver' || k === 'kidneys' ? qUrate : qExplore);
+
+// --- Glowing particles (H⁺, hormones, blood), each a cloud of soft points whose brightness is set per point.
+function cloud(n, color, size, parent) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.PointsMaterial({ size, map: softTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  pts.visible = false;
+  parent.add(pts);
+  const seeds = Array.from({ length: n }, () => [Math.random(), Math.random(), Math.random(), Math.random()]);
+  return { pts, geo, pos, col, n, c: new THREE.Color(color), seeds, used: false };
+}
+function cloudPoint(cl, i, p, a) {
+  const k = Math.max(0, a);
+  cl.pos[i * 3] = p.x; cl.pos[i * 3 + 1] = p.y; cl.pos[i * 3 + 2] = p.z;
+  cl.col[i * 3] = cl.c.r * k; cl.col[i * 3 + 1] = cl.c.g * k; cl.col[i * 3 + 2] = cl.c.b * k;
+  if (k > 0.004) cl.used = true;
+}
+function cloudDone(cl) {
+  cl.pts.visible = cl.used;
+  if (cl.used) { cl.geo.attributes.position.needsUpdate = true; cl.geo.attributes.color.needsUpdate = true; }
+  cl.used = false;
+}
+const acidMol = cloud(110, 0xffd6e4, 0.75, root);
+const bodyRing = sprite(ringTex, 0xffa64d);
+
+// --- The cell scene: a platelet (left, in the blood) and a stomach-lining cell (right) under its mucus layer.
+const cellG = new THREE.Group();
+root.add(cellG);
+cellG.visible = false;
+const cellMats = [];
+const cellFx = { vis: 0, thick: 1.25, dmg: 0 };
+// See-through membrane: bright at the rim, faint face-on, like a hologram.
+function holoMat(color, opacity, rim = 2.4) {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: 0 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: `uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV;
+      void main() { float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), ${rim.toFixed(2)}); gl_FragColor = vec4(uColor * (0.07 + 1.2 * f) * uOpacity, 1.0); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  });
+  m.userData.base = opacity;
+  cellMats.push(m);
+  return m;
+}
+function cellGlow(color, opacity, extra) { const m = glowMat(color, opacity, extra); cellMats.push(m); return m; }
+function cellMesh(geo, mat, pos, scale) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.copy(pos);
+  if (scale) m.scale.copy(scale);
+  cellG.add(m);
+  return m;
+}
+const PLT = V(-5.6, 0.6, 0), STC = V(5.4, -1.4, 0);
+const ST_R = 1.8, ST_H = 6, ST_TOP = STC.y + ST_H / 2;
+const NUC = STC.clone().add(V(0, -1.5, 0));
+const colGeo = new THREE.CylinderGeometry(1, 1, 1, 48, 1);
+cellMesh(sphereGeo, holoMat(0xa8b6ff, 0.9), PLT, V(3.2, 0.9, 3.2));
+cellMesh(sphereGeo, cellGlow(0x5c6cff, 0.07), PLT, V(3.1, 0.85, 3.1));
+for (let i = 0; i < 7; i++) {
+  const a = i * 2.4, r = 0.8 + (i % 3) * 0.7;
+  cellMesh(sphereGeo, cellGlow(0xd8deff, 0.5), PLT.clone().add(V(Math.cos(a) * r, (i % 2 ? 0.15 : -0.15), Math.sin(a) * r)), V(0.12, 0.12, 0.12));
+}
+cellMesh(colGeo, holoMat(0xff9fbf, 0.8), STC, V(ST_R, ST_H, ST_R));
+cellMesh(colGeo, cellGlow(0xff6f9f, 0.06), STC, V(ST_R * 0.97, ST_H * 0.99, ST_R * 0.97));
+cellMesh(sphereGeo, holoMat(0xb48bff, 1), NUC, V(0.95, 0.95, 0.95));
+cellMesh(sphereGeo, cellGlow(0x8b6bff, 0.18), NUC, V(0.9, 0.9, 0.9));
+const mucus = cellMesh(colGeo, holoMat(0x46e0a2, 0.75), V(STC.x, ST_TOP + 0.6, STC.z), V(2.25, 1.2, 2.25));
+const mucusFill = cellMesh(colGeo, cellGlow(0x46e0a2, 0.1), V(STC.x, ST_TOP + 0.6, STC.z), V(2.2, 1.18, 2.2));
+const dmgMat = cellGlow(0xff3b3b, 0.75, { side: THREE.DoubleSide });
+dmgMat.userData.k = 0;
+const dmgDisc = cellMesh(new THREE.CircleGeometry(1, 48), dmgMat, V(STC.x, ST_TOP + 0.03, STC.z), V(ST_R * 0.96, ST_R * 0.96, 1));
+dmgDisc.rotation.x = -Math.PI / 2;
+
+// COX-1 enzymes: lumpy teal proteins that turn grey and get an orange tag once acetylated.
+const COX_ON = new THREE.Color(0x5ce1c6), COX_OFF = new THREE.Color(0x4a505e);
+const coxParts = [[0, 0, 0, 0.42], [0.36, 0.12, 0.12, 0.31], [-0.22, 0.16, -0.3, 0.29], [0.05, -0.18, 0.32, 0.27]];
+function coxBlob(pos, scale) {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x5ce1c6, emissive: 0x5ce1c6, emissiveIntensity: 0.55, roughness: 0.4, metalness: 0, transparent: true, opacity: 0 });
+  mat.userData.base = 1;
+  cellMats.push(mat);
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.scale.setScalar(scale);
+  cellG.add(g);
+  for (const [x, y, z, r] of coxParts) { const m = new THREE.Mesh(sphereGeo, mat); m.position.set(x, y, z); m.scale.setScalar(r); g.add(m); }
+  const markMat = cellGlow(0xff8a2a, 1, { emissiveIntensity: 1.3 });
+  markMat.userData.k = 0;
+  const mark = new THREE.Mesh(sphereGeo, markMat);
+  mark.position.set(0.2, 0.45, 0.2);
+  mark.scale.setScalar(0.2);
+  g.add(mark);
+  return { g, mat, markMat, pos, acet: 0 };
+}
+const pltCox = [V(-1.5, 0.08, 0.8), V(0.5, 0.1, -1.3), V(1.4, 0.04, 1.0)].map((o) => coxBlob(PLT.clone().add(o), 0.8));
+const stCox = [V(-0.75, 1.4, 0.55), V(0.8, 0.6, -0.5), V(0.05, 2.2, -0.75)].map((o) => coxBlob(STC.clone().add(o), 1));
+const allCox = [pltCox[0], stCox[0], pltCox[1], stCox[1], pltCox[2], stCox[2]]; // the order aspirin reaches them
+// Aspirin molecules (orange): from the blood for the platelet, from the stomach side for the lining cell.
+const tokMat = cellGlow(0xff9a3c, 1, { emissiveIntensity: 1.4 });
+const tokens = allCox.map((b, i) => {
+  const from = pltCox.includes(b) ? b.pos.clone().add(V(-5 + i, -4.5, 3)) : b.pos.clone().add(V(-1.5 + i * 0.5, 8.5, 2));
+  return { m: cellMesh(sphereGeo, tokMat, from, V(0.24, 0.24, 0.24)), from, b };
+});
+// Other platelets drifting past without sticking (last step).
+const buddies = [0, 1, 2, 3].map((i) => {
+  const mat = holoMat(0xa8b6ff, 0.6);
+  mat.userData.k = 0;
+  return { m: cellMesh(sphereGeo, mat, PLT, V(1.35, 0.42, 1.35)), mat, k: 0, a: i * Math.PI / 2 + 0.4, r: 4.7 + (i % 2) * 0.8, y: (i - 1.5) * 0.7 };
+});
+const txCloud = cloud(54, 0xf2c14e, 0.8, cellG);
+const pgCloud = cloud(45, 0xff7ad9, 0.7, cellG);
+const acidCloud = cloud(54, 0xffd6e4, 0.42, cellG);
+const bloodCloud = cloud(40, 0xff3b3b, 0.6, cellG);
+
+for (const [id, text, color, cls] of [
+  ['bCooh', '–COOH keeps its H⁺', '#ffc285', ''], ['bAcid', 'H⁺ from stomach acid', '#ffd6e4', ''],
+  ['bHplus', 'H⁺ leaves', '#e9ecf6', 'plain'], ['bCoo', 'COO⁻', '#7fb6ff', ''], ['bWater', 'H₂O', '#9fd8ff', ''],
+  ['bEster', 'Ester bond breaks', '#ff7a7a', 'big'], ['bAcetic', 'Acetic acid', '#ffb36b', 'big'], ['bSal', 'Salicylate', '#cfd5ea', 'big'],
+  ['bNh3', '–NH₃⁺', '#8fa6ff', ''], ['bGly', 'Glycine', '#b9a6ff', 'big'], ['bAmide', 'New amide bond (C–N)', '#b9a6ff', 'big'],
+  ['bUrate', 'Salicylurate', '#cfd5ea', 'big'], ['bHb', 'Hydrogen bonds to water', '#46e0a2', ''],
+  ['cPlt', 'Platelet · no nucleus', '#b8c4ff', 'big'], ['cSt', 'Stomach lining cell', '#ffb3cc', 'big'], ['cNuc', 'Nucleus', '#c9b2ff', ''],
+  ['cCox', 'COX-1', '#5ce1c6', ''], ['cTx', 'Thromboxane A₂', '#f2c14e', ''], ['cPg', 'Prostaglandin E₂', '#ff9ae9', ''],
+  ['cMucus', 'Mucus + HCO₃⁻ shield', '#46e0a2', ''], ['cAcid', 'Stomach acid (H⁺)', '#ffd6e4', ''], ['cAsp', 'Aspirin', '#ff9a3c', 'big'],
+  ['cClump', 'Can’t clump → fewer clots', '#46e0a2', 'big'], ['cBleed', 'Damaged lining bleeds', '#ff7a7a', 'big'],
+]) makeTag(id, text, color, cls);
+
+// --- Per-frame motion.
+const bodyOff = { ac: V(), acT: V(), o2: V(), o2T: V(), q: new THREE.Quaternion(), qT: new THREE.Quaternion() };
+const bodyIdx = () => (state.mode === 'body' ? BODY_ORDER.indexOf(state.bodyStep) : -1);
+const ID_Q = new THREE.Quaternion();
+// Offsets for atoms that belong to aspirin's own groups: the acetyl group (leaves as acetic acid) and O2 (leaves as water).
+function bodyOffsets(k) {
+  const s = bodyIdx(), bt = state.bt;
+  bodyOff.acT.set(0, 0, 0);
+  bodyOff.o2T.set(0, 0, 0);
+  bodyOff.qT.identity();
+  if (s === 2) {
+    const e1 = ease.inOut(seg(bt, 3.6, 5.0)), e2 = ease.inOut(seg(bt, 5.0, 8.4));
+    bodyOff.acT.copy(leaveDir).multiplyScalar(1.6 * e1 + 5.4 * e2).addScaledVector(att, 0.8 * e2);
+    bodyOff.qT.slerpQuaternions(ID_Q, qAcetic, ease.inOut(seg(bt, 3.9, 5.3)));
+  } else if (s === 3 || s === 4) {
+    bodyOff.acT.copy(leaveDir).multiplyScalar(7).addScaledVector(att, 0.8);
+    bodyOff.qT.copy(qAcetic);
+  }
+  if (s === 3) bodyOff.o2T.copy(o2Dir).multiplyScalar(1.8 * ease.inOut(seg(bt, 3.4, 4.8)) + 4.4 * ease.inOut(seg(bt, 4.8, 8.4)));
+  else if (s === 4) bodyOff.o2T.copy(o2Dir).multiplyScalar(6.2);
+  for (const [cur, tgt] of [[bodyOff.ac, bodyOff.acT], [bodyOff.o2, bodyOff.o2T]]) {
+    cur.lerp(tgt, k);
+    if (cur.distanceToSquared(tgt) < 1e-8) cur.copy(tgt);
+  }
+  bodyOff.q.slerp(bodyOff.qT, k);
+  if (bodyOff.q.angleTo(bodyOff.qT) < 1e-4) bodyOff.q.copy(bodyOff.qT);
+}
+
+const _bq = { a: V(), b: V(), c: V(), d: V() };
+function arcPos(out, a, b, lift, t) { return out.lerpVectors(a, b, t).addScaledVector(lift, Math.sin(Math.PI * t)); }
+function placeBodyAtoms(dt, time) {
+  if (state.mode !== 'body') { for (const r of bodyAtoms) r.init = false; return; }
+  const s = bodyIdx(), bt = state.bt;
+  acetylG.updateMatrix();
+  aspirinG.updateMatrix();
+  // Hydrolysis: water swings in over C8 and its O bonds there. The ester bond breaks, one water H moves to O3, and
+  // the acetyl group turns on C8 (taking the water O with it) as it leaves as acetic acid.
+  const a1 = s === 2 ? ease.inOut(seg(bt, 0.3, 2.8)) : s > 2 ? 1 : 0;
+  const f = s === 2 ? ease.inOut(seg(bt, 3.9, 5.3)) : s > 2 ? 1 : 0;
+  const c8 = _bq.b.copy(mp(12)).applyMatrix4(acetylG.matrix);
+  const oApp = a1 < 1
+    ? _bq.a.lerpVectors(wStart, wAttack, a1).addScaledVector(att, Math.sin(Math.PI * a1) * 1.2)
+    : _bq.a.copy(c8).addScaledVector(att, 1.6 - 0.24 * f);
+  bw.O.pT.copy(oApp);
+  const haStart = _bq.c.copy(oApp).add(wH(1, _bq.d));
+  bw.Ha.pT.lerpVectors(haStart, _bq.d.copy(aceticOH).applyMatrix4(acetylG.matrix), f);
+  const h = s === 2 ? ease.inOut(seg(bt, 3.9, 5.0)) : s > 2 ? 1 : 0;
+  arcPos(bw.Hb.pT, _bq.c.copy(bw.O.pT).add(wH(-1, _bq.d)), phenolH, attLift, h);
+
+  // Conjugation: glycine glides in, hands two H to O2, then bonds to C7 as O2 leaves as water.
+  const D = s === 3 ? 9 - 7.1 * ease.inOut(seg(bt, 0.2, 2.8)) - 1.9 * ease.inOut(seg(bt, 3.9, 4.9)) : s > 3 ? 0 : 9;
+  for (const key of GLY_KEYS) gly[key].pT.copy(gp[key]).addScaledVector(gDir, D);
+  const hx = s === 3 ? ease.inOut(seg(bt, 2.8, 3.9)) : s > 3 ? 1 : 0;
+  if (hx > 0) {
+    const o2 = localPos(A[9], _bq.a);
+    for (const [key, sg] of [['Hx1', 1], ['Hx2', -1]]) {
+      _bq.b.copy(o2).addScaledVector(uN, 0.96 * Math.cos(hohHalf)).addScaledVector(pN, sg * 0.96 * Math.sin(hohHalf));
+      arcPos(gly[key].pT, _bq.c.copy(gly[key].pT), _bq.b, _bq.d.copy(pN).multiplyScalar(sg * 0.5), hx);
+    }
+  }
+
+  // Waters around the product bob gently.
+  for (const w of shell) {
+    const bob = Math.sin(time * 1.2 + w.ph) * 0.06;
+    w.O.pT.copy(w.pO).addScaledVector(pN, bob);
+    w.H1.pT.copy(w.pH1).addScaledVector(pN, bob);
+    w.H2.pT.copy(w.pH2).addScaledVector(pN, bob);
+  }
+
+  const k = damp(14, dt);
+  for (const r of bodyAtoms) {
+    if (!r.init || r.op < 0.02) { r.mesh.position.copy(r.pT); r.init = true; } else r.mesh.position.lerp(r.pT, k);
+  }
+}
+
+// Opacity and bond targets for the body steps (called at the end of computeTargets).
+function bodyTargets(time) {
+  bC7O2.visT = 1;
+  for (const b of bodyBonds) b.visT = 0;
+  const s = bodyIdx(), bt = state.bt;
+  if (s < 0) return;
+  if (s >= 5) { for (const r of aspirinAtoms) r.opT = 0; return; }
+  A[10].opT = Math.min(A[10].opT, 1 - state.tl.h1Cur);
+  const pulse = 1.6 * (0.65 + 0.35 * Math.sin(time * 28));
+  if (s === 2) {
+    const show = seg(bt, 0.2, 0.9);
+    bw.O.opT = bw.Ha.opT = bw.Hb.opT = show;
+    bwOHa.visT = 1;
+    bwOHb.visT = 1 - seg(bt, 3.9, 4.3);
+    bwOC8.visT = seg(bt, 2.4, 3.2);
+    bO3Hb.visT = seg(bt, 4.5, 5.0);
+    esterBond.visT = 1 - seg(bt, 3.5, 4.1);
+    if (bt > 2.8 && bt < 4.1) { esterBond.glowT = pulse; esterBond.gcT.copy(COL.red); }
+    if (bt > 2.4 && bt < 5.6) { bwOC8.glowT = 1.3; bwOC8.gcT.copy(COL.acetyl); }
+  }
+  if (s >= 3) {
+    for (const r of aspirinAtoms) if (r.acetyl) r.opT = 0;
+    bw.Hb.opT = 1;
+    bO3Hb.visT = 1;
+    esterBond.visT = 0;
+  }
+  if (s === 3) {
+    const show = seg(bt, 0.1, 0.8);
+    for (const k of GLY_KEYS) gly[k].opT = show;
+    gly.Hx1.opT = gly.Hx2.opT = A[9].opT = Math.min(show, 1 - seg(bt, 6.8, 8.4));
+    A[9].opT = 1 - seg(bt, 6.8, 8.4);
+    for (const b of glyBonds) b.visT = 1;
+    for (const b of glyNHx) b.visT = 1 - seg(bt, 2.8, 3.2);
+    for (const b of o2Hx) b.visT = seg(bt, 3.4, 3.8);
+    bC7O2.visT = 1 - seg(bt, 3.6, 4.1);
+    if (bt > 3.1 && bt < 4.1) { bC7O2.glowT = pulse; bC7O2.gcT.copy(COL.red); }
+    amideBond.visT = seg(bt, 4.3, 4.9);
+    if (bt > 4.2) { amideBond.glowT = bt < 6.5 ? 1.5 : 0.7; amideBond.gcT.copy(COL.tyr); }
+  }
+  if (s === 4) {
+    for (const k of GLY_KEYS) gly[k].opT = 1;
+    gly.Hx1.opT = gly.Hx2.opT = A[9].opT = 0;
+    for (const b of glyBonds) b.visT = 1;
+    bC7O2.visT = 0;
+    amideBond.visT = 1;
+    const show = seg(bt, 0.3, 1.5);
+    for (const w of shell) { w.O.opT = w.H1.opT = w.H2.opT = show; w.b1.visT = w.b2.visT = 1; }
+  }
+}
+
+function bodyFraming(out) {
+  const s = bodyIdx();
+  if (s >= 5) { out.p.set(0, 1.6, 0); out.d = 30; }
+  else if (s === 2) { out.p.copy(bodyOff.ac).multiplyScalar(0.45); out.d = 19 + bodyOff.ac.length() * 0.9; }
+  else if (s === 3) {
+    const D = gly.N.mesh.position.distanceTo(gp.N);
+    out.p.copy(urateC).addScaledVector(gDir, D * 0.4);
+    out.d = 21 + D * 0.7;
+  } else if (s === 4) { out.p.copy(urateC); out.d = 23; }
+  else { out.p.set(0, 0, 0); out.d = s === 0 ? 21 : 19.5; }
+  out.d *= bodyFit();
+  return out;
+}
+// The card at the bottom can be tall (charts, equations), so the scene is framed in the space above it.
+function bodySpace() {
+  const top = 56, bottom = innerHeight - (bodyFx.cardH || 300) - 24;
+  return { top, bottom, h: Math.max(140, bottom - top) };
+}
+function bodyFit() { return clamp((innerHeight * 0.68) / bodySpace().h, 1, 1.8); }
+function bodyLift() {
+  const sp = bodySpace();
+  const off = innerHeight / 2 - (sp.top + sp.bottom) / 2;
+  return (off / innerHeight) * 2 * cam.dist * Math.tan((camera.fov * RAD) / 2);
+}
+
+const bodyFx = { acidAll: 0, acidFew: 0, cardH: 0 };
+new ResizeObserver(() => { bodyFx.cardH = $('bodyCard').offsetHeight; }).observe($('bodyCard'));
+const dmgGlow = sprite(softTex, 0xff3b3b);
+const MINOR_CELL_TAGS = new Set(['cNuc', 'cCox', 'cTx', 'cPg', 'cMucus', 'cAcid']);
+const tmpB = V(), tmpB2 = V(), tmpB3 = V();
+const midOf = (a, b, out) => out.addVectors(localPos(a, tmpB2), localPos(b, tmpB3)).multiplyScalar(0.5);
+const PLT_TAG = PLT.clone().add(V(-1.6, 0.9, 0)), ST_TAG = STC.clone().add(V(ST_R, -2.0, 0)), NUC_TAG = NUC.clone().add(V(0.9, 0, 0));
+const TX_TAG = PLT.clone().add(V(3.4, 0.3, 1.6)), PG_TAG = STC.clone().add(V(-1.1, 2.7, 0.6)), CLUMP_TAG = PLT.clone().add(V(0, -2.2, 0));
+function updateBody(time, dt) {
+  const on = state.mode === 'body';
+  const s = bodyIdx(), bt = state.bt, tl = state.tl;
+
+  // H⁺ around the molecule: plenty in the stomach, almost none in the intestine.
+  bodyFx.acidAll += ((s === 0 ? 1 : 0) - bodyFx.acidAll) * damp(3, dt);
+  bodyFx.acidFew += ((s === 0 || s === 1 ? 1 : 0) - bodyFx.acidFew) * damp(3, dt);
+  if (bodyFx.acidFew > 0.01) {
+    for (let i = 0; i < acidMol.n; i++) {
+      const [u, v, w, z] = acidMol.seeds[i];
+      const th = u * Math.PI * 2 + time * 0.12 * (w - 0.5), ph = Math.acos(2 * v - 1);
+      tmpB.set(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)).multiplyScalar(4.6 + w * 5);
+      tmpB.y += Math.sin(time * 0.8 + z * 6) * 0.25;
+      cloudPoint(acidMol, i, tmpB, (i < 4 ? bodyFx.acidFew : bodyFx.acidAll) * (0.55 + 0.3 * Math.sin(time * 2 + z * 9)));
+    }
+  }
+  cloudDone(acidMol);
+
+  // Labels on the molecule.
+  const T = (id, p, cond, dx, dy) => showTag(id, p, on && cond, dx, dy);
+  T('bCooh', localPos(A[10], tmpB), s === 0 && bt > 0.6, 12, -28);
+  T('bAcid', tmpB.fromArray(acidMol.pos, 21), s === 0 && bt > 1.2, 10, -12);
+  T('bHplus', localPos(A[10], tmpB), s === 1 && tl.h1Cur > 0.12 && tl.h1Cur < 0.92, 10, -10);
+  const cooOnGly = s === 4 || (s === 3 && bt > 4.4);
+  if (cooOnGly) midOf(gly.Oa, gly.Ob, tmpB).addScaledVector(tmpB2.subVectors(tmpB, gly.C.mesh.position).normalize(), 0.5);
+  else midOf(A[8], A[9], tmpB).addScaledVector(tmpB2.subVectors(tmpB, localPos(A[7], tmpB3)).normalize(), 0.5);
+  T('bCoo', tmpB, s >= 1 && s <= 4 && tl.h1Cur > 0.6 && !(s === 3 && bt > 3.4 && bt < 4.4), 6, -12);
+  if (s === 2) T('bWater', localPos(bw.O, tmpB), bt > 0.6 && bt < 3.4, 12, -26);
+  else T('bWater', localPos(A[9], tmpB), s === 3 && bt > 5.2 && bt < 7.6, -46, -34);
+  T('bEster', midOf(A[11], A[12], tmpB), s === 2 && bt > 2.9 && bt < 4.6, 16, 10);
+  const acC = tmpB.set(0, 0, 0);
+  for (const n of [12, 13, 14]) acC.add(localPos(A[n], tmpB2));
+  T('bAcetic', acC.divideScalar(3), s === 2 && bt > 5.4, 70, -44);
+  T('bSal', ringCentroidMol, s === 2 && bt > 5.8, -190, -12);
+  T('bNh3', localPos(gly.N, tmpB), s === 3 && bt > 0.8 && bt < 2.9, 12, -26);
+  T('bGly', localPos(gly.CA, tmpB), s === 3 && bt > 0.8 && bt < 3.6, 18, 8);
+  T('bAmide', midOf(A[7], gly.N, tmpB), s === 3 && bt > 4.9, 24, 36);
+  T('bUrate', ringCentroidMol, s === 4 && bt > 0.4, -190, -12);
+  T('bHb', midOf(shell[4].O, bw.Hb, tmpB), s === 4 && bt > 1.4, -200, 14);
+
+  // A ring of light where a new bond forms.
+  let pp = 0;
+  if (s === 2) { pp = seg(bt, 2.6, 3.6); localPos(A[12], tmpB); bodyRing.material.color.set(0xffa64d); }
+  if (s === 3) { pp = seg(bt, 4.4, 5.4); midOf(A[7], gly.N, tmpB); bodyRing.material.color.set(0xa58bff); }
+  bodyRing.visible = on && pp > 0 && pp < 1 && !reduceMotion;
+  if (bodyRing.visible) {
+    bodyRing.position.copy(tmpB);
+    bodyRing.scale.setScalar(0.6 + pp * 6);
+    bodyRing.material.opacity = Math.pow(1 - pp, 1.4) * 0.85;
+  }
+  // Hydrogen bonds between the product and the waters around it.
+  for (const w of shell) {
+    const b = w.site.kind === 'acc' ? w.H1.mesh.position : w.O.mesh.position;
+    const a = w.site.kind === 'acc' ? w.site.at : localPos(w.site.at === phenolH ? bw.Hb : gly.Hn, tmpB);
+    placeDots(w.line, a, b, s === 4 ? 0.85 * w.O.op : 0, time, false);
+  }
+
+  // The cells.
+  cellFx.vis += ((s >= 5 ? 1 : 0) - cellFx.vis) * damp(3.5, dt);
+  if (s < 5 && cellFx.vis < 0.004) cellFx.vis = 0;
+  cellG.visible = cellFx.vis > 0;
+  if (cellG.visible) updateCells(time, dt, s, bt);
+  // On a phone the cells are small, so only the main labels show.
+  const narrow = innerWidth < 720;
+  const C = (id, p, cond, dx, dy) => showTag(id, p, on && cellFx.vis > 0.6 && cond && !(narrow && MINOR_CELL_TAGS.has(id)), dx, dy);
+  const actS = 1 - stCox.reduce((n, b) => n + b.acet, 0) / 3, actP = 1 - pltCox.reduce((n, b) => n + b.acet, 0) / 3;
+  C('cPlt', PLT_TAG, true, -60, -44);
+  C('cSt', ST_TAG, true, 16, 0);
+  C('cNuc', NUC_TAG, s === 5, 12, -8);
+  C('cCox', pltCox[1].pos, s === 5 && bt > 0.4 && bt < 3.2, 14, -26);
+  C('cTx', TX_TAG, s === 5 && actP > 0.4, 10, -10);
+  C('cPg', PG_TAG, s === 5 && actS > 0.4, -150, -8);
+  C('cMucus', tmpB.set(STC.x + 2.25, ST_TOP + cellFx.thick / 2, STC.z), true, 14, -10);
+  C('cAcid', tmpB.set(STC.x, ST_TOP + cellFx.thick + 4.2, STC.z), true, 18, -10);
+  const flying = tokens.find((t) => t.m.visible);
+  C('cAsp', flying ? flying.m.position : PLT, s === 5 && !!flying, 12, -26);
+  C('cClump', CLUMP_TAG, s === 6 && bt > 1, -90, 26);
+  C('cBleed', tmpB.set(STC.x + 1.2, ST_TOP + 1.4, STC.z), s === 6 && cellFx.dmg > 0.5, 18, -6);
+  dmgGlow.visible = cellG.visible && cellFx.dmg > 0.01;
+  if (dmgGlow.visible) {
+    dmgGlow.position.set(STC.x, ST_TOP + 0.6, STC.z);
+    dmgGlow.scale.setScalar(5.5);
+    dmgGlow.material.opacity = cellFx.dmg * cellFx.vis * (0.42 + 0.12 * Math.sin(time * 3));
+  }
+  for (const m of cellMats) {
+    const o = m.userData.base * cellFx.vis * (m.userData.k ?? 1);
+    if (m.isShaderMaterial) m.uniforms.uOpacity.value = o; else m.opacity = o;
+  }
+}
+
+function updateCells(time, dt, s, bt) {
+  const kk = damp(6, dt);
+  // Aspirin reaches each COX-1 in turn (step 6) and acetylates it. The last step starts with them all blocked.
+  allCox.forEach((b, i) => {
+    const t0 = 1.6 + i * 0.45;
+    const arrive = s === 6 ? 1 : s === 5 ? seg(bt, t0, t0 + 1.3) : 0;
+    b.acet += ((arrive >= 1 ? 1 : 0) - b.acet) * kk;
+    b.mat.color.lerpColors(COX_ON, COX_OFF, b.acet);
+    b.mat.emissive.lerpColors(COX_ON, COX_OFF, b.acet).multiplyScalar(1 - 0.75 * b.acet);
+    b.markMat.userData.k = b.acet;
+    const tk = tokens[i];
+    tk.m.visible = s === 5 && arrive > 0 && arrive < 1;
+    if (tk.m.visible) tk.m.position.lerpVectors(tk.from, b.pos, ease.inOut(arrive));
+  });
+  const actS = 1 - stCox.reduce((n, b) => n + b.acet, 0) / 3;
+  // Without PGE₂ the mucus layer slowly thins; in the last step acid gets through and the lining bleeds.
+  cellFx.thick += ((0.3 + 0.95 * actS) - cellFx.thick) * damp(s === 6 ? 2 : 0.7, dt);
+  const th = cellFx.thick;
+  mucus.scale.set(2.25, th, 2.25);
+  mucus.position.y = ST_TOP + th / 2;
+  mucusFill.scale.set(2.2, th * 0.98, 2.2);
+  mucusFill.position.y = mucus.position.y;
+  cellFx.dmg += ((s === 6 ? seg(bt, 1.0, 3.2) : 0) - cellFx.dmg) * damp(3, dt);
+  dmgMat.userData.k = cellFx.dmg * (0.75 + 0.25 * Math.sin(time * 3));
+
+  // Thromboxane A₂ streams out of the platelet's active COX-1; prostaglandin E₂ rises to the mucus layer.
+  for (let i = 0; i < txCloud.n; i++) {
+    const [u, v, w] = txCloud.seeds[i];
+    const b = pltCox[i % 3], life = (time * 0.32 + u) % 1, ang = v * Math.PI * 2;
+    tmpB.set(Math.cos(ang), (w - 0.5) * 0.35, Math.sin(ang)).multiplyScalar(0.4 + life * 3.6).add(b.pos);
+    cloudPoint(txCloud, i, tmpB, (1 - b.acet) * Math.sin(Math.PI * life) * 0.95);
+  }
+  cloudDone(txCloud);
+  for (let i = 0; i < pgCloud.n; i++) {
+    const [u, v, w] = pgCloud.seeds[i];
+    const b = stCox[i % 3], life = (time * 0.3 + u) % 1;
+    const y1 = ST_TOP + th * 0.5;
+    tmpB.set(b.pos.x + (v - 0.5) * 1.6 * life, b.pos.y + (y1 - b.pos.y) * life, b.pos.z + (w - 0.5) * 1.6 * life);
+    cloudPoint(pgCloud, i, tmpB, (1 - b.acet) * Math.sin(Math.PI * life) * 0.9);
+  }
+  cloudDone(pgCloud);
+  // Stomach acid bounces off the mucus; once it thins, some H⁺ reaches the cell.
+  const top = ST_TOP + th;
+  for (let i = 0; i < acidCloud.n; i++) {
+    const [u, v, w, z] = acidCloud.seeds[i];
+    const rr = Math.sqrt(u) * 2.1, ang = v * Math.PI * 2 + time * 0.1;
+    const reach = s === 6 && i % 3 === 0 ? cellFx.dmg : 0;
+    const floor = top + 0.25 - (th + 0.2) * reach;
+    tmpB.set(STC.x + Math.cos(ang) * rr, floor + Math.abs(Math.sin(time * (0.9 + w) + z * 7)) * (3.2 + w), STC.z + Math.sin(ang) * rr);
+    cloudPoint(acidCloud, i, tmpB, 0.75);
+  }
+  cloudDone(acidCloud);
+  for (let i = 0; i < bloodCloud.n; i++) {
+    const [u, v, w] = bloodCloud.seeds[i];
+    const life = (time * 0.25 + u) % 1, rr = Math.sqrt(v) * 1.3 * (1 + life * 0.6), ang = w * Math.PI * 2;
+    tmpB.set(STC.x + Math.cos(ang) * rr, ST_TOP + 0.1 + life * 2.6, STC.z + Math.sin(ang) * rr);
+    cloudPoint(bloodCloud, i, tmpB, cellFx.dmg * (1 - life) * 0.9);
+  }
+  cloudDone(bloodCloud);
+  for (const bd of buddies) {
+    bd.k += ((s === 6 ? 1 : 0) - bd.k) * damp(3, dt);
+    bd.mat.userData.k = bd.k;
+    const a = bd.a + time * 0.12;
+    bd.m.position.set(PLT.x + Math.cos(a) * bd.r, PLT.y + bd.y + Math.sin(time * 0.7 + bd.a) * 0.25, PLT.z + Math.sin(a) * bd.r);
+    bd.m.rotation.set(Math.sin(time * 0.5 + bd.a) * 0.3, 0, Math.cos(time * 0.4 + bd.a) * 0.3);
+  }
+}
+
+// --- Card and notch controls.
+$('bodyChips').innerHTML = BODY_ORDER.map((k) => `<button class="chip" type="button" data-body="${k}" style="--c:${BODY[k].color}" aria-pressed="${k === state.bodyStep}"><i></i>${BODY[k].chip}</button>`).join('');
+const bodyDots = $('bodyDots');
+bodyDots.innerHTML = BODY_ORDER.map((k) => `<button type="button" aria-label="${BODY[k].title}"><i></i></button>`).join('');
+function setBodyStep(k) {
+  state.bodyStep = k;
+  state.bt = 0;
+  if (state.mode === 'body') {
+    ctrl.qT.copy(bodyView(k));
+    ctrl.vYaw = ctrl.vPitch = ctrl.vRoll = 0;
+    state.zoomT = 1;
+  }
+  for (const c of document.querySelectorAll('[data-body]')) c.setAttribute('aria-pressed', String(c.dataset.body === k));
+  updateBodyUI();
+}
+function updateBodyUI() {
+  const on = state.mode === 'body';
+  $('bodyCard').classList.toggle('off', !on);
+  if (!on) return;
+  const b = BODY[state.bodyStep], i = BODY_ORDER.indexOf(state.bodyStep);
+  $('bodyCard').style.setProperty('--c', b.color);
+  $('bodyStepLbl').textContent = `In the body · ${i + 1} of ${BODY_ORDER.length}`;
+  $('bodyTitle').textContent = b.title;
+  $('bodyText').textContent = b.text;
+  $('bodyVisual').innerHTML = b.visual();
+  [...bodyDots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+}
+function cycleBody(dir) {
+  const i = BODY_ORDER.indexOf(state.bodyStep);
+  setBodyStep(BODY_ORDER[(i + dir + BODY_ORDER.length) % BODY_ORDER.length]);
+}
+for (const c of document.querySelectorAll('[data-body]')) c.addEventListener('click', () => setBodyStep(c.dataset.body));
+[...bodyDots.children].forEach((b, i) => b.addEventListener('click', () => setBodyStep(BODY_ORDER[i])));
+$('bodyPrev').addEventListener('click', () => cycleBody(-1));
+$('bodyNext').addEventListener('click', () => cycleBody(1));
+
+/* ============================================================
    UI: notch
    ============================================================ */
 
@@ -2763,9 +3544,9 @@ function setMode(mode) {
   if (mode !== 'explore' && mode !== 'bonding') clearSelection();
   for (const b of document.querySelectorAll('.modes button')) b.setAttribute('aria-selected', String(b.dataset.mode === mode));
   for (const r of document.querySelectorAll('[data-for]')) r.hidden = r.dataset.for !== mode;
-  $('eduBadge').hidden = mode !== 'transfer';
+  $('eduBadge').hidden = mode !== 'transfer' && mode !== 'body';
   document.body.dataset.mode = mode;
-  const steady = (m) => m === 'transfer' || m === 'bonding';
+  const steady = (m) => m === 'transfer' || m === 'bonding' || m === 'body';
   if (steady(mode) && !steady(prev)) { state.rotateBefore = state.autoRotate; setAutoRotate(false); }
   if (!steady(mode) && steady(prev)) setAutoRotate(state.rotateBefore ?? !reduceMotion);
   if (mode === 'bonding') {
@@ -2774,13 +3555,17 @@ function setMode(mode) {
     state.zoomT = 1;
     if (prev === 'transfer') state.playing = false;
   }
+  if (mode === 'body') {
+    if (prev === 'transfer') state.playing = false;
+    setBodyStep(state.bodyStep);
+  }
   if (mode === 'transfer') {
     ctrl.qT.copy(qTransfer);
     state.t = 0;
     state.playing = true;
     state.zoomT = 1;
   } else {
-    if (steady(prev) && mode !== 'bonding') {
+    if (steady(prev) && mode !== 'bonding' && mode !== 'body') {
       state.playing = false;
       ctrl.qT.copy(qExplore);
       state.zoomT = 1;
@@ -2788,6 +3573,7 @@ function setMode(mode) {
   }
   caption.classList.toggle('off', mode !== 'transfer');
   updateConceptUI();
+  updateBodyUI();
   updateHint();
   syncPlay();
   measureNotch();
@@ -2829,7 +3615,7 @@ function setShowH(on) {
   if (!on && state.selected?.type === 'bond' && (state.selected.rec.a.el === 'H' || state.selected.rec.b.el === 'H')) clearSelection();
 }
 function resetView() {
-  ctrl.qT.copy(state.mode === 'transfer' ? qTransfer : qExplore);
+  ctrl.qT.copy(state.mode === 'transfer' ? qTransfer : state.mode === 'body' ? bodyView(state.bodyStep) : qExplore);
   ctrl.vYaw = ctrl.vPitch = ctrl.vRoll = 0;
   state.zoomT = 1;
   if (state.mode === 'explore') clearSelection();
@@ -2948,12 +3734,12 @@ function onPick(hit) {
 
 function updateHint() {
   if (hs.on || hs.starting) {
-    const on = !!hs.hint && state.mode !== 'transfer' && state.mode !== 'bonding';
+    const on = !!hs.hint && state.mode !== 'transfer' && state.mode !== 'bonding' && state.mode !== 'body';
     hint.classList.toggle('off', !on);
     if (on) hint.textContent = hs.hint;
     return;
   }
-  const show = state.mode !== 'transfer' && state.mode !== 'bonding' && !state.hintDismissed;
+  const show = state.mode !== 'transfer' && state.mode !== 'bonding' && state.mode !== 'body' && !state.hintDismissed;
   hint.classList.toggle('off', !show);
   if (state.mode === 'groups') hint.textContent = coarse ? 'Tap a group name in the notch, or tap an atom' : 'Click an atom to highlight its group · [ ] to cycle';
   else if (state.mode === 'bonding') hint.textContent = coarse ? 'Tap an atom for its hybridization and charge' : 'Click an atom or bond for its details · [ ] for the next idea';
@@ -3065,11 +3851,12 @@ document.addEventListener('keydown', (e) => {
     case '2': setMode('bonding'); break;
     case '3': setMode('groups'); break;
     case '4': setMode('transfer'); break;
+    case '5': setMode('body'); break;
     case ' ':
       if (onButton) return;
       e.preventDefault(); toast(togglePlay(), '#ff9a3c'); break;
-    case '[': state.mode === 'groups' ? cycleGroup(-1) : state.mode === 'bonding' ? cycleConcept(-1) : stepStage(-1); break;
-    case ']': state.mode === 'groups' ? cycleGroup(1) : state.mode === 'bonding' ? cycleConcept(1) : stepStage(1); break;
+    case '[': state.mode === 'groups' ? cycleGroup(-1) : state.mode === 'bonding' ? cycleConcept(-1) : state.mode === 'body' ? cycleBody(-1) : stepStage(-1); break;
+    case ']': state.mode === 'groups' ? cycleGroup(1) : state.mode === 'bonding' ? cycleConcept(1) : state.mode === 'body' ? cycleBody(1) : stepStage(1); break;
     case 'ArrowLeft': rotateBy(-0.18, 0); e.preventDefault(); break;
     case 'ArrowRight': rotateBy(0.18, 0); e.preventDefault(); break;
     case 'ArrowUp': rotateBy(0, -0.18); e.preventDefault(); break;
@@ -3408,12 +4195,13 @@ function onHandResult(res, now) {
   updateHandStatus(visible, now);
 }
 
-const MODE_ORDER = ['explore', 'bonding', 'groups', 'transfer'];
-const MODE_NAMES = { explore: 'Explore', bonding: 'Bonding', groups: 'Functional groups', transfer: 'Acetyl transfer' };
+const MODE_ORDER = ['explore', 'bonding', 'groups', 'transfer', 'body'];
+const MODE_NAMES = { explore: 'Explore', bonding: 'Bonding', groups: 'Functional groups', transfer: 'Acetyl transfer', body: 'In the body' };
 // A swipe walks the whole presentation: through a mode's own steps first, then on to the next mode.
 function nav(dir) {
   const m = state.mode;
-  if (m === 'transfer' && !(dir < 0 && stageIndex(state.t) === 0 && state.t - STARTS[0] < 0.8)) {
+  const si = stageIndex(state.t);
+  if (m === 'transfer' && !(dir < 0 && si === 0 && state.t - STARTS[0] < 0.8) && !(dir > 0 && si === STAGES.length - 1)) {
     stepStage(dir);
     return `Stage ${stageIndex(state.t) + 1}: ${STAGES[stageIndex(state.t)].title}`;
   }
@@ -3425,12 +4213,19 @@ function nav(dir) {
     const i = GROUP_ORDER.indexOf(state.group) + dir;
     if (i >= 0 && i < GROUP_ORDER.length) { setGroup(GROUP_ORDER[i]); return GROUPS[state.group].name; }
   }
+  if (m === 'body') {
+    const i = BODY_ORDER.indexOf(state.bodyStep) + dir;
+    if (i >= 0 && i < BODY_ORDER.length) { setBodyStep(BODY_ORDER[i]); return `In the body · ${BODY[state.bodyStep].title}`; }
+  }
   const next = MODE_ORDER[clamp(MODE_ORDER.indexOf(m) + dir, 0, MODE_ORDER.length - 1)];
-  setMode(next);
   // Arriving from the right starts at the mode's last step, so swiping back retraces the way you came.
+  if (next === 'body' && next !== m) state.bodyStep = BODY_ORDER.at(dir < 0 ? -1 : 0);
+  setMode(next);
   if (next === 'bonding') setConcept(CONCEPT_ORDER.at(dir < 0 ? -1 : 0));
   if (next === 'groups') setGroup(GROUP_ORDER.at(dir < 0 ? -1 : 0));
-  return next === 'bonding' ? `Bonding · ${CONCEPTS[state.concept].title}` : next === 'groups' ? `Functional groups · ${GROUPS[state.group].name}` : MODE_NAMES[next];
+  if (next === 'transfer' && dir < 0 && m !== 'transfer') { goStage(STAGES.length - 1); return `Stage ${STAGES.length}: ${STAGES.at(-1).title}`; }
+  return next === 'bonding' ? `Bonding · ${CONCEPTS[state.concept].title}` : next === 'groups' ? `Functional groups · ${GROUPS[state.group].name}`
+    : next === 'body' ? `In the body · ${BODY[state.bodyStep].title}` : MODE_NAMES[next];
 }
 
 const grabbing = (h) => h.gesture === 'Pinch' || h.gesture === 'Fist';
@@ -4715,8 +5510,10 @@ function frame(now) {
     }
     evalTimeline();
   }
+  if (state.mode === 'body') state.bt = reduceMotion ? 60 : state.bt + dt;
   state.enzymeVis += ((state.mode === 'transfer' ? 1 : 0) - state.enzymeVis) * damp(3, dt);
-  state.styleMix += ((state.style === 'space' && state.mode !== 'bonding' ? 1 : 0) - state.styleMix) * damp(6, dt);
+  const ballOnly = state.mode === 'bonding' || state.mode === 'body';
+  state.styleMix += ((state.style === 'space' && !ballOnly ? 1 : 0) - state.styleMix) * damp(6, dt);
 
   // Mouse hover picking, once per frame at most.
   if (hoverDirty && !ctrl.dragging && !hs.on) {
@@ -4726,14 +5523,15 @@ function frame(now) {
   }
 
   updatePoses(dt);
+  placeBodyAtoms(dt, time);
   computeTargets(time);
   const visualsMoving = applyVisuals(dt);
   // Bond geometry lives in the molecule's own frame, so rotating or zooming never changes it. Rebuild it only
   // while atoms move (the reaction, style or hydrogen changes, aspirin gliding back after the reaction).
   const tl = state.tl;
   const posesMoving = aspirinG.position.lengthSq() > 1e-8 || 1 - Math.abs(aspirinG.quaternion.w) > 1e-7
-    || tl.aCur > 1e-4 || tl.hgCur > 1e-4 || tl.h1Cur > 1e-4;
-  if (state.mode === 'transfer' || visualsMoving || posesMoving || bondsDirty > 0) {
+    || tl.aCur > 1e-4 || tl.hgCur > 1e-4 || tl.h1Cur > 1e-4 || bodyOff.ac.lengthSq() > 1e-8 || bodyOff.o2.lengthSq() > 1e-8;
+  if (state.mode === 'transfer' || state.mode === 'body' || visualsMoving || posesMoving || bondsDirty > 0) {
     updateBonds();
     bondsDirty = Math.max(0, bondsDirty - 1);
   }
@@ -4760,6 +5558,8 @@ function frame(now) {
     const pair = state.concept === 'imf';
     framing.p.copy(pair ? dimer.c : V());
     framing.d = 17.5 * (pair ? 1.55 : state.concept === 'polar' ? 1.2 : 1.1);
+  } else if (state.mode === 'body') {
+    bodyFraming(framing);
   } else {
     framing.p.set(0, 0, 0);
     framing.d = 17.5 * (1 + 0.3 * state.styleMix);
@@ -4768,8 +5568,8 @@ function frame(now) {
   cam.target.lerp(framing.p, damp(4, dt));
   cam.dist += (framing.d * state.zoom * aspectFactor() - cam.dist) * damp(4, dt);
   _v1.copy(cam.target).applyQuaternion(root.quaternion);
-  cam.lift += ((state.mode === 'bonding' ? cam.dist * 0.065 : 0) - cam.lift) * damp(4, dt);
-  _v1.y -= cam.lift; // keeps the molecule clear of the bonding card at the bottom
+  cam.lift += ((state.mode === 'bonding' ? cam.dist * 0.065 : state.mode === 'body' ? bodyLift() : 0) - cam.lift) * damp(4, dt);
+  _v1.y -= cam.lift; // keeps the molecule clear of the card at the bottom
   camera.position.copy(_v1).addScaledVector(cam.dir, cam.dist);
   camera.lookAt(_v1);
   camera.updateMatrixWorld();
@@ -4778,11 +5578,12 @@ function frame(now) {
   channel.material.uniforms.uOpacity.value = state.enzymeVis;
   for (const m of enzymeMats) m.opacity = m.userData.baseOpacity * state.enzymeVis;
   enzymeG.visible = state.enzymeVis > 0.01;
-  plinth.material.opacity = 0.22 * (1 - state.enzymeVis);
+  plinth.material.opacity = 0.22 * (1 - state.enzymeVis) * (1 - cellFx.vis);
 
   updateEffects(time);
   updateBonding(time, dt);
   updateTags(time);
+  updateBody(time, dt);
   updateCaption();
   updateGroupLabel(dt);
   updateCursor(dt);

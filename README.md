@@ -6,6 +6,7 @@ An interactive 3D model of aspirin (acetylsalicylic acid, C₉H₈O₄) showing 
 - **Bonding**: hybridization (sp² and sp³ atoms, orbital lobes, lone pairs, bond angles), σ and π bonds, polarity (electronegativity, δ+ and δ−, bond and net dipoles) and hydrogen bonding between two aspirin molecules.
 - **Functional groups**: aromatic ring, carboxylic acid, ester and acetyl group.
 - **Acetyl transfer**: a five-stage animation of aspirin acetylating Ser530 (a simplified educational representation).
+- **In the body**: seven steps after aspirin is swallowed. The first five happen on the molecule itself: absorption in the stomach and small intestine (pH vs pKa), ester hydrolysis to salicylate and acetic acid, conjugation with glycine in the liver, and excretion, with a timeline chart. The last two put a platelet beside a stomach-lining cell to show why blocking COX-1 lowers clotting but raises the risk of stomach bleeding.
 - **Hand controls** (optional): webcam hand tracking with MediaPipe. Point to aim, pinch to click, turn an open hand to turn the molecule, grab with both hands to spin and zoom, swipe left or right to move on or back. A hand guide opens every time the page loads. Video is processed locally in the browser and is not uploaded.
 
 ## Run it
