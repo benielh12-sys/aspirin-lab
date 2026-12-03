@@ -11,7 +11,7 @@ An interactive 3D model of aspirin (acetylsalicylic acid, C₉H₈O₄) showing 
 
 ## Research website
 
-`research/` is the written part of the project: a one-page scrolling website that answers the ten research questions with figures, equations and APA references. Each chapter's "See it in 3D" link opens the matching mode of the 3D lab (for example `index.html?mode=body&step=cells`). The figures are drawn by `research/tools/figures.mjs` and the molecule pictures are rendered from the 3D lab's geometry by `research/tools/render.mjs`.
+`research/` is the written part of the project: a one-page scrolling website with the research text, figures and equations (pages 1–4 for now: Home, Structure and Properties, Making Aspirin, How Aspirin Blocks COX). The opening molecule is live 3D (`research/js/hero3d.js`): it assembles itself, follows the pointer and lights up its functional groups as you scroll. Each chapter's "See it in 3D" link opens the matching mode of the 3D lab (for example `index.html?mode=body&step=cells`). The figures are drawn by `research/tools/figures.mjs` and the molecule pictures are rendered from the 3D lab's geometry by `research/tools/render.mjs`.
 
 ## Run it
 

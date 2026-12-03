@@ -121,7 +121,7 @@ body[data-ui="light"] { --ui: var(--paper); }
 .hero-frame .bar-r { width: calc(var(--rail-r) * (1 - var(--p) * 1.6)); max-width: var(--rail-r); }
 .hero-frame .bar-l { left: 0; }
 .hero-frame .bar-r { right: 0; }
-.hero-eyebrow { position: absolute; left: 0; right: 0; top: 13vh; margin: 0; text-align: center; color: var(--ink); opacity: calc(1 - var(--p) * 2.2); }
+.hero-eyebrow { position: absolute; left: 0; right: 0; top: 13vh; margin: 0; text-align: center; color: var(--ink); opacity: calc(1 - var(--p) * 5); }
 .hero-title { margin: 0; }
 .giant {
   position: absolute; left: 0; right: 0; top: 17vh; text-align: center;
@@ -144,6 +144,28 @@ body[data-ui="light"] { --ui: var(--paper); }
   position: absolute; right: calc(var(--rail-r) + 3vw); bottom: 9.6vh; margin: 0; max-width: 31ch; text-align: right;
   font-size: 15px; line-height: 1.55; color: var(--ink-soft);
 }
+
+/* The live 3D molecule replaces the still picture once it has started. */
+.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 0.6s ease; touch-action: pan-y; }
+.hero.gl-on .hero-gl { opacity: 1; }
+.hero.gl-on .hero-mol { opacity: 0; pointer-events: none; animation: none; }
+/* The still picture is only a fallback: it appears after a moment if the 3D model doesn't start. */
+.hero-mol { animation: mol-fallback 0.6s ease 2.4s both; }
+@keyframes mol-fallback { from { opacity: 0; } }
+.mol-label sub { letter-spacing: 0; margin-left: 1px; }
+.hero-gl.can-grab { cursor: grab; }
+.hero-gl.dragging { cursor: grabbing; }
+.hero-italic, .hero-sub, .hero-eyebrow { z-index: 2; }
+.mol-labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.mol-label {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+  padding: 8px 13px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 30px -14px rgba(21, 32, 58, 0.45);
+  font: 600 10.5px var(--wide); font-stretch: 125%; letter-spacing: 0.18em; text-transform: uppercase;
+  opacity: 0; margin-top: -16px; transition: opacity 0.35s ease;
+}
+.mol-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.mol-label.on { opacity: 1; }
+.mol-label-ring { --c: #7b6cff; } .mol-label-acid { --c: #1fb8c4; } .mol-label-ester { --c: #ff8a2a; }
 
 /* Hotspots on the hero molecule. */
 .spot {
@@ -258,7 +280,7 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 .qcols .label { margin-bottom: 3vh; }
 .qlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(21, 32, 58, 0.25); }
 .qlist li { border-bottom: 1px solid rgba(21, 32, 58, 0.25); }
-.qlist a { display: grid; grid-template-columns: 2.4em 1fr; gap: 18px; padding: 22px 0; text-decoration: none; font-size: 16.5px; line-height: 1.5; }
+.qlist a, .qlist .qrow { display: grid; grid-template-columns: 2.4em 1fr; gap: 18px; padding: 22px 0; text-decoration: none; font-size: 16.5px; line-height: 1.5; }
 .qlist .qn { font: 400 40px/0.9 var(--serif); }
 .qlist a:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -372,6 +394,7 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
   .stagger-head .spaced { left: 6%; top: 9%; letter-spacing: 0.4em; }
   .stagger-panel { width: 46vw; height: 46%; top: 30%; opacity: 0.85; }
   .arch-dome { width: 170vw; height: 170vw; }
+  .mol-label { font-size: 9px; padding: 6px 10px; gap: 7px; }
   .arch-text text { font-size: 34px; letter-spacing: 0.12em; }
   .foot { padding-left: var(--gutter); }
 }

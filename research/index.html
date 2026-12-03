@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.js", "three/addons/": "../vendor/three/examples/jsm/" } }</script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to content</a>
@@ -28,7 +29,6 @@
 <nav class="top" aria-label="Site">
   <a class="lab-link" href="../index.html" target="_blank" rel="noopener">Open the <br>3D Lab</a>
   <button class="mini" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Chapters</button>
-  <a class="mini" href="#references">References</a>
 </nav>
 
 <div class="menu" id="menu" hidden>
@@ -39,9 +39,6 @@
       <li><a href="#structure"><span>02</span>Structure and Properties</a></li>
       <li><a href="#making"><span>03</span>Making Aspirin</a></li>
       <li><a href="#cox"><span>04</span>How Aspirin Blocks COX</a></li>
-      <li><a href="#body"><span>05</span>Aspirin in the Body</a></li>
-      <li><a href="#risks"><span>06</span>Benefits and Risks</a></li>
-      <li><a href="#references"><span>07</span>References</a></li>
     </ol>
   </div>
 </div>
@@ -111,8 +108,8 @@
           <li><a href="#structure"><span class="qn">1</span><span>How do aspirin's molecular structure and functional groups determine its physical and chemical properties, including acidity, solubility, polarity, and stability?</span></a></li>
           <li><a href="#making"><span class="qn">2</span><span>How is aspirin synthesized from salicylic acid, and how do reaction conditions, purification methods, and measurements of purity affect the final product?</span></a></li>
           <li><a href="#cox"><span class="qn">3</span><span>What molecular reaction occurs between aspirin and cyclooxygenase enzymes, and how does this change prostaglandin and thromboxane production?</span></a></li>
-          <li><a href="#body"><span class="qn">4</span><span>How do aspirin's ionization, hydrolysis, absorption, and metabolism affect where it acts and how long its effects last in the body?</span></a></li>
-          <li><a href="#risks"><span class="qn">5</span><span>How does aspirin's chemistry explain both its medical uses and its adverse effects, including stomach bleeding and reduced platelet aggregation?</span></a></li>
+          <li><span class="qrow"><span class="qn">4</span><span>How do aspirin's ionization, hydrolysis, absorption, and metabolism affect where it acts and how long its effects last in the body?</span></span></li>
+          <li><span class="qrow"><span class="qn">5</span><span>How does aspirin's chemistry explain both its medical uses and its adverse effects, including stomach bleeding and reduced platelet aggregation?</span></span></li>
         </ol>
       </div>
       <div>
@@ -121,8 +118,8 @@
           <li><a href="#cox"><span class="qn">6</span><span>Which amino-acid residue in cyclooxygenase is acetylated by aspirin, and which covalent bond should the 3D reaction animation show?</span></a></li>
           <li><a href="#cox"><span class="qn">7</span><span>How does acetylation change the shape and chemical behaviour of the cyclooxygenase active site, affecting arachidonic acid binding?</span></a></li>
           <li><a href="#cox"><span class="qn">8</span><span>How can the interactive sequence connect COX inhibition to lower prostaglandin production and then to reduced pain, fever, and inflammation?</span></a></li>
-          <li><a href="#body"><span class="qn">9</span><span>How are aspirin and salicylic acid absorbed, hydrolyzed, and metabolized after oral administration, and which stages should the website diagram show?</span></a></li>
-          <li><a href="#risks"><span class="qn">10</span><span>How should the model compare platelets and stomach cells to explain why irreversible COX inhibition reduces clotting but can increase stomach-bleeding risk?</span></a></li>
+          <li><span class="qrow"><span class="qn">9</span><span>How are aspirin and salicylic acid absorbed, hydrolyzed, and metabolized after oral administration, and which stages should the website diagram show?</span></span></li>
+          <li><span class="qrow"><span class="qn">10</span><span>How should the model compare platelets and stomach cells to explain why irreversible COX inhibition reduces clotting but can increase stomach-bleeding risk?</span></span></li>
         </ol>
       </div>
     </div>
@@ -303,135 +300,6 @@
   </div>
 </section>
 
-<!-- ============ Page 5: Aspirin in the Body ============ -->
-<section class="chapter chapter-mist" id="body" data-chapter="05" data-theme="mist">
-  <img class="cutout cutout-b" src="img/salicylic.webp" width="729" height="1014" alt="" aria-hidden="true" data-speed="0.2" data-spin="-10">
-  <div class="wrap">
-    <header class="ch-head">
-      <p class="ch-meta"><span class="num">05</span><span class="wide">Aspirin in the Body</span></p>
-      <h2 data-split>Pharmacokinetics: Absorption, Hydrolysis, and Elimination</h2>
-      <p class="ch-sub">How pH-dependent ionization and liver enzymes control aspirin's journey through the body.</p>
-      <p class="ch-q">Questions Answered: Primary Question 4 and Secondary Question 9.</p>
-    </header>
-    <div class="keyidea" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p class="statement">Aspirin crosses cell membranes best in its neutral, un-ionized form in acidic environments, then is rapidly hydrolyzed into salicylate before excretion.</p>
-    </div>
-
-    <div class="prose">
-      <h3 data-split>Ionization and pH-Dependent Absorption</h3>
-      <p>Cell membranes are made of nonpolar lipid bilayers, meaning uncharged molecules diffuse across them much faster than charged ions (Needs &amp; Brooks, 1985). Because aspirin is a weak acid (pK<sub>a</sub> ≈ 3.5), the fraction of un-ionized molecules (HA) versus ionized conjugate base (A<sup>−</sup>) depends on local pH according to the Henderson–Hasselbalch relationship (Arif &amp; Aggarwal, 2026; Needs &amp; Brooks, 1985):</p>
-      <div class="eq"><p class="eq-main">Fraction neutral = <span class="frac"><span>1</span><span>1 + 10<sup>(pH − pK<sub>a</sub>)</sup></span></span></p><p class="eq-words">Word equation: Fraction of un-ionized aspirin = 1 ÷ (1 + 10<sup>(pH − pK<sub>a</sub>)</sup>)</p></div>
-      <ul class="list">
-        <li><b>Stomach (pH ≈ 1.5):</b> About 99% of aspirin stays neutral (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>), allowing rapid passive diffusion into stomach lining cells (Needs &amp; Brooks, 1985).</li>
-        <li><b>Small intestine (pH ≈ 6.5):</b> Only about 0.1% is neutral, yet massive absorption still occurs here because the folded intestinal wall provides a huge surface area (Needs &amp; Brooks, 1985).</li>
-        <li><b>Blood plasma (pH ≈ 7.4):</b> Roughly 0.01% remains un-ionized, keeping aspirin dissolved in the bloodstream as the acetylsalicylate ion (C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup>).</li>
-      </ul>
-    </div>
-    <figure class="fig" data-reveal>
-      <div class="plate"><img src="fig/fig8.svg" width="1120" height="580" loading="lazy" alt="Bar chart: aspirin is 99% neutral at stomach pH 1.5, 0.1% neutral at small intestine pH 6.5, and 0.01% neutral at blood pH 7.4."></div>
-      <figcaption><b>Figure 8.</b> Graph of neutral versus ionized aspirin percentages across stomach (pH 1.5), intestinal (pH 6.5), and blood (pH 7.4) environments. <span class="cap">High acidity in the stomach keeps 99% of aspirin un-ionized, favouring passive membrane diffusion.</span> <span class="credit">Credit: Created by the author using Henderson–Hasselbalch calculations and pK<sub>a</sub> data from Arif &amp; Aggarwal (2026).</span></figcaption>
-    </figure>
-
-    <div class="prose">
-      <h3 data-split>Hydrolysis, Metabolism, and Excretion</h3>
-      <p>Once absorbed into the gut wall, liver, and bloodstream, esterase enzymes rapidly hydrolyze aspirin's acetyl group into salicylate (C<sub>7</sub>H<sub>5</sub>O<sub>3</sub><sup>−</sup>) and acetate (Needs &amp; Brooks, 1985; Arif &amp; Aggarwal, 2026):</p>
-      <div class="eq"><p class="eq-main">C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup>(aq) + H<sub>2</sub>O(l) <span class="over"><small>esterases</small>→</span> C<sub>7</sub>H<sub>5</sub>O<sub>3</sub><sup>−</sup>(aq) + CH<sub>3</sub>COOH(aq)</p><p class="eq-words">Word equation: Acetylsalicylate ion + water <span class="over"><small>esterase enzymes</small>→</span> salicylate ion + acetic acid</p></div>
-      <p>Because of this fast breakdown, intact aspirin has a plasma half-life (time required for concentration to drop by 50%) of only 15 to 20 minutes (Needs &amp; Brooks, 1985). Salicylate itself stays active longer, with a half-life of 2 to 3 hours at low doses (Needs &amp; Brooks, 1985). In liver cells, salicylate is made more water-soluble for kidney excretion through conjugation (attaching polar carrier molecules):</p>
-      <ol class="list list-num">
-        <li>Glycine conjugation forms salicyluric acid (the main pathway, which can become saturated at high doses, lengthening salicylate's half-life) (Needs &amp; Brooks, 1985; Arif &amp; Aggarwal, 2026).</li>
-        <li>Glucuronic acid conjugation forms salicyl phenolic glucuronide and salicyl acyl glucuronide (Needs &amp; Brooks, 1985).</li>
-      </ol>
-      <p>Finally, the kidneys filter salicyluric acid, glucuronides, and unchanged salicylate into urine, a process that speeds up in alkaline urine because ionized salicylate cannot diffuse back into kidney tubules (Needs &amp; Brooks, 1985; Arif &amp; Aggarwal, 2026).</p>
-    </div>
-
-    <div class="timeline" data-reveal>
-      <h3 data-split>Pharmacokinetic Timeline (Oral Dose)</h3>
-      <ol>
-        <li><span class="t">0–25 min</span><p>Tablet dissolves; neutral aspirin diffuses across stomach and upper intestinal membranes into portal blood (Needs &amp; Brooks, 1985).</p></li>
-        <li><span class="t">15–20 min</span><p>Half of absorbed aspirin is hydrolyzed by esterases into salicylate (Needs &amp; Brooks, 1985).</p></li>
-        <li><span class="t">2–3 hours</span><p>Liver enzymes conjugate it with glycine and glucuronic acid for urinary excretion (Needs &amp; Brooks, 1985).</p></li>
-      </ol>
-    </div>
-    <figure class="fig" data-reveal>
-      <div class="plate"><img src="fig/fig9.svg" width="1200" height="580" loading="lazy" alt="Flow diagram: esterases turn aspirin into salicylate in 15 to 20 minutes; the liver conjugates salicylate with glycine or glucuronic acid; the kidneys excrete the products and unchanged salicylate in urine."></div>
-      <figcaption><b>Figure 9.</b> Metabolic pathway diagram showing aspirin hydrolysis to salicylate followed by hepatic conjugation and renal excretion. <span class="cap">Esterases cleave aspirin within 15 to 20 minutes, while liver enzymes convert salicylate into water-soluble conjugates for urine elimination.</span> <span class="credit">Credit: Adapted from Needs &amp; Brooks (1985) and Arif &amp; Aggarwal (2026).</span></figcaption>
-    </figure>
-    <a class="see3d" href="../index.html?mode=body&amp;step=hydrolysis" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Open In the body mode to watch esterases cleave its acetyl group.</span></a>
-  </div>
-</section>
-
-<!-- ============ Page 6: Benefits and Risks ============ -->
-<section class="chapter" id="risks" data-chapter="06" data-theme="paper">
-  <img class="cutout cutout-c" src="img/aspirin-top.webp" width="1039" height="504" alt="" aria-hidden="true" data-speed="0.18" data-spin="12">
-  <div class="wrap">
-    <header class="ch-head">
-      <p class="ch-meta"><span class="num">06</span><span class="wide">Benefits and Risks</span></p>
-      <h2 data-split>Therapeutic Benefits and Adverse Effects</h2>
-      <p class="ch-sub">Why irreversible COX-1 inhibition prevents blood clots yet increases the risk of stomach bleeding.</p>
-      <p class="ch-q">Questions Answered: Primary Question 5 and Secondary Question 10.</p>
-    </header>
-    <div class="keyidea" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p class="statement">Aspirin's permanent acetylation of COX-1 produces opposite clinical outcomes in different cells: clot prevention in platelets, but weakened mucosal protection in the stomach.</p>
-    </div>
-
-    <div class="split">
-      <div class="prose" data-reveal>
-        <h3 data-split>Why Low-Dose Aspirin Prevents Clots</h3>
-        <p>Blood platelets are small cell fragments that help form clots when blood vessels are damaged. Platelets use COX-1 to convert arachidonic acid into thromboxane A<sub>2</sub> (TXA<sub>2</sub>), a signalling lipid that makes platelets sticky and causes them to clump together (Arif &amp; Aggarwal, 2026).</p>
-        <p>When aspirin irreversibly acetylates Ser530 on platelet COX-1, TXA<sub>2</sub> synthesis stops (Arif &amp; Aggarwal, 2026). Mature platelets lack a cell nucleus and DNA, so they cannot transcribe genes or synthesize new COX-1 proteins (Arif &amp; Aggarwal, 2026). Even though intact aspirin disappears from blood within 15 to 20 minutes (Needs &amp; Brooks, 1985), an affected platelet remains unable to produce TXA<sub>2</sub> for its entire 7 to 10 day lifespan until the bone marrow releases fresh platelets (Arif &amp; Aggarwal, 2026). This explains why daily low-dose aspirin (81 mg) is prescribed to reduce heart attack and ischemic stroke risk in high-risk patients (Arif &amp; Aggarwal, 2026; MedlinePlus, 2025).</p>
-      </div>
-      <div class="prose" data-reveal>
-        <h3 data-split>Why Aspirin Can Cause Stomach Bleeding</h3>
-        <p>The same biochemical mechanism creates a side effect in the gastrointestinal tract. Cells lining the stomach rely on COX-1 to produce protective prostaglandins (PGE<sub>2</sub> and PGI<sub>2</sub>) that stimulate thick mucus secretion, release acid-neutralizing bicarbonate ions (HCO<sub>3</sub><sup>−</sup>), and maintain healthy mucosal blood flow. When aspirin inhibits gastric COX-1, mucus and bicarbonate defenses drop, leaving stomach tissue vulnerable to harsh gastric acid (HCl) and digestive enzymes. Although gastric mucosal cells possess nuclei, human studies by Feldman et al. (2000) showed that gastric COX activity stays suppressed for 5 to 8 days after a single dose (5 days after 81 mg; 7 to 8 days after 325 mg). Combined with reduced platelet clotting, weakened mucosal defense raises the risk of gastritis, ulcers, and gastrointestinal bleeding (DailyMed, 2026; Feldman et al., 2000).</p>
-      </div>
-    </div>
-    <figure class="fig" data-reveal>
-      <div class="plate"><img src="fig/fig10.svg" width="1160" height="530" loading="lazy" alt="Side by side: in a platelet, blocked COX-1 stops thromboxane A2 and clumping; in a gastric mucosal cell, blocked COX-1 cuts PGE2 and PGI2, mucus, bicarbonate and blood flow."></div>
-      <figcaption><b>Figure 10.</b> Side-by-side comparison of COX-1 inhibition in anucleate platelets versus gastric mucosal cells. <span class="cap">Blocking COX-1 halts thromboxane A<sub>2</sub> in platelets (reducing clots) while depleting protective prostaglandins in the stomach lining (increasing bleeding risk).</span> <span class="credit">Credit: Created by the author using data from Arif &amp; Aggarwal (2026) and Feldman et al. (2000).</span></figcaption>
-    </figure>
-
-    <div class="prose">
-      <h3 data-split>Precautions and Populations at Higher Risk</h3>
-      <p>According to official drug labeling (DailyMed, 2026; MedlinePlus, 2025), certain groups face higher risks and should consult a healthcare professional before using aspirin:</p>
-      <ul class="list">
-        <li>Adults aged 60 or older, or anyone with a history of stomach ulcers or bleeding disorders.</li>
-        <li>People taking blood thinners (anticoagulants), steroids, or other NSAIDs (such as ibuprofen or naproxen), which compound bleeding risk.</li>
-        <li>Individuals consuming three or more alcoholic drinks daily, as alcohol further irritates the stomach lining.</li>
-        <li>Children and teenagers recovering from viral illnesses (such as chickenpox or flu-like symptoms), due to the risk of Reye's syndrome, a rare but serious condition affecting the liver and brain.</li>
-        <li>People with aspirin-sensitive asthma or pregnant patients.</li>
-      </ul>
-      <p class="disclaimer"><b>Educational Disclaimer:</b> This information summarizes pharmacology research for a high school chemistry project and is not medical advice.</p>
-    </div>
-    <a class="see3d" href="../index.html?mode=body&amp;step=cells" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Use In the body mode to compare how Ser530 acetylation affects platelet aggregation versus stomach lining protection.</span></a>
-  </div>
-</section>
-
-<!-- ============ Page 7: References ============ -->
-<section class="chapter chapter-refs" id="references" data-chapter="07" data-theme="paper2">
-  <div class="wrap">
-    <header class="ch-head">
-      <p class="ch-meta"><span class="num">07</span><span class="wide">References</span></p>
-      <h2 data-split>References</h2>
-    </header>
-    <ul class="refs">
-      <li>Arif, H., &amp; Aggarwal, S. (2026). Salicylic acid (aspirin). In <i>StatPearls</i>. StatPearls Publishing. <a href="https://www.ncbi.nlm.nih.gov/books/NBK519032/">https://www.ncbi.nlm.nih.gov/books/NBK519032/</a></li>
-      <li>Barry, E., &amp; Borer, L. L. (2000). Experiments with aspirin. <i>Journal of Chemical Education, 77</i>(3), 354–355. <a href="https://doi.org/10.1021/ed077p354">https://doi.org/10.1021/ed077p354</a></li>
-      <li>DailyMed. (2026, October 24). <i>Bayer genuine aspirin - aspirin tablet</i> [Drug label]. National Library of Medicine. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ca776c2-47ed-5107-e063-6394a90ac5df">https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ca776c2-47ed-5107-e063-6394a90ac5df</a></li>
-      <li>Day, E. L., Cooper, M. M., &amp; Zhang, M. (2025). Synthesis and analysis of painkillers–Planning scenario and background. In <i>Cooperative organic chemistry student laboratory manual</i>. Michigan State University Libraries. <a href="https://openbooks.lib.msu.edu/orgchemlabmanual/chapter/aspirin-synthesis-planning-scenario-and-background/">https://openbooks.lib.msu.edu/orgchemlabmanual/chapter/aspirin-synthesis-planning-scenario-and-background/</a></li>
-      <li>Feldman, M., Shewmake, K., &amp; Cryer, B. (2000). Time course inhibition of gastric and platelet COX activity by acetylsalicylic acid in humans. <i>American Journal of Physiology-Gastrointestinal and Liver Physiology, 279</i>(5), G1113–G1120. <a href="https://doi.org/10.1152/ajpgi.2000.279.5.g1113">https://doi.org/10.1152/ajpgi.2000.279.5.g1113</a></li>
-      <li>Lucido, M. J., Orlando, B. J., Vecchio, A. J., &amp; Malkowski, M. G. (2016). Crystal structure of aspirin-acetylated human cyclooxygenase-2: Insight into the formation of products with reversed stereochemistry. <i>Biochemistry, 55</i>(8), 1226–1238. <a href="https://doi.org/10.1021/acs.biochem.5b01378">https://doi.org/10.1021/acs.biochem.5b01378</a></li>
-      <li>MedlinePlus. (2025, November 15). <i>Aspirin</i>. National Library of Medicine. <a href="https://medlineplus.gov/druginfo/meds/a682878.html">https://medlineplus.gov/druginfo/meds/a682878.html</a></li>
-      <li>National Center for Biotechnology Information. <i>PubChem compound summary for CID 2244, Aspirin</i>. National Library of Medicine. <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244">https://pubchem.ncbi.nlm.nih.gov/compound/2244</a></li>
-      <li>Needs, C. J., &amp; Brooks, P. M. (1985). Clinical pharmacokinetics of the salicylates. <i>Clinical Pharmacokinetics, 10</i>(2), 164–177. <a href="https://doi.org/10.2165/00003088-198510020-00004">https://doi.org/10.2165/00003088-198510020-00004</a></li>
-      <li>RCSB Protein Data Bank. (2016). <i>5F19: The crystal structure of aspirin acetylated human cyclooxygenase-2</i>. <a href="https://www.rcsb.org/structure/5F19">https://www.rcsb.org/structure/5F19</a></li>
-      <li>Vane, J. R. (1971). Inhibition of prostaglandin synthesis as a mechanism of action for aspirin-like drugs. <i>Nature New Biology, 231</i>(25), 232–235. <a href="https://doi.org/10.1038/newbio231232a0">https://doi.org/10.1038/newbio231232a0</a></li>
-      <li>Vane, J. R., Bakhle, Y. S., &amp; Botting, R. M. (1998). Cyclooxygenases 1 and 2. <i>Annual Review of Pharmacology and Toxicology, 38</i>, 97–120. <a href="https://doi.org/10.1146/annurev.pharmtox.38.1.97">https://doi.org/10.1146/annurev.pharmtox.38.1.97</a></li>
-    </ul>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot" data-theme="dark" data-ui="light">
@@ -443,5 +311,6 @@
 </footer>
 
 <script src="js/site.js" defer></script>
+<script type="module" src="js/hero3d.js"></script>
 </body>
 </html>
