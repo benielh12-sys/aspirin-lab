@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Molecule renders</title>
+<style>html, body { margin: 0; background: transparent; }</style>
+<script type="importmap">{ "imports": { "three": "../../vendor/three/build/three.module.js", "three/addons/": "../../vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+// Renders ball-and-stick images of aspirin and the molecules around it, with transparent backgrounds, for the
+// research website. Geometry and colours are the same as the 3D lab (PubChem CID 2244 conformer).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const SDF = {
+  1: [1.2333, 0.5540, 0.7792], 2: [-0.6952, -2.7148, -0.7502], 3: [0.7958, -2.1843, 0.8685], 4: [1.7813, 0.8105, -1.4821],
+  5: [-0.0857, 0.6088, 0.4403], 6: [-0.7927, -0.5515, 0.1244], 7: [-0.7288, 1.8464, 0.4133], 8: [-2.1426, -0.4741, -0.2184],
+  9: [-2.0787, 1.9238, 0.0706], 10: [-2.7855, 0.7636, -0.2453], 11: [-0.1409, -1.8536, 0.1477], 12: [2.1094, 0.6715, -0.3113],
+  13: [3.5305, 0.5996, 0.1635], 14: [-0.1851, 2.7545, 0.6593], 15: [-2.7247, -1.3605, -0.4564], 16: [-2.5797, 2.8872, 0.0506],
+  17: [-3.8374, 0.8238, -0.5090], 18: [3.7290, 1.4184, 0.8593], 19: [4.2045, 0.6969, -0.6924], 20: [3.7105, -0.3659, 0.6426],
+  21: [-0.2555, -3.5916, -0.7337],
+};
+// [lab atom number, element, SDF index]; acetyl atoms are 12–17 (C8, O4, C9 and its three H).
+const ATOMS = [
+  [1, 'C', 6], [2, 'C', 5], [3, 'C', 7], [4, 'C', 9], [5, 'C', 10], [6, 'C', 8], [7, 'C', 11], [8, 'O', 3], [9, 'O', 2],
+  [10, 'H', 21], [11, 'O', 1], [12, 'C', 12], [13, 'O', 4], [14, 'C', 13], [15, 'H', 18], [16, 'H', 19], [17, 'H', 20],
+  [18, 'H', 14], [19, 'H', 16], [20, 'H', 17], [21, 'H', 15],
+];
+const BONDS = [
+  [11, 2, 1], [11, 12, 1], [9, 7, 1], [9, 10, 1], [8, 7, 2], [13, 12, 2],
+  [2, 1, 'ar'], [2, 3, 'ar'], [1, 6, 'ar'], [3, 4, 'ar'], [6, 5, 'ar'], [4, 5, 'ar'],
+  [1, 7, 1], [3, 18, 1], [6, 21, 1], [4, 19, 1], [5, 20, 1],
+  [12, 14, 1], [14, 15, 1], [14, 16, 1], [14, 17, 1],
+];
+const RING = [1, 2, 3, 4, 5, 6];
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const P = {};
+for (const [n, , s] of ATOMS) P[n] = V(...SDF[s]);
+const EL = Object.fromEntries(ATOMS.map(([n, e]) => [n, e]));
+const ACETYL = new Set([12, 13, 14, 15, 16, 17]);
+
+// Salicylic acid: aspirin without the acetyl group, with an H on O3 pointing where C8 was.
+const leave = V().subVectors(P[12], P[11]).normalize();
+const PHENOL_H = P[11].clone().addScaledVector(leave, 0.97);
+// Acetic acid: the acetyl group plus an O where O3 was and an H pointing back toward C2.
+const ACETIC_H = P[11].clone().addScaledVector(V().subVectors(P[2], P[11]).normalize(), 0.97);
+
+function molecule(name) {
+  if (name === 'aspirin') return { atoms: ATOMS.map(([n, e]) => ({ n, e, p: P[n] })), bonds: BONDS };
+  if (name === 'salicylic') {
+    const atoms = ATOMS.filter(([n]) => !ACETYL.has(n)).map(([n, e]) => ({ n, e, p: P[n] }));
+    atoms.push({ n: 30, e: 'H', p: PHENOL_H });
+    EL[30] = 'H';
+    return { atoms, bonds: BONDS.filter(([a, b]) => !ACETYL.has(a) && !ACETYL.has(b) && !(a === 11 && b === 12)).concat([[11, 30, 1]]) };
+  }
+  if (name === 'acetic') {
+    const atoms = [12, 13, 14, 15, 16, 17].map((n) => ({ n, e: EL[n], p: P[n] }));
+    atoms.push({ n: 31, e: 'O', p: P[11] }, { n: 32, e: 'H', p: ACETIC_H });
+    EL[31] = 'O'; EL[32] = 'H';
+    return { atoms, bonds: [[13, 12, 2], [12, 14, 1], [14, 15, 1], [14, 16, 1], [14, 17, 1], [12, 31, 1], [31, 32, 1]] };
+  }
+  throw new Error(name);
+}
+
+const COLORS = { C: 0x3c4049, O: 0xd92e36, H: 0xd7dae2 };
+const RADII = { C: 0.36, O: 0.33, H: 0.22 };
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const sphere = new THREE.SphereGeometry(1, 96, 64);
+const cyl = new THREE.CylinderGeometry(1, 1, 1, 48);
+const mat = (c, r = 0.24) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, envMapIntensity: 1.15 });
+
+function stick(group, a, b, r, color) {
+  const d = V().subVectors(b, a), len = d.length();
+  const m = new THREE.Mesh(cyl, mat(color, 0.38));
+  m.position.addVectors(a, b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+  m.scale.set(r, len, r);
+  group.add(m);
+}
+
+function build(name) {
+  const { atoms, bonds } = molecule(name);
+  const pos = Object.fromEntries(atoms.map((a) => [a.n, a.p.clone()]));
+  const c = atoms.reduce((s, a) => s.add(a.p), V()).divideScalar(atoms.length);
+  for (const k in pos) pos[k].sub(c);
+  const g = new THREE.Group();
+  for (const a of atoms) {
+    const m = new THREE.Mesh(sphere, mat(COLORS[a.e]));
+    m.position.copy(pos[a.n]);
+    m.scale.setScalar(RADII[a.e]);
+    g.add(m);
+  }
+  const ringC = RING.every((n) => pos[n]) ? RING.reduce((s, n) => s.add(pos[n]), V()).divideScalar(6) : null;
+  for (const [i, j, order] of bonds) {
+    const a = pos[i], b = pos[j], m = V().addVectors(a, b).multiplyScalar(0.5);
+    if (order === 2) {
+      // Two thinner sticks, offset in the plane of a neighbouring atom.
+      const ref = Object.values(pos).find((p) => p !== a && p !== b && p.distanceTo(a) < 1.7) || V(0, 0, 1);
+      const ab = V().subVectors(b, a);
+      const off = V().crossVectors(ab, V().subVectors(ref, a)).cross(ab).normalize().multiplyScalar(0.1);
+      for (const s of [1, -1]) {
+        const o = off.clone().multiplyScalar(s);
+        stick(g, a.clone().add(o), m.clone().add(o), 0.06, COLORS[EL[i]]);
+        stick(g, m.clone().add(o), b.clone().add(o), 0.06, COLORS[EL[j]]);
+      }
+    } else {
+      const r = order === 'ar' ? 0.08 : 0.088;
+      stick(g, a, m, r, COLORS[EL[i]]);
+      stick(g, m, b, r, COLORS[EL[j]]);
+      if (order === 'ar' && ringC) {
+        // The inner dashes mark the ring's delocalized π electrons, as in the 3D lab.
+        const off = V().subVectors(ringC, m);
+        const dir = V().subVectors(b, a).normalize();
+        off.addScaledVector(dir, -off.dot(dir)).normalize().multiplyScalar(0.26);
+        for (let k = 0; k < 3; k++) {
+          const f0 = 0.25 + (k / 3) * 0.5 + 0.03, f1 = 0.25 + ((k + 1) / 3) * 0.5 - 0.03;
+          stick(g, V().lerpVectors(a, b, f0).add(off), V().lerpVectors(a, b, f1).add(off), 0.038, 0x8a91a3);
+        }
+      }
+    }
+  }
+  return { g, pos };
+}
+
+// Ring face-on, long axis across, then the given turn for each picture.
+function baseOrientation() {
+  const n = V().subVectors(P[1], P[2]).cross(V().subVectors(P[3], P[2])).normalize();
+  const x = V().subVectors(P[14], P[5]);
+  x.addScaledVector(n, -x.dot(n)).normalize();
+  const y = V().crossVectors(n, x);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, n).transpose());
+}
+
+window.renderOne = async ({ name, euler, size = 1800, hotspots = {} }) => {
+  renderer.setSize(size, size);
+  const scene = new THREE.Scene();
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.5;
+  const key = new THREE.DirectionalLight(0xfff6ea, 1.8); key.position.set(4, 7, 8);
+  const fill = new THREE.DirectionalLight(0xbcd0ff, 0.9); fill.position.set(-7, -2, 4);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(0, 4, -8);
+  scene.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 0.55));
+  const { g, pos } = build(name);
+  g.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(...euler)).multiply(baseOrientation()));
+  scene.add(g);
+  const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 200);
+  cam.position.set(0, 0, 32);
+  cam.lookAt(0, 0, 0);
+  g.updateMatrixWorld(true);
+  // Fit: scale the camera distance to the molecule's projected size.
+  const box = new THREE.Box3().setFromObject(g);
+  const r = box.getBoundingSphere(new THREE.Sphere()).radius;
+  cam.position.z = r / Math.tan((cam.fov * Math.PI) / 360) * 1.05;
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  // Crop the transparent margin.
+  const src = renderer.domElement;
+  const tmp = document.createElement('canvas'); tmp.width = size; tmp.height = size;
+  const ctx = tmp.getContext('2d'); ctx.drawImage(src, 0, 0);
+  const data = ctx.getImageData(0, 0, size, size).data;
+  let x0 = size, y0 = size, x1 = 0, y1 = 0;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (data[(y * size + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const pad = Math.round(size * 0.02);
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(size - 1, x1 + pad); y1 = Math.min(size - 1, y1 + pad);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const out = document.createElement('canvas'); out.width = w; out.height = h;
+  out.getContext('2d').drawImage(tmp, x0, y0, w, h, 0, 0, w, h);
+  // Hotspots: centres of atom groups, as % of the cropped image.
+  const spots = {};
+  for (const [k, ns] of Object.entries(hotspots)) {
+    const c = ns.reduce((s, n) => s.add(pos[n].clone().applyMatrix4(g.matrixWorld)), V()).divideScalar(ns.length).project(cam);
+    spots[k] = { x: +((((c.x + 1) / 2) * size - x0) / w * 100).toFixed(2), y: +((((1 - c.y) / 2) * size - y0) / h * 100).toFixed(2) };
+  }
+  g.traverse((o) => { if (o.material) o.material.dispose(); });
+  return { url: out.toDataURL('image/webp', 0.9), w, h, spots };
+};
+window.ready = true;
+</script>
+</body>
+</html>

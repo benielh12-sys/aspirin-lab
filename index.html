@@ -5610,6 +5610,17 @@ function frame(now) {
 }
 
 document.body.dataset.mode = state.mode;
+// Links from the research website open a mode directly: ?mode=bonding, ?mode=groups&group=ester,
+// ?mode=body&step=cells, ?mode=transfer.
+{
+  const q = new URLSearchParams(location.search), m = q.get('mode');
+  if (MODE_ORDER.includes(m)) {
+    if (m === 'body' && BODY_ORDER.includes(q.get('step'))) state.bodyStep = q.get('step');
+    setMode(m);
+    if (m === 'groups' && GROUPS[q.get('group')]) setGroup(q.get('group'));
+    if (m === 'bonding' && CONCEPTS[q.get('concept')]) setConcept(q.get('concept'));
+  }
+}
 resize();
 syncPlay();
 updateHint();

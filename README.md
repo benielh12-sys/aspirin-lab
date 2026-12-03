@@ -9,6 +9,10 @@ An interactive 3D model of aspirin (acetylsalicylic acid, C₉H₈O₄) showing 
 - **In the body**: seven steps after aspirin is swallowed. The first five happen on the molecule itself: absorption in the stomach and small intestine (pH vs pKa), ester hydrolysis to salicylate and acetic acid, conjugation with glycine in the liver, and excretion, with a timeline chart. The last two put a platelet beside a stomach-lining cell to show why blocking COX-1 lowers clotting but raises the risk of stomach bleeding.
 - **Hand controls** (optional): webcam hand tracking with MediaPipe. Point to aim, pinch to click, turn an open hand to turn the molecule, grab with both hands to spin and zoom, swipe left or right to move on or back. A hand guide opens every time the page loads. Video is processed locally in the browser and is not uploaded.
 
+## Research website
+
+`research/` is the written part of the project: a one-page scrolling website that answers the ten research questions with figures, equations and APA references. Each chapter's "See it in 3D" link opens the matching mode of the 3D lab (for example `index.html?mode=body&step=cells`). The figures are drawn by `research/tools/figures.mjs` and the molecule pictures are rendered from the 3D lab's geometry by `research/tools/render.mjs`.
+
 ## Run it
 
 - Online: open the GitHub Pages site for this repository.
