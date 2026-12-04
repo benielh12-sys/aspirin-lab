@@ -63,7 +63,7 @@ sub, sup { font-size: 0.72em; line-height: 0; }
 body[data-ui="light"] { --ui: var(--paper); }
 .badge { pointer-events: auto; position: relative; width: clamp(72px, 6.4vw, 104px); aspect-ratio: 1; display: block; color: inherit; }
 .badge-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
-.badge-ring text { font-family: var(--wide); font-stretch: 125%; font-weight: 500; font-size: 9.6px; letter-spacing: 0.26em; fill: currentColor; }
+.badge-ring text { font-family: var(--wide); font-stretch: 125%; font-weight: 500; font-size: 8.4px; letter-spacing: 0.05em; fill: currentColor; }
 .badge-mark { position: absolute; inset: 31%; width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .counter { margin-top: auto; display: grid; justify-items: center; gap: 12px; font: 600 12px var(--wide); font-stretch: 125%; letter-spacing: 0.08em; }
 .counter-line { display: block; width: 1px; height: clamp(40px, 9vh, 90px); background: currentColor; opacity: 0.3; position: relative; overflow: hidden; }
@@ -135,11 +135,6 @@ body[data-ui="light"] { --ui: var(--paper); }
   transform: translate(-50%, -50%) translateY(calc(var(--p) * -10vh)) rotate(calc(var(--p) * -7deg)) scale(calc(1 + var(--p) * 0.12));
 }
 .hero-mol img { width: 100%; filter: drop-shadow(0 34px 40px rgba(21, 32, 58, 0.22)); }
-.hero-italic {
-  position: absolute; left: calc(var(--rail) + 3vw); bottom: 9vh; margin: 0;
-  font: italic 400 clamp(30px, 3.8vw, 64px)/1 var(--serif); color: var(--ink);
-  transform: translateY(calc(var(--p) * -6vh));
-}
 .hero-sub {
   position: absolute; right: calc(var(--rail-r) + 3vw); bottom: 9.6vh; margin: 0; max-width: 31ch; text-align: right;
   font-size: 15px; line-height: 1.55; color: var(--ink-soft);
@@ -152,10 +147,10 @@ body[data-ui="light"] { --ui: var(--paper); }
 /* The still picture is only a fallback: it appears after a moment if the 3D model doesn't start. */
 .hero-mol { animation: mol-fallback 0.6s ease 2.4s both; }
 @keyframes mol-fallback { from { opacity: 0; } }
-.mol-label sub { letter-spacing: 0; margin-left: 1px; }
+.mol-label sub { letter-spacing: 0; margin-left: -0.1em; }
 .hero-gl.can-grab { cursor: grab; }
 .hero-gl.dragging { cursor: grabbing; }
-.hero-italic, .hero-sub, .hero-eyebrow { z-index: 2; }
+.hero-sub, .hero-eyebrow { z-index: 2; }
 .mol-labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .mol-label {
   position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
@@ -199,8 +194,7 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 .ch-q { margin: 2.4vh 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
 
 .keyidea { margin: 15vh auto 12vh; max-width: 1000px; text-align: center; }
-.keyidea .label { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 4vh; }
-.keyidea .label::before, .keyidea .label::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: 0.5; }
+.keyidea::before { content: ""; display: block; width: 88px; height: 1px; margin: 0 auto 4.5vh; background: currentColor; opacity: 0.5; }
 .statement { margin: 0; font: 400 clamp(30px, 3.5vw, 56px)/1.04 var(--serif); text-transform: uppercase; letter-spacing: 0.004em; text-wrap: balance; }
 
 .prose { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 1fr); column-gap: 4vw; }
@@ -245,13 +239,14 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 
 /* See it in 3D. */
 .see3d {
+  --cube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M14 2.5 24.5 8.5v11L14 25.5 3.5 19.5v-11Z'/%3E%3Cpath d='M3.5 8.5 14 14.5l10.5-6M14 14.5v11'/%3E%3C/svg%3E");
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 22px;
   margin: 4vh 0 0 calc((100% - 8vw) * 3 / 11 + 4vw); max-width: 720px; padding: 20px 24px;
   border: 1px solid currentColor; border-radius: 999px; text-decoration: none; font-size: 15px; line-height: 1.45;
   transition: background 0.3s ease, color 0.3s ease;
 }
 .see3d::after { content: "↗"; font: 400 22px/1 var(--body); }
-.see3d .wide { white-space: nowrap; }
+.see3d-ico { width: 28px; height: 28px; background: currentColor; -webkit-mask: var(--cube) center / contain no-repeat; mask: var(--cube) center / contain no-repeat; }
 .see3d:hover { background: var(--ink); color: var(--paper); }
 
 /* Cut-out molecules drifting at the edges, like flowers in a magazine spread. */
@@ -272,12 +267,13 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 .arch-mol { position: absolute; left: 50%; top: 24vh; width: min(50vw, 640px); transform: translateX(-50%); filter: drop-shadow(0 30px 34px rgba(21, 32, 58, 0.18)); will-change: transform; }
 .arch-dome { position: absolute; left: 50%; top: 100%; width: 150vmax; height: 150vmax; border-radius: 50%; background: var(--mist); transform: translate(-50%, 0); will-change: transform; }
 .arch-text { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.arch-text text { font-family: var(--serif); font-size: 31px; text-transform: uppercase; letter-spacing: 0.3em; fill: var(--ink); }
+.arch-text text { font-family: var(--serif); font-size: 26px; text-transform: uppercase; letter-spacing: 0.18em; fill: var(--ink); }
 
 /* ---------- Roadmap ---------- */
 .roadmap { background: var(--mist); padding-top: 6vh; padding-bottom: 16vh; }
 .qcols { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; }
 .qcols .label { margin-bottom: 3vh; }
+.qcols-one { grid-template-columns: minmax(0, 880px); }
 .qlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(21, 32, 58, 0.25); }
 .qlist li { border-bottom: 1px solid rgba(21, 32, 58, 0.25); }
 .qlist a, .qlist .qrow { display: grid; grid-template-columns: 2.4em 1fr; gap: 18px; padding: 22px 0; text-decoration: none; font-size: 16.5px; line-height: 1.5; }
@@ -286,7 +282,7 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 
 /* ---------- Making: staggered title ---------- */
 .stagger-head { position: relative; min-height: 112vh; margin-bottom: -6vh; }
-.stagger-head .spaced { position: absolute; left: 14%; top: 34%; margin: 0; font: 400 clamp(18px, 1.6vw, 26px) var(--serif); text-transform: uppercase; letter-spacing: 0.62em; }
+.stagger-head .spaced { position: absolute; left: 14%; top: 34%; margin: 0; font: 400 clamp(18px, 1.6vw, 26px) var(--serif); text-transform: uppercase; letter-spacing: 0.42em; z-index: 2; }
 .stagger-head .st { position: absolute; margin: 0; font: 400 clamp(76px, 11.4vw, 196px)/0.84 var(--serif); text-transform: uppercase; white-space: nowrap; z-index: 2; will-change: transform; }
 .st-1 { left: 30%; top: 14%; }
 .st-2 { left: 8%; top: 46%; font-size: clamp(60px, 8.6vw, 150px) !important; }
@@ -310,7 +306,6 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 .chapter-dark .fig figcaption b { color: var(--paper); }
 .keyquote { position: relative; margin: 16vh auto 12vh; max-width: 1000px; text-align: center; }
 .keyquote::before { content: "\201C"; display: block; font: 400 140px/0.6 var(--serif); color: var(--mist); margin-bottom: 2vh; }
-.keyquote .label { margin-bottom: 3vh; opacity: 0.7; }
 .keyquote p:last-child { margin: 0; font: 400 clamp(32px, 3.9vw, 62px)/1.02 var(--serif); text-transform: uppercase; text-wrap: balance; }
 
 /* ---------- Mist chapter, timeline ---------- */
@@ -371,15 +366,13 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
   .hero-eyebrow { top: 16vh; }
   .giant { top: 20vh; font-size: 24vw; }
   .hero-mol { width: 84vw; top: 50%; }
-  .hero-italic { left: 20px; bottom: 17vh; font-size: 32px; }
   .hero-sub { left: 20px; right: 20px; bottom: 5vh; text-align: left; max-width: none; font-size: 14px; }
   .ch-head { max-width: none; }
   .ch-head h2 { font-size: clamp(44px, 12vw, 80px); }
   .prose, .fig figcaption { display: block; padding-left: 0; }
   .prose h3, .calc h3, .timeline h3 { font-size: clamp(30px, 8vw, 44px); margin-top: 8vh; }
   .see3d, .calc, .timeline, .refs { margin-left: 0; }
-  .see3d { border-radius: 22px; grid-template-columns: 1fr auto; }
-  .see3d .wide { grid-column: 1 / -1; }
+  .see3d { border-radius: 22px; gap: 6px 16px; }
   .keyidea, .keyquote { margin: 10vh auto 8vh; }
   .statement, .keyquote p:last-child { font-size: clamp(26px, 7vw, 38px); }
   .qcols, .split { grid-template-columns: 1fr; }
@@ -390,11 +383,11 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
   .cutout-b { display: none; }
   .stagger-head { min-height: 90vh; }
   .stagger-head .st { font-size: 17vw; }
-  .st-1 { left: 6%; top: 18%; } .st-2 { left: 6%; top: 44%; font-size: 12vw !important; } .st-3 { left: 6%; top: 64%; }
-  .stagger-head .spaced { left: 6%; top: 9%; letter-spacing: 0.4em; }
+  .st-1 { left: 6%; top: 10%; } .st-2 { left: 6%; top: 44%; font-size: 12vw !important; } .st-3 { left: 6%; top: 62%; }
+  .stagger-head .spaced { left: 6%; right: 6%; top: 27%; letter-spacing: 0.4em; line-height: 1.7; }
   .stagger-panel { width: 46vw; height: 46%; top: 30%; opacity: 0.85; }
   .arch-dome { width: 170vw; height: 170vw; }
   .mol-label { font-size: 9px; padding: 6px 10px; gap: 7px; }
-  .arch-text text { font-size: 34px; letter-spacing: 0.12em; }
+  .arch-text text { font-size: 30px; letter-spacing: 0.06em; }
   .foot { padding-left: var(--gutter); }
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Chemistry of Aspirin</title>
-<meta name="description" content="Exploring how molecular structure, synthesis, and covalent enzyme inhibition explain aspirin's medical benefits and side effects.">
+<title>The structure and reactions of Aspirin</title>
+<meta name="description" content="An investigation into relevant structural features and reactions of aspirin to rationalize its therapeutic properties and adverse reactions.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 <div class="mbar" aria-hidden="true"></div>
 <div class="rail" aria-hidden="true">
   <a class="badge" href="#top" tabindex="-1">
-    <svg viewBox="0 0 120 120" class="badge-ring"><defs><path id="badgePath" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#badgePath">THE CHEMISTRY OF ASPIRIN · C₉H₈O₄ ·</textPath></text></svg>
+    <svg viewBox="0 0 120 120" class="badge-ring"><defs><path id="badgePath" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#badgePath" textLength="286" lengthAdjust="spacing">THE STRUCTURE AND REACTIONS OF ASPIRIN ·</textPath></text></svg>
     <svg viewBox="0 0 40 40" class="badge-mark"><path d="M20 6 32 13v14L20 34 8 27V13Z" /><circle cx="20" cy="20" r="6.5"/></svg>
   </a>
   <div class="counter"><i class="counter-line"></i><span id="count">01</span><i class="counter-line"><b id="countFill"></b></i></div>
@@ -37,8 +37,8 @@
     <ol class="menu-list">
       <li><a href="#home"><span>01</span>Home</a></li>
       <li><a href="#structure"><span>02</span>Structure and Properties</a></li>
-      <li><a href="#making"><span>03</span>Making Aspirin</a></li>
-      <li><a href="#cox"><span>04</span>How Aspirin Blocks COX</a></li>
+      <li><a href="#making"><span>03</span>Preparation</a></li>
+      <li><a href="#cox"><span>04</span>Reaction with COX</a></li>
     </ol>
   </div>
 </div>
@@ -49,19 +49,18 @@
 <header class="hero" id="top" data-chapter="01" data-ui="light">
   <div class="hero-pin">
     <div class="hero-stage">
-      <p class="hero-eyebrow wide" aria-hidden="true">The Chemistry of</p>
+      <p class="hero-eyebrow wide" aria-hidden="true">The structure and reactions of</p>
       <h1 class="hero-title">
-        <span class="sr-only">The Chemistry of Aspirin: From Lab Bench to Active Site</span>
+        <span class="sr-only">The structure and reactions of Aspirin</span>
         <span class="giant" aria-hidden="true">Aspirin</span>
       </h1>
       <figure class="hero-mol">
         <img src="img/aspirin-hero.webp" width="1433" height="1170" alt="Ball-and-stick model of aspirin (C9H8O4) from the 3D lab." fetchpriority="high">
-        <button class="spot" type="button" style="--x:44.4%;--y:22.5%" aria-label="Carboxylic acid group (−COOH)"><span class="spot-label">Carboxylic acid group (−COOH)</span></button>
-        <button class="spot" type="button" style="--x:71.6%;--y:62.8%" aria-label="Ester group (−OCOCH₃)"><span class="spot-label">Ester group (−OCOCH<sub>3</sub>)</span></button>
-        <button class="spot" type="button" style="--x:31.7%;--y:62.9%" aria-label="Aromatic benzene ring"><span class="spot-label">Aromatic benzene ring</span></button>
+        <button class="spot" type="button" style="--x:44.4%;--y:22.5%" aria-label="-COOH"><span class="spot-label">-COOH</span></button>
+        <button class="spot" type="button" style="--x:71.6%;--y:62.8%" aria-label="-OCOCH₃"><span class="spot-label">-OCOCH<sub>3</sub></span></button>
+        <button class="spot" type="button" style="--x:31.7%;--y:62.9%" aria-label="Benzene ring"><span class="spot-label">Benzene ring</span></button>
       </figure>
-      <p class="hero-italic" aria-hidden="true">From Lab Bench to Active Site</p>
-      <p class="hero-sub">Exploring how molecular structure, synthesis, and covalent enzyme inhibition explain aspirin's medical benefits and side effects.</p>
+      <p class="hero-sub">An investigation into relevant structural features and reactions of aspirin to rationalize its therapeutic properties and adverse reactions.</p>
     </div>
     <div class="hero-frame" aria-hidden="true"><i class="bar bar-l"></i><i class="bar bar-r"></i></div>
   </div>
@@ -71,49 +70,38 @@
   <img class="cutout cutout-intro" src="img/acetic.webp" width="643" height="478" alt="" aria-hidden="true" data-speed="0.18" data-spin="10">
   <div class="wrap">
     <p class="ch-meta"><span class="num">01</span><span class="wide">Home</span></p>
-    <p class="ch-q">Questions Answered: Primary Questions 1–5 and Secondary Questions 6–10 (listed as the project roadmap).</p>
+    <p class="ch-q">Secondary Questions 6-10 (summarized in the list below).</p>
     <div class="keyidea" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p class="statement">Aspirin's clinical effects and side effects are controlled by a single reactive ester group attached to a salicylic acid core.</p>
+      <p class="statement">One feature, an ester group, is responsible for both desirable and undesirable physiological effects.</p>
     </div>
     <div class="prose">
-      <h3 data-split>What Aspirin Is and Why Its Chemistry Matters</h3>
-      <p>Aspirin, or acetylsalicylic acid (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>), is a synthetic medication derived from salicin, a natural compound found in willow bark (Arif &amp; Aggarwal, 2026). Adding a small acetyl group (−COCH<sub>3</sub>) to salicylic acid transforms a harsh compound into one of the world's most widely used pain relievers, fever reducers, and anti-clotting agents (Arif &amp; Aggarwal, 2026; MedlinePlus, 2025). Understanding aspirin's chemistry connects Grade 12 concepts, such as functional groups, intermolecular forces, acid-base equilibrium, and reaction rates, directly to how a medicine works inside human cells.</p>
+      <h3 data-split>Introduction</h3>
+      <p>Salicylic acid can be acetylated to produce aspirin (acetylsalicylic acid, C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>), a very popular drug for analgesic, antipyretic, and anti-platelet effects. It is derived from salicin, a natural compound found in the bark of the willow tree (Arif &amp; Aggarwal, 2026). Acetylation greatly reduces the irritating properties of salicylic acid, while retaining and enhancing many of its properties (Arif &amp; Aggarwal, 2026; MedlinePlus, 2025). Many topics studied during the year will be applied in an investigation of the various reactions aspirin can undergo to produce the desired effects when taken.</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig1.svg" width="1080" height="590" loading="lazy" alt="Salicylic acid and aspirin side by side; the phenolic −OH of salicylic acid is highlighted, and so is the acetyl ester of aspirin."></div>
       <figcaption><b>Figure 1.</b> Structural comparison of salicylic acid and acetylsalicylic acid (aspirin), highlighting the replaced hydroxyl group. <span class="cap">Replacing the phenolic −OH group of salicylic acid with an acetyl ester forms aspirin.</span> <span class="credit">Credit: Created by the author using chemical structure data from PubChem (National Center for Biotechnology Information [NCBI]).</span></figcaption>
     </figure>
-    <p class="disclaimer"><b>Educational Disclaimer:</b> The content on this website is for educational purposes only and does not constitute medical advice.</p>
-    <a class="see3d" href="../index.html?mode=explore" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Open Explore mode to rotate the aspirin molecule and inspect its overall geometry.</span></a>
+    <p class="disclaimer">This website is intended as an aid to understanding only. It is not intended to provide any medical recommendation or advice.</p>
+    <a class="see3d" href="../index.html?mode=explore" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>Rotate and manipulate aspirin in Explore mode.</span></a>
   </div>
 </section>
 
-<!-- The arch rises with the roadmap title, then becomes the mist background of the question list. -->
+<!-- The arch rises with the questions title, then becomes the mist background of the question list. -->
 <section class="arch" aria-labelledby="roadmapTitle" data-theme="paper">
   <div class="arch-pin">
     <img class="arch-mol" src="img/aspirin-arch.webp" width="979" height="1015" alt="" aria-hidden="true">
     <div class="arch-dome">
-      <svg class="arch-text" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="arcPath" d="M110.3 275 A450 450 0 0 1 889.7 275"/></defs><text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">Research Questions Roadmap</textPath></text></svg>
+      <svg class="arch-text" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="arcPath" d="M110.3 275 A450 450 0 0 1 889.7 275"/></defs><text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">Summary of Questions to be Answered</textPath></text></svg>
     </div>
   </div>
 </section>
 <section class="roadmap" id="roadmap" data-theme="mist">
   <div class="wrap">
-    <h2 class="sr-only" id="roadmapTitle">Research Questions Roadmap</h2>
-    <div class="qcols">
+    <h2 class="sr-only" id="roadmapTitle">Summary of Questions to be Answered</h2>
+    <div class="qcols qcols-one">
       <div>
-        <p class="label wide">Primary Questions</p>
-        <ol class="qlist" data-reveal>
-          <li><a href="#structure"><span class="qn">1</span><span>How do aspirin's molecular structure and functional groups determine its physical and chemical properties, including acidity, solubility, polarity, and stability?</span></a></li>
-          <li><a href="#making"><span class="qn">2</span><span>How is aspirin synthesized from salicylic acid, and how do reaction conditions, purification methods, and measurements of purity affect the final product?</span></a></li>
-          <li><a href="#cox"><span class="qn">3</span><span>What molecular reaction occurs between aspirin and cyclooxygenase enzymes, and how does this change prostaglandin and thromboxane production?</span></a></li>
-          <li><span class="qrow"><span class="qn">4</span><span>How do aspirin's ionization, hydrolysis, absorption, and metabolism affect where it acts and how long its effects last in the body?</span></span></li>
-          <li><span class="qrow"><span class="qn">5</span><span>How does aspirin's chemistry explain both its medical uses and its adverse effects, including stomach bleeding and reduced platelet aggregation?</span></span></li>
-        </ol>
-      </div>
-      <div>
-        <p class="label wide">Secondary Questions</p>
+        <p class="label wide">Secondary Questions:</p>
         <ol class="qlist" start="6" data-reveal>
           <li><a href="#cox"><span class="qn">6</span><span>Which amino-acid residue in cyclooxygenase is acetylated by aspirin, and which covalent bond should the 3D reaction animation show?</span></a></li>
           <li><a href="#cox"><span class="qn">7</span><span>How does acetylation change the shape and chemical behaviour of the cyclooxygenase active site, affecting arachidonic acid binding?</span></a></li>
@@ -132,24 +120,23 @@
   <div class="wrap">
     <header class="ch-head">
       <p class="ch-meta"><span class="num">02</span><span class="wide">Structure and Properties</span></p>
-      <h2 data-split>Molecular Structure and Physical Properties</h2>
+      <h2 data-split>Structure of Aspirin and related properties</h2>
       <p class="ch-sub">How aspirin's three functional groups govern its polarity, solubility, acidity, and shelf stability.</p>
       <p class="ch-q">Questions Answered: Primary Question 1.</p>
     </header>
     <div class="keyidea" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p class="statement">Aspirin combines a nonpolar aromatic ring with two polar functional groups, making it weakly acidic and poorly soluble in pure water.</p>
+      <p class="statement">Aspirin contains one nonpolar and two polar regions, so the molecule as a whole is only weakly acidic and has limited water solubility.</p>
     </div>
 
     <div class="prose">
-      <h3 data-split>Functional Groups and Polarity</h3>
-      <p>A functional group is a specific arrangement of atoms that gives a molecule predictable chemical behaviour. Aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>, molar mass 180.16 g/mol) contains three main structural features (NCBI):</p>
+      <h3 data-split>Identification and Effect of Functional Groups</h3>
+      <p>A functional group is a collection of atoms with characteristic reactivity, which can be used to predict reactions of an organic molecule. There are 3 principal areas of interest in aspirin, C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> (molar mass 180.16 g/mol): (NCBI)</p>
       <ul class="list">
-        <li><b>Aromatic benzene ring:</b> A six-carbon ring with delocalized electrons that acts as a nonpolar, hydrophobic region.</li>
-        <li><b>Carboxylic acid group (−COOH):</b> Contains a carbonyl (C=O) and a hydroxyl (−OH) group with polar covalent bonds (unequal sharing of electrons due to electronegativity differences).</li>
-        <li><b>Ester group (−OCOCH<sub>3</sub>):</b> Formed by attaching an acetyl group to the ring's oxygen, adding a second polar carbonyl region.</li>
+        <li><b>Benzene ring:</b> nonpolar region</li>
+        <li><b>-COOH:</b> consists of C=O and O-H, each of which will have a polar bond, that is, shared electrons drawn closer to the more electronegative atom</li>
+        <li><b>-OCOCH<sub>3</sub>:</b> an additional C=O polar region, resulting from the addition of the -COCH<sub>3</sub> group to the original phenolic -OH group</li>
       </ul>
-      <p>Because of the oxygen-rich carboxylic acid and ester groups, aspirin molecules attract one another through dipole-dipole forces and hydrogen bonding (strong attractions between a hydrogen bonded to oxygen and a lone pair on another oxygen). However, the bulky nonpolar benzene ring limits how well water molecules can surround the molecule.</p>
+      <p>The presence of 2 C=O and an O-H group will allow considerable dipole-dipole interactions, including H bonding between molecules (attraction of an H atom covalently bonded to one O atom to the lone pairs of another O). The large area of the non-polar benzene ring will prevent close approach of many water molecules.</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig2.svg" width="1200" height="620" loading="lazy" alt="Aspirin with δ− on its four oxygens, δ+ on the carbonyl carbons and the acid hydrogen, dashed hydrogen-bonding sites around the oxygens, and a shaded nonpolar ring."></div>
@@ -157,15 +144,15 @@
     </figure>
 
     <div class="prose">
-      <h3 data-split>Hybridization, Shape and Bonds</h3>
-      <p>In our course, we predict an atom's hybridization (the mixing of atomic orbitals to form new bonding orbitals) using the electron-group counting method from VSEPR theory, where each bonded atom and each lone pair counts as one group. Atoms with 3 electron groups are sp<sup>2</sup> hybridized with a trigonal planar geometry and bond angles near 120°, while atoms with 4 electron groups are sp<sup>3</sup> hybridized with a tetrahedral geometry and bond angles near 109.5°.</p>
-      <p>Applying this electron-group counting method to aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>) gives 10 sp<sup>2</sup> atoms and 3 sp<sup>3</sup> atoms (NCBI):</p>
+      <h3 data-split>Hybridization, Molecular Geometry and Types of Bonds</h3>
+      <p>As discussed in class, the number of electron groups surrounding an atom allows its hybridization and approximate geometry and bond angles to be predicted. 3 groups corresponds to sp<sup>2</sup> hybridization, approximately 120° bond angles and trigonal planar shape; 4 groups corresponds to sp<sup>3</sup>, approximately 109.5° and tetrahedral shape.</p>
+      <p>There are therefore 10 sp<sup>2</sup> and 3 sp<sup>3</sup> atoms in aspirin (NCBI).</p>
       <ul class="list">
-        <li><b>10 sp<sup>2</sup> atoms:</b> The 6 benzene ring carbons, the 2 carbonyl carbons (C=O), and the 2 carbonyl oxygens (each oxygen has 1 bonded carbon and 2 lone pairs).</li>
-        <li><b>3 sp<sup>3</sup> atoms:</b> The methyl carbon (−CH<sub>3</sub>), the hydroxyl oxygen (−OH, with 2 bonded atoms and 2 lone pairs), and the single-bonded ester oxygen (−O−, with 2 bonded carbons and 2 lone pairs).</li>
+        <li><b>10 sp<sup>2</sup>:</b> 6 C atoms of the benzene ring, 2 C=O carbon atoms, and 2 C=O oxygen atoms (1 attached atom, 2 lone pairs).</li>
+        <li><b>3 sp<sup>3</sup>:</b> C atom of CH<sub>3</sub> group (4 attached atoms, no lone pairs), O atom of -OH group and O atom singly bonded to 2 C atoms (each O has 2 attached atoms and 2 lone pairs).</li>
       </ul>
-      <p>Aspirin contains 21 σ (sigma) bonds (bonds formed by end-to-end orbital overlap) and 5 π (pi) bonds (formed by side-by-side p-orbital overlap): one π bond in each of the two C=O double bonds, plus three π bonds delocalized around the benzene ring (NCBI). Because those π electrons are shared evenly across all six ring carbons, every carbon-carbon bond behaves like a 1.5 bond, making the ring flat and chemically stable.</p>
-      <p>This geometry controls how aspirin acts in the body. First, the sp<sup>2</sup> ring and carbonyl groups keep most of the molecule flat enough to slide into the narrow hydrophobic channel of the COX enzyme (Lucido et al., 2016). Second, the ester's carbonyl carbon is sp<sup>2</sup> and trigonal planar, leaving it exposed and partly positive (δ+) because oxygen pulls electron density away (Lucido et al., 2016). When Ser530's oxygen attacks this flat carbon, the carbon briefly becomes an sp<sup>3</sup> tetrahedral intermediate before reforming an sp<sup>2</sup> carbonyl bonded to Ser530 (Lucido et al., 2016).</p>
+      <p>There are a total of 21 σ bonds and 5 π bonds: 1 π bond associated with each of the 2 C=O groups, and 3 spread evenly over all 6 C atoms of the benzene ring (NCBI). All C-C lengths within the benzene ring are thus identical, and intermediate between single and double, that is, 1.5 bonds.</p>
+      <p>These features are important when considering how aspirin reacts within the COX enzyme. Most atoms lie in one plane, allowing it to fit within the tight channel leading to the active site (Lucido et al., 2016). Also, the C atom of the -COCH<sub>3</sub> group is sp<sup>2</sup>, planar and strongly δ<sup>+</sup>, allowing easy approach of the O atom of Ser530. Following formation of an additional bond to this O atom, it will be sp<sup>3</sup> and tetrahedral, before losing the original bond to the salicylic acid moiety, reverting to sp<sup>2</sup> and forming a C=O group (Lucido et al., 2016).</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig2b.svg" width="1200" height="620" loading="lazy" alt="Aspirin's skeletal formula with ten atoms marked sp2 and three marked sp3."></div>
@@ -173,58 +160,57 @@
     </figure>
 
     <div class="prose">
-      <h3 data-split>Acidity and Solubility</h3>
-      <p>Aspirin is a weak monoprotic acid because its carboxylic acid group can donate a proton (H<sup>+</sup>) in an aqueous equilibrium (a reversible state where forward and reverse reaction rates are equal):</p>
-      <div class="eq"><p class="eq-main">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(aq) + H<sub>2</sub>O(l) ⇌ C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)</p><p class="eq-words">Word equation: Acetylsalicylic acid + water ⇌ acetylsalicylate ion + hydronium ion</p></div>
-      <p>Aspirin has a pK<sub>a</sub> (a measure of acid strength; lower values mean stronger acids) of approximately 3.5 (Arif &amp; Aggarwal, 2026). In neutral water, solubility is low at roughly 3 mg/mL (about 0.25 to 0.33 g/100 mL at room temperature). In ethanol, which has both a polar −OH group and a nonpolar ethyl chain, aspirin dissolves much better (roughly 1 g in 5 mL).</p>
+      <h3 data-split>Extent of Ionization; Solubility</h3>
+      <p>As shown below, the -COOH group can ionize to a small extent in water to establish an acid-base equilibrium:</p>
+      <div class="eq"><p class="eq-main">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(aq) + H<sub>2</sub>O(l) ⇌ C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)</p><p class="eq-words">acetylsalicylic acid + water ⇌ acetylsalicylate ion + hydronium ion</p></div>
+      <p>The pK<sub>a</sub> of aspirin is about 3.5 (Arif &amp; Aggarwal, 2026). Its solubility in water at room temperature is only about 3 mg/mL (3 to 3.3 g/L). As ethanol contains both polar and non-polar regions, it is a much better solvent for aspirin (about 1 g/5mL).</p>
 
-      <h3 data-split>Chemical Stability and Hydrolysis</h3>
-      <p>Although aspirin is stable when dry, its ester bond is vulnerable to hydrolysis (a chemical reaction in which water breaks a covalent bond) when exposed to heat and moisture (MedlinePlus, 2025; Needs &amp; Brooks, 1985):</p>
-      <div class="eq"><p class="eq-main">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + H<sub>2</sub>O(l) → C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + CH<sub>3</sub>COOH(aq)</p><p class="eq-words">Word equation: Acetylsalicylic acid + water → salicylic acid + acetic acid</p></div>
-      <p>Acetic acid is the main acid in vinegar. When old aspirin bottles absorb humidity from bathroom air, slow hydrolysis releases acetic acid, giving expired tablets a sharp vinegar odour (MedlinePlus, 2025).</p>
+      <h3 data-split>Reactivity</h3>
+      <p>Under normal conditions and temperatures, dry aspirin is reasonably stable. However, in the presence of elevated temperatures and water vapour, some hydrolysis of the ester group will occur (MedlinePlus, 2025; Needs &amp; Brooks, 1985):</p>
+      <div class="eq"><p class="eq-main">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + H<sub>2</sub>O(l) → C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + CH<sub>3</sub>COOH(aq)</p><p class="eq-words">acetylsalicylic acid + water → salicylic acid + acetic acid</p></div>
+      <p>CH<sub>3</sub>COOH is the predominant acid in household vinegar. Aspirin left standing in an open container, for example, in a bathroom, will gradually take up water vapour, undergo hydrolysis, and develop an increasingly vinegary smell (MedlinePlus, 2025).</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig3.svg" width="1180" height="500" loading="lazy" alt="Reaction scheme: aspirin plus water, with heat and moisture, gives salicylic acid plus acetic acid."></div>
       <figcaption><b>Figure 3.</b> Reaction scheme showing the slow moisture-induced hydrolysis of aspirin into salicylic acid and acetic acid. <span class="cap">Exposure to humid air breaks aspirin's ester linkage, releasing vinegar-smelling acetic acid.</span> <span class="credit">Credit: Adapted from MSU Organic Chemistry Lab Manual (Day et al., 2025) and MedlinePlus (2025).</span></figcaption>
     </figure>
-    <a class="see3d" href="../index.html?mode=bonding" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Bonding mode shows the hybrid orbitals, lone pairs, bond angles, and the σ and π bonds. (Also explore Functional groups mode to compare the ester and carboxylic acid groups.)</span></a>
+    <a class="see3d" href="../index.html?mode=bonding" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>View hybridization, lone pairs, bond angles, σ and π bonds in Bonding mode. Compare -COOH and -COCH<sub>3</sub> groups using Functional groups mode.</span></a>
   </div>
 </section>
 
-<!-- ============ Page 3: Making Aspirin ============ -->
+<!-- ============ Page 3: Preparation ============ -->
 <section class="chapter chapter-making" id="making" data-chapter="03" data-theme="paper">
   <div class="stagger-head" aria-hidden="true">
-    <p class="spaced">Laboratory</p>
     <p class="st st-1">Synthesis</p>
-    <p class="st st-2">and Purification</p>
-    <p class="st st-3">of Aspirin</p>
+    <p class="spaced">of aspirin in the laboratory,</p>
+    <p class="st st-2">and analysis</p>
+    <p class="st st-3">of product</p>
     <div class="stagger-panel"><img src="img/salicylic.webp" width="729" height="1014" alt="" data-speed="-0.12"></div>
   </div>
   <div class="wrap">
     <header class="ch-head">
-      <p class="ch-meta"><span class="num">03</span><span class="wide">Making Aspirin</span></p>
-      <h2 class="sr-only">Laboratory Synthesis and Purification of Aspirin</h2>
+      <p class="ch-meta"><span class="num">03</span><span class="wide">Preparation</span></p>
+      <h2 class="sr-only">Synthesis of aspirin in the laboratory, and analysis of product</h2>
       <p class="ch-sub">Preparing acetylsalicylic acid via esterification and verifying product purity in the lab.</p>
       <p class="ch-q">Questions Answered: Primary Question 2.</p>
     </header>
     <div class="keyidea" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p class="statement">Using acetic anhydride instead of acetic acid drives the esterification reaction forward in high yield, while recrystallization and chemical tests confirm purity.</p>
+      <p class="statement">Reaction with ethanoic anhydride produces an excellent yield of aspirin; recrystallization followed by several simple tests provides good evidence for the purity of the product.</p>
     </div>
 
     <div class="prose">
-      <h3 data-split>The Esterification Reaction</h3>
-      <p>In the laboratory, aspirin is synthesized from salicylic acid and acetic anhydride using an acid catalyst such as phosphoric acid (H<sub>3</sub>PO<sub>4</sub>) or sulfuric acid (H<sub>2</sub>SO<sub>4</sub>) (Day et al., 2025). While carboxylic acids and alcohols normally undergo a reversible condensation reaction (two molecules joining while releasing a small molecule like water), replacing acetic acid with acetic anhydride makes the reaction essentially irreversible because no water is formed to reverse the ester bond (Day et al., 2025):</p>
-      <div class="eq"><p class="eq-main">C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + C<sub>4</sub>H<sub>6</sub>O<sub>3</sub>(l) <span class="over"><small>H<sup>+</sup></small>→</span> C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + CH<sub>3</sub>COOH(l)</p><p class="eq-words">Word equation: Salicylic acid + acetic anhydride <span class="over"><small>acid catalyst</small>→</span> acetylsalicylic acid + acetic acid</p></div>
-      <p>Gentle heating in a hot water bath speeds up the reaction by increasing molecular kinetic energy, and adding cold distilled water afterward hydrolyzes leftover acetic anhydride and lowers aspirin's solubility so solid crystals precipitate (Day et al., 2025).</p>
+      <h3 data-split>Reaction to form aspirin</h3>
+      <p>Salicylic acid is reacted with ethanoic anhydride in the presence of a few drops of a mineral acid, usually H<sub>3</sub>PO<sub>4</sub> or H<sub>2</sub>SO<sub>4</sub> (Day et al., 2025). Reaction of a carboxylic acid with an alcohol would be expected to give an ester, but with evolution of water; further reaction between this water and ester product would occur to re-form the original reactants. Reaction with ethanoic anhydride avoids this problem, as no water is produced (Day et al., 2025):</p>
+      <div class="eq"><p class="eq-main">C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + C<sub>4</sub>H<sub>6</sub>O<sub>3</sub>(l) <span class="over"><small>H<sup>+</sup></small>→</span> C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + CH<sub>3</sub>COOH(l)</p><p class="eq-words">salicylic acid + ethanoic anhydride <span class="over"><small>H<sup>+</sup></small>→</span> acetylsalicylic acid + ethanoic acid</p></div>
+      <p>The mixture is warmed carefully, to increase the average kinetic energy and therefore rate of collision, and cooled, then water added. Water reacts with any excess ethanoic anhydride, and decreases the solubility of aspirin, precipitating it from solution (Day et al., 2025).</p>
 
-      <h3 data-split>Purification and Purity Testing</h3>
-      <p>Crude aspirin trapped during vacuum filtration still contains trace acids and unreacted salicylic acid. To purify it, chemists use recrystallization: dissolving the crude solid in a minimum volume of hot ethanol, adding warm water, and cooling slowly so pure aspirin crystals form while soluble impurities stay dissolved (Day et al., 2025; Barry &amp; Borer, 2000).</p>
-      <p>Three standard tests verify purity (Day et al., 2025; Barry &amp; Borer, 2000):</p>
+      <h3 data-split>Obtaining a pure sample</h3>
+      <p>Some acid, and probably a little unreacted salicylic acid, will be adsorbed onto the surface of the aspirin collected by suction filtration. Recrystallization is therefore carried out, by dissolving the sample in a small amount of hot ethanol, adding some hot water, allowing to cool slowly, and collecting crystals (Day et al., 2025; Barry &amp; Borer, 2000).</p>
+      <p>The following tests would indicate the extent of purity (Day et al., 2025; Barry &amp; Borer, 2000):</p>
       <ul class="list">
-        <li><b>Melting point determination:</b> Pure aspirin melts sharply near 135 °C. Impurities broaden and lower the melting range.</li>
-        <li><b>Iron(III) chloride (FeCl<sub>3</sub>) test:</b> Unreacted salicylic acid contains a free phenolic −OH group that forms a deep purple complex with Fe<sup>3+</sup> ions. Pure aspirin lacks this group and remains pale yellow.</li>
-        <li><b>Thin-layer chromatography (TLC):</b> Comparing the distance travelled (R<sub>f</sub> value) by the synthesized sample against pure aspirin and salicylic acid standards reveals whether any starting material remains.</li>
+        <li>determine melting range: pure sample should give a sharp m.p. of about 135 °C, with depression and broadening of range if impure;</li>
+        <li>add aqueous FeCl<sub>3</sub>: any remaining salicylic acid would react with Fe<sup>3+</sup> ions to give an intense purple colour. Pure aspirin would only give a light yellow colour;</li>
+        <li>run a TLC plate with suitable solvent, comparing R<sub>f</sub> of product with reference spots of pure aspirin and salicylic acid.</li>
       </ul>
     </div>
     <figure class="fig" data-reveal>
@@ -233,13 +219,13 @@
     </figure>
 
     <div class="calc" data-reveal>
-      <h3 data-split>Worked Percent Yield Example (Sample Data)</h3>
-      <p class="calc-note">Note: The numbers below are an illustrative example, not experimental lab results.</p>
-      <p>Suppose a student reacts 2.00 g of salicylic acid (138.12 g/mol) with excess acetic anhydride and isolates 2.15 g of dry aspirin (180.16 g/mol):</p>
+      <h3 data-split>Example Calculation of Percentage Yield</h3>
+      <p class="calc-note">These values have been invented for the purpose of illustration.</p>
+      <p>2.00 g of salicylic acid (molar mass 138.12 g/mol) is allowed to react with a large excess of ethanoic anhydride, and 2.15 g of dried product obtained.</p>
       <dl class="calc-rows">
-        <div><dt>Moles of salicylic acid</dt><dd>= 2.00 g ÷ 138.12 g/mol = 0.01448 mol</dd></div>
-        <div><dt>Theoretical yield of aspirin</dt><dd>= 0.01448 mol × 180.16 g/mol = 2.61 g</dd></div>
-        <div class="calc-total"><dt>Percent yield</dt><dd>= (2.15 g ÷ 2.61 g) × 100% = <strong>82.4%</strong></dd></div>
+        <div><dt>moles of salicylic acid reacted</dt><dd>= 2.00 g/138.12 g/mol = 0.01448 mol</dd></div>
+        <div><dt>maximum moles of aspirin</dt><dd>= 0.01448 mol, mass = 0.01448 mol × 180.16 g/mol = 2.61 g</dd></div>
+        <div class="calc-total"><dt>percentage yield</dt><dd>= (2.15 g/2.61 g) × 100% = <strong>82.4%</strong></dd></div>
       </dl>
     </div>
 
@@ -247,34 +233,32 @@
       <div class="plate"><img src="fig/fig5.svg" width="1100" height="540" loading="lazy" alt="Two test tubes: salicylic acid with iron(III) chloride is deep purple; purified aspirin with iron(III) chloride is pale yellow."></div>
       <figcaption><b>Figure 5.</b> Comparison of FeCl<sub>3</sub> test colours for salicylic acid (purple) versus purified aspirin (yellow). <span class="cap">A negative FeCl<sub>3</sub> colour test confirms the phenolic hydroxyl group has been acetylated.</span> <span class="credit">Credit: Created by the author based on procedures in Barry &amp; Borer (2000) and Day et al. (2025).</span></figcaption>
     </figure>
-    <a class="see3d" href="../index.html?mode=groups&amp;group=ester" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Use Functional groups mode.</span></a>
+    <a class="see3d" href="../index.html?mode=groups&amp;group=ester" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>Functional groups mode.</span></a>
   </div>
 </section>
 
-<!-- ============ Page 4: How Aspirin Blocks COX ============ -->
+<!-- ============ Page 4: Reaction with COX ============ -->
 <section class="chapter chapter-dark" id="cox" data-chapter="04" data-theme="dark" data-ui="light">
   <img class="cutout cutout-cox" src="img/aspirin-hero.webp" width="1433" height="1170" alt="" aria-hidden="true" data-speed="0.16" data-spin="18">
   <div class="wrap">
     <header class="ch-head">
-      <p class="ch-meta"><span class="num">04</span><span class="wide">How Aspirin Blocks COX</span></p>
-      <h2 data-split>Molecular Mechanism: Blocking Cyclooxygenase Enzymes</h2>
+      <p class="ch-meta"><span class="num">04</span><span class="wide">Reaction with COX</span></p>
+      <h2 data-split>Reaction of Aspirin with the active site of COX</h2>
       <p class="ch-sub">How aspirin permanently acetylates Ser530 inside the COX active site to halt prostaglandin synthesis.</p>
-      <p class="ch-q">Questions Answered: Primary Question 3 and Secondary Questions 6, 7, and 8.</p>
+      <p class="ch-q">Questions Answered: Primary Question 3 and Secondary Questions 6-8.</p>
     </header>
     <blockquote class="keyquote" data-reveal>
-      <p class="label wide">Key idea</p>
-      <p>Aspirin transfers its acetyl group onto Ser530, permanently blocking arachidonic acid from reaching the COX active site.</p>
+      <p>By reacting irreversibly with Ser530, aspirin prevents approach of arachidonic acid to the active site.</p>
     </blockquote>
 
     <div class="prose">
-      <h3 data-split>Prostaglandin Synthesis and COX Enzymes</h3>
-      <p>When tissues are injured, cell membranes release a fatty acid called arachidonic acid. Normally, cyclooxygenase enzymes (COX-1 and COX-2) convert arachidonic acid into prostaglandin H<sub>2</sub> (PGH<sub>2</sub>), which other enzymes turn into chemical messengers that trigger pain, fever, inflammation, and blood clotting (Vane, 1971; Arif &amp; Aggarwal, 2026). Vane (1971) first demonstrated that aspirin-like drugs work by inhibiting prostaglandin synthesis.</p>
+      <h3 data-split>Role of Prostaglandins and COX</h3>
+      <p>Damage to cells results in release of arachidonic acid from membrane lipids, which would normally react at the active site of 1 of 2 forms of cyclooxygenase (COX-1 and COX-2), to form PGH<sub>2</sub>. Various other enzymes can convert this to a number of prostaglandins, causing, for example, pain, raised body temperature, swelling, and promotion of clotting (Vane, 1971; Arif &amp; Aggarwal, 2026). Vane (1971) showed that the effect of aspirin and related compounds was to prevent formation of prostaglandins.</p>
 
-      <h3 data-split>Covalent Acetylation at Ser530</h3>
-      <p>Inside the COX enzyme lies a narrow hydrophobic channel leading to the active site (the specific pocket where a substrate binds and reacts), which contains a catalytic tyrosine residue, Tyr385 (Lucido et al., 2016). Aspirin enters this channel and binds near a serine residue, Ser530.</p>
-      <p>In a nucleophilic acyl substitution reaction, the oxygen atom of Ser530's hydroxyl group (−OH) acts as a nucleophile (an electron-pair donor) and attacks the partially positive carbonyl carbon of aspirin's acetyl group (Lucido et al., 2016):</p>
-      <div class="eq"><p class="eq-main">COX−Ser530−OH + C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> → COX−Ser530−O−COCH<sub>3</sub> + C<sub>7</sub>H<sub>6</sub>O<sub>3</sub></p><p class="eq-words">Word equation: Cyclooxygenase (Ser530) + acetylsalicylic acid → acetylated cyclooxygenase + salicylic acid</p></div>
-      <p class="note">(Note on numbering: Ser530 uses standard ovine COX-1 sequence numbering; in human COX-2, the exact same homologous serine is numbered Ser516, though many structural papers retain Ser530 for consistency [Lucido et al., 2016; Vane et al., 1998].)</p>
+      <h3 data-split>Reaction with Serine 530</h3>
+      <p>COX contains a long, tight and nonpolar channel to the active site, in which a Tyr group, Tyr385, plays an important role in reaction with arachidonic acid (Lucido et al., 2016). Aspirin approaches and associates with the O atom of Ser530, within the channel. The lone pair on this O atom attacks the δ<sup>+</sup> carbonyl C of aspirin, as in any nucleophilic attack on a C=O group:</p>
+      <div class="eq"><p class="eq-main">COX-Ser530-OH + C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> → COX-Ser530-OCOCH<sub>3</sub> + C<sub>7</sub>H<sub>6</sub>O<sub>3</sub></p><p class="eq-words">cyclooxygenase + acetylsalicylic acid → acetylated cyclooxygenase + salicylic acid</p></div>
+      <p>Ser530 refers to the numbering used in COX-1 from sheep. The equivalent residue in human COX-2 would be Ser516, although this is frequently referred to as Ser530 in literature (Lucido et al., 2016; Vane et al., 1998).</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig6.svg" width="1200" height="520" loading="lazy" alt="Three panels: Ser530's oxygen attacks the acetyl carbonyl carbon; an sp3 tetrahedral intermediate forms; acetylated Ser530 and salicylic acid result."></div>
@@ -282,21 +266,21 @@
     </figure>
 
     <div class="prose">
-      <h3 data-split>Why Inhibition Is Irreversible and What Happens Next</h3>
-      <p>Unlike ibuprofen, which holds onto the active site through temporary intermolecular forces, aspirin forms a strong covalent ester bond (C−O) between Ser530 and the acetyl group (Arif &amp; Aggarwal, 2026; Lucido et al., 2016). Because covalent bonds do not dissociate easily at body temperature, this represents irreversible inhibition (permanent inactivation of that enzyme molecule).</p>
-      <p>X-ray crystal structures (PDB ID: 5F19) show that the bulky acetyl group attached to Ser530 protrudes into the hydrophobic channel, creating steric hindrance (physical crowding) that prevents arachidonic acid from reaching Tyr385 (Lucido et al., 2016). In COX-1, prostaglandin and thromboxane production stops completely; in COX-2, the altered pocket shifts catalysis away from normal prostaglandins toward a different molecule called 15(<i>R</i>)-HETE (Lucido et al., 2016; Arif &amp; Aggarwal, 2026).</p>
-      <p>Downstream biological effects of reduced prostaglandin levels include:</p>
+      <h3 data-split>Further Consequences</h3>
+      <p>Many other drugs, such as ibuprofen, occupy the active site, held only by inter-molecular attractions, and so can readily dissociate and allow reaction of arachidonic acid. The C-O bond formed between aspirin and Ser530 is too strong to break under body conditions (Arif &amp; Aggarwal, 2026; Lucido et al., 2016), and the enzyme molecule is thus permanently inactivated.</p>
+      <p>Structures determined from diffraction of suitable crystals of aspirin-acetylated COX-2 show the -COCH<sub>3</sub> group projecting out into the channel, so blocking access of arachidonic acid to Tyr385 (Lucido et al., 2016). No prostaglandins or thromboxanes can therefore be synthesized by COX-1, while COX-2 will convert arachidonic acid largely to 15(<i>R</i>)-HETE (Lucido et al., 2016; Arif &amp; Aggarwal, 2026).</p>
+      <p>Reduced levels of various prostaglandins would be expected to affect:</p>
       <ul class="list">
-        <li><b>Pain and inflammation:</b> Prostaglandins (PGE<sub>2</sub>) sensitize nerve endings and dilate blood vessels (Vane, 1971; MedlinePlus, 2025).</li>
-        <li><b>Fever:</b> Lower prostaglandin levels in the brain's hypothalamus allow the body's temperature set-point to return to normal (Arif &amp; Aggarwal, 2026).</li>
-        <li><b>Clotting:</b> In blood platelets, blocking COX-1 halts thromboxane A<sub>2</sub> (TXA<sub>2</sub>) production, reducing platelet clumping (Arif &amp; Aggarwal, 2026).</li>
+        <li><b>pain and swelling:</b> PGE<sub>2</sub> causes increased sensitivity of pain receptors, and vasodilation (Vane, 1971; MedlinePlus, 2025);</li>
+        <li><b>body temperature:</b> reduced level in the hypothalamus allows a raised body temperature to return to normal (Arif &amp; Aggarwal, 2026);</li>
+        <li><b>formation of blood clots:</b> decreased TXA<sub>2</sub> would reduce aggregation of platelets (Arif &amp; Aggarwal, 2026).</li>
       </ul>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig7.svg" width="1160" height="630" loading="lazy" alt="Two panels of the COX channel: before acetylation arachidonic acid reaches Tyr385; after acetylation the acetyl group on Ser530 blocks it."></div>
       <figcaption><b>Figure 7.</b> Structural blockade of the COX hydrophobic channel before and after Ser530 acetylation. <span class="cap">The acetylated Ser530 side chain sterically blocks arachidonic acid from reaching the catalytic Tyr385 region.</span> <span class="credit">Credit: Adapted from crystal structure 5F19 in Lucido et al. (2016).</span></figcaption>
     </figure>
-    <a class="see3d" href="../index.html?mode=transfer" target="_blank" rel="noopener"><span class="wide">See it in 3D</span><span>Select Acetyl transfer mode to watch Ser530 attack aspirin's ester bond and block the active-site channel.</span></a>
+    <a class="see3d" href="../index.html?mode=transfer" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>Follow approach and attack of Ser530 on aspirin, in Acetyl transfer mode.</span></a>
   </div>
 </section>
 

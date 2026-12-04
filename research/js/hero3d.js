@@ -143,11 +143,11 @@ function start() {
   box.setAttribute('aria-hidden', 'true');
   stage.append(box);
   const SIDE = { ring: [-1, 10], acid: [0, -90], ester: [1, 30] };
-  const TEXT = { ring: 'Aromatic benzene ring', acid: 'Carboxylic acid group (−COOH)', ester: 'Ester group (−OCOCH<sub>3</sub>)' };
+  const TEXT = { ring: 'Benzene ring', acid: '-COOH', ester: '-OCOCH<sub>3</sub>' };
   for (const g of Object.keys(TEXT)) {
     const el = document.createElement('span');
     el.className = `mol-label mol-label-${g}`;
-    el.innerHTML = `<i></i>${TEXT[g]}`;
+    el.innerHTML = `<i></i><span>${TEXT[g]}</span>`;
     box.append(el);
     labels[g] = { g, el, ids: ATOMS.filter((a) => a[3] === g && a[1] !== 'H').map((a) => a[0]), glow: 0, on: false, w: 0 };
   }
