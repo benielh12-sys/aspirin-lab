@@ -518,6 +518,25 @@ button { font: inherit; color: inherit; }
 .side-guide:hover { color: var(--fg); border-color: var(--line-hi); }
 body.has-info .side-guide { opacity: 0; pointer-events: none; }
 .side-guide svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Camera + hand controls switch, under the Hand guide button. Off = mouse and keyboard only, for a calm demo. */
+.side-hands {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left, 0px)); top: calc(50% + 46px);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  min-width: 87px; padding: 12px 10px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--glass);
+  color: var(--muted); font-size: 11px; font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.side-hands:hover { color: var(--fg); border-color: var(--line-hi); }
+body.has-info .side-hands { opacity: 0; pointer-events: none; }
+.side-hands .sw { position: relative; width: 32px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.12); transition: background 0.2s ease; }
+.side-hands .sw i { position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform 0.2s ease, background 0.2s ease; }
+.side-hands[aria-checked="true"] .sw { background: rgba(70, 224, 162, 0.28); }
+.side-hands[aria-checked="true"] .sw i { transform: translateX(14px); background: var(--live); }
+.side-hands b { font-weight: 600; color: var(--fg); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 .tutorial { background: rgba(2, 3, 8, 0.84); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .tut-card { width: min(640px, 100%); padding: 20px 22px 18px; display: grid; gap: 14px; }
@@ -618,6 +637,7 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
 @media (max-width: 720px) {
   .side-guide { top: calc(max(12px, env(safe-area-inset-top, 0px)) + 96px); left: 12px; transform: none; flex-direction: row; padding: 8px 12px; }
   .side-guide svg { width: 18px; height: 18px; }
+  .side-hands { top: calc(max(12px, env(safe-area-inset-top, 0px)) + 142px); left: 12px; flex-direction: row; min-width: 0; padding: 8px 12px; }
   .tut-card { padding: 16px; gap: 12px; }
   .tut-demo { height: 230px; }
   .tut-card h2 { font-size: 19px; }
@@ -835,6 +855,10 @@ body.has-info .side-guide { opacity: 0; pointer-events: none; }
 <button class="side-guide" id="btnGuide" type="button" hidden>
   <svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.3-5.5-3.5L4 13.8a1.4 1.4 0 0 1 2.3-1.6L8 14"/></svg>
   <span>Hand guide</span>
+</button>
+<button class="side-hands" id="btnHandsSide" type="button" role="switch" aria-checked="false" title="Camera and hand controls on or off (G)" hidden>
+  <span class="sw" aria-hidden="true"><i></i></span>
+  <span>Hands</span><b id="handsSideState">Off</b>
 </button>
 
 <div class="overlay tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
@@ -3933,15 +3957,20 @@ class HandTracker {
     this.mode = null;
   }
   async start() {
+    // Turned off while still starting (e.g. during the permission prompt): close whatever has opened so far.
+    const halt = () => { if (this.stopped) { this.stop(); throw new DOMException('Hand tracking was turned off', 'AbortError'); } };
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 60 } },
     });
+    halt();
     this.video.srcObject = this.stream;
     try { await this.video.play(); } catch { /* muted inline video starts once data arrives */ }
     await new Promise((res) => (this.video.readyState >= 2 ? res() : this.video.addEventListener('loadeddata', res, { once: true })));
+    halt();
     try { await this.initWorker(); this.mode = 'worker'; }
-    catch (err) { console.warn('Hand tracking worker unavailable, using the main thread', err); await this.initMain(); this.mode = 'main'; }
+    catch (err) { halt(); console.warn('Hand tracking worker unavailable, using the main thread', err); await this.initMain(); this.mode = 'main'; }
+    halt();
     this.running = true;
     this.lastTime = -1;
     this.loop();
@@ -3951,10 +3980,12 @@ class HandTracker {
       const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' }));
       const w = new Worker(url);
       const timeout = setTimeout(() => { w.terminate(); reject(new Error('Worker timed out')); }, 30000);
+      // Switched off while the model is still loading: drop the worker now instead of waiting for it.
+      this.abortInit = () => { clearTimeout(timeout); w.terminate(); reject(new DOMException('Hand tracking was turned off', 'AbortError')); };
       w.onmessage = (e) => {
         const m = e.data;
-        if (m.type === 'ready') { clearTimeout(timeout); this.worker = w; this.delegate = m.delegate; resolve(); }
-        else if (m.type === 'error') { clearTimeout(timeout); w.terminate(); reject(new Error(m.message)); }
+        if (m.type === 'ready') { clearTimeout(timeout); this.abortInit = null; this.worker = w; this.delegate = m.delegate; resolve(); }
+        else if (m.type === 'error') { clearTimeout(timeout); this.abortInit = null; w.terminate(); reject(new Error(m.message)); }
         else if (m.type === 'result') { this.busy = false; if (this.running) { this.onResult(m, performance.now()); this.pump(); } }
       };
       w.onerror = (e) => { clearTimeout(timeout); w.terminate(); reject(e); };
@@ -4005,9 +4036,13 @@ class HandTracker {
     }
   }
   stop() {
+    this.stopped = true;
     this.running = false;
+    this.abortInit?.();
+    this.abortInit = null;
     this.stream?.getTracks().forEach((t) => t.stop());
-    this.video.srcObject = null;
+    // The video element is shared: a tracker that was switched off mustn't unplug the one that replaced it.
+    if (this.video.srcObject === this.stream) this.video.srcObject = null;
     this.worker?.terminate();
     this.landmarker?.close?.();
   }
@@ -4602,12 +4637,14 @@ async function enableHands({ auto = false } = {}) {
     $('pipText').textContent = 'Loading hand model…';
     $('handsStatus').textContent = 'Loading hand model…';
   }, { once: true });
-  hs.tracker = new HandTracker(handVideo, onHandResult);
+  const tracker = hs.tracker = new HandTracker(handVideo, onHandResult);
+  syncHandsSwitch();
   try {
-    await hs.tracker.start();
+    await tracker.start();
     hs.on = true;
     toast('Hand controls on · video stays on this device');
   } catch (e) {
+    if (hs.tracker !== tracker || e?.name === 'AbortError') return; // switched off while starting
     console.error(e);
     disableHands();
     const msg = {
@@ -4623,14 +4660,16 @@ async function enableHands({ auto = false } = {}) {
     $('consentOk').textContent = 'TRY AGAIN';
     $('consent').hidden = false;
   } finally {
-    hs.starting = false;
+    if (hs.tracker === tracker) hs.starting = false;
     updateHint();
+    syncHandsSwitch();
   }
 }
 function disableHands() {
   hs.tracker?.stop();
   hs.tracker = null;
   hs.on = false;
+  hs.starting = false;
   hs.calib = null;
   hs.hint = '';
   setHandHover(null);
@@ -4646,16 +4685,37 @@ function disableHands() {
   $('statusDot').dataset.tone = '';
   measureNotch();
   updateHint();
+  syncHandsSwitch();
 }
 function closeConsent() { $('consent').hidden = true; }
 
-$('btnHands').addEventListener('click', () => {
-  if (hs.on || hs.starting) { disableHands(); toast('Camera off', '#8d95ae'); return; }
-  enableHands();
-});
-$('consentOk').addEventListener('click', () => enableHands());
+// The Hands switch (left edge, the notch's Hands button and the G key) is remembered on this computer: switched off,
+// the page opens without the camera and without the hand guide, so a mouse-only demo isn't interrupted.
+// A link ending in ?hands=off opens that way too, without changing what is remembered.
+const HANDS_KEY = 'aspirinLab.hands';
+function handsOffAtStart() {
+  if (new URLSearchParams(location.search).get('hands') === 'off') return true;
+  try { return localStorage.getItem(HANDS_KEY) === 'off'; } catch { return false; }
+}
+function syncHandsSwitch() {
+  const on = hs.on || hs.starting;
+  $('btnHandsSide').setAttribute('aria-checked', String(on));
+  $('handsSideState').textContent = on ? 'On' : 'Off';
+}
+function setHands(on) {
+  try { localStorage.setItem(HANDS_KEY, on ? 'on' : 'off'); } catch { /* private mode: just this visit */ }
+  if (on) { if (!hs.on && !hs.starting) enableHands(); return; }
+  if (tut.open) closeTutorial();
+  closeConsent();
+  if (hs.on || hs.starting) disableHands();
+  toast('Camera and hand controls off · mouse and keys still work', '#8d95ae');
+}
+$('btnHandsSide').hidden = isHosted();
+$('btnHandsSide').addEventListener('click', () => setHands(!(hs.on || hs.starting)));
+$('btnHands').addEventListener('click', () => setHands(!(hs.on || hs.starting)));
+$('consentOk').addEventListener('click', () => setHands(true));
 $('consentCancel').addEventListener('click', closeConsent);
-$('btnCamOff').addEventListener('click', () => { disableHands(); toast('Camera off', '#8d95ae'); });
+$('btnCamOff').addEventListener('click', () => setHands(false));
 $('btnCalib').addEventListener('click', startCalibration);
 $('sens').addEventListener('input', (e) => { hs.sens = Number(e.target.value); });
 
@@ -5390,9 +5450,9 @@ function stepTutorial(dir) {
   renderTutorial();
 }
 // The guide opens every time the page does, so whoever is in front of the camera learns the hands first.
-// (Not on the claude.ai copy, which can't use the camera.)
+// (Not on the claude.ai copy, which can't use the camera, and not while the Hands switch is off.)
 function maybeShowTutorial() {
-  if (!isHosted()) openTutorial();
+  if (!isHosted() && !handsOffAtStart()) openTutorial();
 }
 $('btnGuide').hidden = isHosted();
 $('btnGuide').addEventListener('click', openTutorial);
@@ -5628,8 +5688,10 @@ cam.dist = 17.5 * aspectFactor() * 1.6;
 // Compile every material up front so the first frames don't stutter.
 try { await renderer.compileAsync(scene, camera); } catch { /* compile lazily instead */ }
 requestAnimationFrame(frame);
-// Video first: start the camera straight away. The browser asks permission; if it's refused, mouse mode stays.
-enableHands({ auto: true });
+// Video first: start the camera straight away (unless the Hands switch was left off). The browser asks permission;
+// if it's refused, mouse mode stays.
+if (handsOffAtStart()) syncHandsSwitch();
+else enableHands({ auto: true });
 </script>
 </body>
 </html>

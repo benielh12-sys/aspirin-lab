@@ -391,3 +391,6 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
   .arch-text text { font-size: 30px; letter-spacing: 0.06em; }
   .foot { padding-left: var(--gutter); }
 }
+
+/* Parts the student has hidden for now (class="later" in index.html). */
+.later { display: none !important; }
