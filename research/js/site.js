@@ -26,8 +26,10 @@
   const hero = $('.hero'), arch = $('.arch'), dome = $('.arch-dome'), archMol = $('.arch-mol');
   const stagger = $('.stagger-head'), stLines = $$('.stagger-head .st');
   const badgeRing = $('.badge-ring'), count = $('#count'), countFill = $('#countFill');
-  const chapters = $$('[data-chapter]');
-  const themed = $$('[data-ui], main > section, .foot');
+  // Parts hidden for now (class "later") take no space, so they mustn't count as chapters or colour zones.
+  const shown = (el) => el.getClientRects().length > 0;
+  const chapters = $$('[data-chapter]').filter(shown);
+  const themed = $$('[data-ui], main > section, .foot').filter(shown);
   const drifters = $$('[data-speed]');
   let L = {};
   const top = (el) => el.getBoundingClientRect().top + scrollY;
