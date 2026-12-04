@@ -215,7 +215,8 @@ function start() {
   const seg = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
   const easeOutBack = (t) => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   const bell = (p, a, b, c, d) => Math.min(seg(p, a, b), 1 - seg(p, c, d));
-  const t0 = performance.now() / 1000;
+  // The opening sequence (site.js) may ask the molecule to wait until its arch opens: window.__heroAt.
+  const t0 = performance.now();
   let visible = true, last = performance.now(), assembled = reduce;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
   const q = new THREE.Quaternion(), qSpin = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), _p = V(), tmpC = new THREE.Color();
@@ -225,7 +226,7 @@ function start() {
     requestAnimationFrame(frame);
     if (!visible) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const time = now / 1000 - t0;
+    const time = (now - Math.max(t0, window.__heroAt || 0)) / 1000;
     const rect = hero.getBoundingClientRect();
     const p = clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
 

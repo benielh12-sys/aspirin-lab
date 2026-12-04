@@ -10,10 +10,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<script>
+  // The opening sequence plays when the page opens at the top (not for a #link, not with reduced motion).
+  (function () {
+    if (location.hash || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('opening');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  })();
+</script>
 <script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.js", "three/addons/": "../vendor/three/examples/jsm/" } }</script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to content</a>
+
+<!-- Opening sequence: the title is written on a wine curtain, then an arch opens onto the molecule. Removes itself. -->
+<div class="curtain" aria-hidden="true">
+  <i class="curtain-frame"></i>
+  <svg class="curtain-mark" viewBox="0 0 40 40"><path pathLength="1" d="M20 6 32 13v14L20 34 8 27V13Z"/><circle pathLength="1" cx="20" cy="20" r="6.5"/></svg>
+  <p class="curtain-eyebrow wide">The structure and reactions of</p>
+  <p class="curtain-giant">Aspirin</p>
+  <i class="curtain-line"></i>
+  <i class="curtain-ring"></i>
+</div>
 
 <!-- Fixed frame: badge, chapter counter and scroll cue on the left; 3D lab link and menu on the right. -->
 <div class="mbar" aria-hidden="true"></div>
@@ -71,7 +89,7 @@
   <div class="wrap">
     <p class="ch-meta"><span class="num">01</span><span class="wide">Home</span></p>
     <p class="ch-q">Secondary Questions 6-10 (summarized in the list below).</p>
-    <div class="keyidea" data-reveal>
+    <div class="keyidea">
       <p class="statement">One feature, an ester group, is responsible for both desirable and undesirable physiological effects.</p>
     </div>
     <div class="prose">
@@ -102,7 +120,7 @@
     <div class="qcols qcols-one">
       <div>
         <p class="label wide">Secondary Questions:</p>
-        <ol class="qlist" start="6" data-reveal>
+        <ol class="qlist" start="6">
           <li><a href="#cox"><span class="qn">6</span><span>Which amino-acid residue in cyclooxygenase is acetylated by aspirin, and which covalent bond should the 3D reaction animation show?</span></a></li>
           <li><a href="#cox"><span class="qn">7</span><span>How does acetylation change the shape and chemical behaviour of the cyclooxygenase active site, affecting arachidonic acid binding?</span></a></li>
           <li><a href="#cox"><span class="qn">8</span><span>How can the interactive sequence connect COX inhibition to lower prostaglandin production and then to reduced pain, fever, and inflammation?</span></a></li>
@@ -124,7 +142,7 @@
       <p class="ch-sub">How aspirin's three functional groups govern its polarity, solubility, acidity, and shelf stability.</p>
       <p class="ch-q">Questions Answered: Primary Question 1.</p>
     </header>
-    <div class="keyidea" data-reveal>
+    <div class="keyidea">
       <p class="statement">Aspirin contains one nonpolar and two polar regions, so the molecule as a whole is only weakly acidic and has limited water solubility.</p>
     </div>
 
@@ -195,7 +213,7 @@
       <p class="ch-sub">Preparing acetylsalicylic acid via esterification and verifying product purity in the lab.</p>
       <p class="ch-q">Questions Answered: Primary Question 2.</p>
     </header>
-    <div class="keyidea" data-reveal>
+    <div class="keyidea">
       <p class="statement">Reaction with ethanoic anhydride produces an excellent yield of aspirin; recrystallization followed by several simple tests provides good evidence for the purity of the product.</p>
     </div>
 
