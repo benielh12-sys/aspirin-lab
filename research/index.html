@@ -101,37 +101,48 @@
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig1.svg" width="1080" height="590" loading="lazy" alt="Salicylic acid and aspirin side by side; the phenolic −OH of salicylic acid is highlighted, and so is the acetyl ester of aspirin."></div>
-      <figcaption><b>Figure 1.</b> Structural comparison of salicylic acid and acetylsalicylic acid (aspirin), highlighting the replaced hydroxyl group. <span class="cap">Replacing the phenolic −OH group of salicylic acid with an acetyl ester forms aspirin.</span> <span class="credit">Credit: Created by the author using chemical structure data from PubChem (National Center for Biotechnology Information [NCBI]).</span></figcaption>
+      <figcaption><b>Figure 1.</b> Structural comparison of salicylic acid and acetylsalicylic acid (aspirin), highlighting the replaced hydroxyl group. <span class="cap">Replacing the phenolic −OH group of salicylic acid with an acetyl ester forms aspirin.</span> <span class="credit">Credit: Created by the author using chemical structure data from PubChem (National Center for Biotechnology Information [NCBI], n.d.).</span></figcaption>
     </figure>
     <p class="disclaimer">This website is intended as an aid to understanding only. It is not intended to provide any medical recommendation or advice.</p>
     <a class="see3d" href="../index.html?mode=explore" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>Rotate and manipulate aspirin in Explore mode.</span></a>
   </div>
 </section>
 
-<!-- The arch rises with the questions title, then becomes the mist background of the question list. -->
-<section class="arch" aria-labelledby="roadmapTitle" data-theme="paper">
+<!-- The arch rises, then becomes the mist background of the folded question list. -->
+<section class="arch" aria-hidden="true" data-theme="paper">
   <div class="arch-pin">
     <img class="arch-mol" src="img/aspirin-arch.webp" width="979" height="1015" alt="" aria-hidden="true">
     <div class="arch-dome">
-      <svg class="arch-text" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="arcPath" d="M110.3 275 A450 450 0 0 1 889.7 275"/></defs><text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">Summary of Questions to be Answered</textPath></text></svg>
     </div>
   </div>
 </section>
 <section class="roadmap" id="roadmap" data-theme="mist">
   <div class="wrap">
-    <h2 class="sr-only" id="roadmapTitle">Summary of Questions to be Answered</h2>
-    <div class="qcols qcols-one">
-      <div>
-        <p class="label wide">Secondary Questions:</p>
-        <ol class="qlist" start="6">
-          <li><a href="#cox"><span class="qn">6</span><span>Which amino-acid residue in cyclooxygenase is acetylated by aspirin, and which covalent bond should the 3D reaction animation show?</span></a></li>
-          <li><a href="#cox"><span class="qn">7</span><span>How does acetylation change the shape and chemical behaviour of the cyclooxygenase active site, affecting arachidonic acid binding?</span></a></li>
-          <li><a href="#cox"><span class="qn">8</span><span>How can the interactive sequence connect COX inhibition to lower prostaglandin production and then to reduced pain, fever, and inflammation?</span></a></li>
-          <li><a href="#body"><span class="qn">9</span><span>How are aspirin and salicylic acid absorbed, hydrolyzed, and metabolized after oral administration, and which stages should the website diagram show?</span></a></li>
-          <li><a href="#risks"><span class="qn">10</span><span>How should the model compare platelets and stomach cells to explain why irreversible COX inhibition reduces clotting but can increase stomach-bleeding risk?</span></a></li>
-        </ol>
+    <details class="qfold">
+      <summary><span class="qfold-title">Summary of Questions to be Answered</span><span class="qfold-ico" aria-hidden="true"></span></summary>
+      <div class="qcols">
+        <div>
+          <p class="label wide">Primary Questions:</p>
+          <ol class="qlist">
+            <li><a href="#structure"><span class="qn">1</span><span>How do aspirin's molecular structure and functional groups determine its physical and chemical properties, including acidity, solubility, polarity, and stability?</span></a></li>
+            <li><a href="#making"><span class="qn">2</span><span>How is aspirin synthesized from salicylic acid, and how do reaction conditions, purification methods, and measurements of purity affect the final product?</span></a></li>
+            <li><a href="#cox"><span class="qn">3</span><span>What molecular reaction occurs between aspirin and cyclooxygenase enzymes, and how does this change prostaglandin and thromboxane production?</span></a></li>
+            <li><a href="#body"><span class="qn">4</span><span>How do aspirin's ionization, hydrolysis, absorption, and metabolism affect where it acts and how long its effects last in the body?</span></a></li>
+            <li><a href="#risks"><span class="qn">5</span><span>How does aspirin's chemistry explain both its medical uses and its adverse effects, including stomach bleeding and reduced platelet aggregation?</span></a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="label wide">Secondary Questions:</p>
+          <ol class="qlist" start="6">
+            <li><a href="#cox"><span class="qn">6</span><span>Which amino-acid residue in cyclooxygenase is acetylated by aspirin, and which covalent bond should the 3D reaction animation show?</span></a></li>
+            <li><a href="#cox"><span class="qn">7</span><span>How does acetylation change the shape and chemical behaviour of the cyclooxygenase active site, affecting arachidonic acid binding?</span></a></li>
+            <li><a href="#cox"><span class="qn">8</span><span>How can the interactive sequence connect COX inhibition to lower prostaglandin production and then to reduced pain, fever, and inflammation?</span></a></li>
+            <li><a href="#body"><span class="qn">9</span><span>How are aspirin and salicylic acid absorbed, hydrolyzed, and metabolized after oral administration, and which stages should the website diagram show?</span></a></li>
+            <li><a href="#risks"><span class="qn">10</span><span>How should the model compare platelets and stomach cells to explain why irreversible COX inhibition reduces clotting but can increase stomach-bleeding risk?</span></a></li>
+          </ol>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -151,7 +162,7 @@
 
     <div class="prose">
       <h3 data-split>Identification and Effect of Functional Groups</h3>
-      <p>A functional group is a collection of atoms with characteristic reactivity, which can be used to predict reactions of an organic molecule. There are 3 principal areas of interest in aspirin, C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> (molar mass 180.16 g/mol): (NCBI)</p>
+      <p>A functional group is a collection of atoms with characteristic reactivity, which can be used to predict reactions of an organic molecule. There are 3 principal areas of interest in aspirin, C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> (molar mass 180.16 g/mol): (NCBI, n.d.)</p>
       <ul class="list">
         <li><b>Benzene ring:</b> nonpolar region</li>
         <li><b>-COOH:</b> consists of C=O and O-H, each of which will have a polar bond, that is, shared electrons drawn closer to the more electronegative atom</li>
@@ -161,23 +172,23 @@
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig2.svg" width="1200" height="620" loading="lazy" alt="Aspirin with δ− on its four oxygens, δ+ on the carbonyl carbons and the acid hydrogen, dashed hydrogen-bonding sites around the oxygens, and a shaded nonpolar ring."></div>
-      <figcaption><b>Figure 2.</b> Map of polar covalent bonds and hydrogen-bonding sites on an aspirin molecule. <span class="cap">Partial negative charges (δ−) on carbonyl and hydroxyl oxygens allow hydrogen bonding, while the aromatic ring remains nonpolar.</span> <span class="credit">Credit: Created by the author using molecular geometry data from PubChem (NCBI).</span></figcaption>
+      <figcaption><b>Figure 2.</b> Map of polar covalent bonds and hydrogen-bonding sites on an aspirin molecule. <span class="cap">Partial negative charges (δ−) on carbonyl and hydroxyl oxygens allow hydrogen bonding, while the aromatic ring remains nonpolar.</span> <span class="credit">Credit: Created by the author using molecular geometry data from PubChem (NCBI, n.d.).</span></figcaption>
     </figure>
 
     <div class="prose">
       <h3 data-split>Hybridization, Molecular Geometry and Types of Bonds</h3>
       <p>The number of electron groups surrounding an atom allows its hybridization and approximate geometry and bond angles to be predicted. 3 groups corresponds to sp<sup>2</sup> hybridization, approximately 120° bond angles and trigonal planar shape; 4 groups corresponds to sp<sup>3</sup>, approximately 109.5° and tetrahedral shape.</p>
-      <p>There are therefore 10 sp<sup>2</sup> and 3 sp<sup>3</sup> atoms in aspirin (NCBI).</p>
+      <p>There are therefore 10 sp<sup>2</sup> and 3 sp<sup>3</sup> atoms in aspirin (NCBI, n.d.).</p>
       <ul class="list">
         <li><b>10 sp<sup>2</sup>:</b> 6 C atoms of the benzene ring, 2 C=O carbon atoms, and 2 C=O oxygen atoms (1 attached atom, 2 lone pairs).</li>
         <li><b>3 sp<sup>3</sup>:</b> C atom of CH<sub>3</sub> group (4 attached atoms, no lone pairs), O atom of -OH group and O atom singly bonded to 2 C atoms (each O has 2 attached atoms and 2 lone pairs).</li>
       </ul>
-      <p>There are a total of 21 σ bonds and 5 π bonds: 1 π bond associated with each of the 2 C=O groups, and 3 spread evenly over all 6 C atoms of the benzene ring (NCBI). All C-C lengths within the benzene ring are thus identical, and intermediate between single and double, that is, 1.5 bonds.</p>
+      <p>There are a total of 21 σ bonds and 5 π bonds: 1 π bond associated with each of the 2 C=O groups, and 3 spread evenly over all 6 C atoms of the benzene ring (NCBI, n.d.). All C-C lengths within the benzene ring are thus identical, and intermediate between single and double, that is, 1.5 bonds.</p>
       <p>These features are important when considering how aspirin reacts within the COX enzyme. Most atoms lie in one plane, allowing it to fit within the tight channel leading to the active site (Lucido et al., 2016). Also, the C atom of the -COCH<sub>3</sub> group is sp<sup>2</sup>, planar and strongly δ<sup>+</sup>, allowing easy approach of the O atom of Ser530. Following formation of an additional bond to this O atom, it will be sp<sup>3</sup> and tetrahedral, before losing the original bond to the salicylic acid moiety, reverting to sp<sup>2</sup> and forming a C=O group (Lucido et al., 2016).</p>
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig2b.svg" width="1200" height="620" loading="lazy" alt="Aspirin's skeletal formula with ten atoms marked sp2 and three marked sp3."></div>
-      <figcaption><b>Figure 2B.</b> Structural formula of aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>) with all 13 carbon and oxygen atoms labelled as sp<sup>2</sup> or sp<sup>3</sup> using the electron-group counting method. <span class="cap">Ten sp<sup>2</sup> atoms keep the aromatic ring and carbonyl regions planar, while three sp<sup>3</sup> atoms introduce tetrahedral angles at the methyl and single-bonded oxygen sites.</span> <span class="credit">Credit: Created by the author using molecular structure data from PubChem (NCBI) and VSEPR electron-group rules.</span></figcaption>
+      <figcaption><b>Figure 2B.</b> Structural formula of aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>) with all 13 carbon and oxygen atoms labelled as sp<sup>2</sup> or sp<sup>3</sup> using the electron-group counting method. <span class="cap">Ten sp<sup>2</sup> atoms keep the aromatic ring and carbonyl regions planar, while three sp<sup>3</sup> atoms introduce tetrahedral angles at the methyl and single-bonded oxygen sites.</span> <span class="credit">Credit: Created by the author using molecular structure data from PubChem (NCBI, n.d.) and VSEPR electron-group rules.</span></figcaption>
     </figure>
 
     <div class="prose">
@@ -356,7 +367,7 @@
     </div>
     <figure class="fig" data-reveal>
       <div class="plate"><img src="fig/fig9.svg" width="1200" height="580" loading="lazy" alt="Flow diagram: esterases turn aspirin into salicylate in 15 to 20 minutes; the liver conjugates salicylate with glycine or glucuronic acid; the kidneys excrete the products and unchanged salicylate in urine."></div>
-      <figcaption><b>Figure 9.</b> Metabolic pathway diagram showing aspirin hydrolysis to salicylate followed by hepatic conjugation and renal excretion. <span class="cap">Esterases cleave aspirin within 15 to 20 minutes, while liver enzymes convert salicylate into water-soluble conjugates for urine elimination.</span> <span class="credit">Credit: Adapted from Needs &amp; Brooks (1985) and Arif &amp; Aggarwal (2026).</span></figcaption>
+      <figcaption><b>Figure 9.</b> Metabolic pathway diagram showing aspirin hydrolysis to salicylate followed by hepatic conjugation and renal excretion. <span class="cap">Esterases cleave aspirin, while liver enzymes convert salicylate into water-soluble conjugates for urine elimination.</span> <span class="credit">Credit: Adapted from Needs &amp; Brooks (1985) and Arif &amp; Aggarwal (2026).</span></figcaption>
     </figure>
     <a class="see3d" href="../index.html?mode=body&amp;step=hydrolysis" target="_blank" rel="noopener"><span class="see3d-ico" aria-hidden="true"></span><span>Open In the body mode to watch esterases cleave its acetyl group.</span></a>
   </div>
@@ -380,7 +391,7 @@
       <div class="prose" data-reveal>
         <h3 data-split>Why Low-Dose Aspirin Prevents Clots</h3>
         <p>Blood platelets are small cell fragments that help form clots when blood vessels are damaged. Platelets use COX-1 to convert arachidonic acid into thromboxane A<sub>2</sub> (TXA<sub>2</sub>), a signalling lipid that makes platelets sticky and causes them to clump together (Arif &amp; Aggarwal, 2026).</p>
-        <p>When aspirin irreversibly acetylates Ser530 on platelet COX-1, TXA<sub>2</sub> synthesis stops (Arif &amp; Aggarwal, 2026). Mature platelets lack a cell nucleus and DNA, so they cannot transcribe genes or synthesize new COX-1 proteins (Arif &amp; Aggarwal, 2026). Even though intact aspirin disappears from blood within 15 to 20 minutes (Needs &amp; Brooks, 1985), an affected platelet remains unable to produce TXA<sub>2</sub> for its entire 7 to 10 day lifespan until the bone marrow releases fresh platelets (Arif &amp; Aggarwal, 2026). This explains why daily low-dose aspirin (81 mg) is prescribed to reduce heart attack and ischemic stroke risk in high-risk patients (Arif &amp; Aggarwal, 2026; MedlinePlus, 2025).</p>
+        <p>When aspirin irreversibly acetylates Ser530 on platelet COX-1, TXA<sub>2</sub> synthesis stops (Arif &amp; Aggarwal, 2026). Mature platelets lack a cell nucleus and DNA, so they cannot transcribe genes or synthesize new COX-1 proteins (Arif &amp; Aggarwal, 2026). Even though intact aspirin disappears from blood (Needs &amp; Brooks, 1985), an affected platelet remains unable to produce TXA<sub>2</sub> for its entire 7 to 10 day lifespan until the bone marrow releases fresh platelets (Arif &amp; Aggarwal, 2026). This explains why daily low-dose aspirin (81 mg) is prescribed to reduce heart attack and ischemic stroke risk in high-risk patients (Arif &amp; Aggarwal, 2026; MedlinePlus, 2025).</p>
       </div>
       <div class="prose" data-reveal>
         <h3 data-split>Why Aspirin Can Cause Stomach Bleeding</h3>
@@ -423,7 +434,7 @@
       <li>Feldman, M., Shewmake, K., &amp; Cryer, B. (2000). Time course inhibition of gastric and platelet COX activity by acetylsalicylic acid in humans. <i>American Journal of Physiology-Gastrointestinal and Liver Physiology, 279</i>(5), G1113–G1120. <a href="https://doi.org/10.1152/ajpgi.2000.279.5.g1113">https://doi.org/10.1152/ajpgi.2000.279.5.g1113</a></li>
       <li>Lucido, M. J., Orlando, B. J., Vecchio, A. J., &amp; Malkowski, M. G. (2016). Crystal structure of aspirin-acetylated human cyclooxygenase-2: Insight into the formation of products with reversed stereochemistry. <i>Biochemistry, 55</i>(8), 1226–1238. <a href="https://doi.org/10.1021/acs.biochem.5b01378">https://doi.org/10.1021/acs.biochem.5b01378</a></li>
       <li>MedlinePlus. (2025, November 15). <i>Aspirin</i>. National Library of Medicine. <a href="https://medlineplus.gov/druginfo/meds/a682878.html">https://medlineplus.gov/druginfo/meds/a682878.html</a></li>
-      <li>National Center for Biotechnology Information. <i>PubChem compound summary for CID 2244, Aspirin</i>. National Library of Medicine. <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244">https://pubchem.ncbi.nlm.nih.gov/compound/2244</a></li>
+      <li>National Center for Biotechnology Information. (n.d.). <i>PubChem compound summary for CID 2244, Aspirin</i>. National Library of Medicine. Retrieved December 16, 2026, from <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244">https://pubchem.ncbi.nlm.nih.gov/compound/2244</a></li>
       <li>Needs, C. J., &amp; Brooks, P. M. (1985). Clinical pharmacokinetics of the salicylates. <i>Clinical Pharmacokinetics, 10</i>(2), 164–177. <a href="https://doi.org/10.2165/00003088-198510020-00004">https://doi.org/10.2165/00003088-198510020-00004</a></li>
       <li>RCSB Protein Data Bank. (2016). <i>5F19: The crystal structure of aspirin acetylated human cyclooxygenase-2</i>. <a href="https://www.rcsb.org/structure/5F19">https://www.rcsb.org/structure/5F19</a></li>
       <li>Vane, J. R. (1971). Inhibition of prostaglandin synthesis as a mechanism of action for aspirin-like drugs. <i>Nature New Biology, 231</i>(25), 232–235. <a href="https://doi.org/10.1038/newbio231232a0">https://doi.org/10.1038/newbio231232a0</a></li>

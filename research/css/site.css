@@ -285,6 +285,19 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 .qlist a, .qlist .qrow { display: grid; grid-template-columns: 2.4em 1fr; gap: 18px; padding: 22px 0; text-decoration: none; font-size: 16.5px; line-height: 1.5; }
 .qlist .qn { font: 400 40px/0.9 var(--serif); }
 .qlist a:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+/* The questions stay on the page for marking but folded: one quiet row that opens to both lists. */
+.qfold { border-top: 1px solid rgba(21, 32, 58, 0.25); border-bottom: 1px solid rgba(21, 32, 58, 0.25); }
+.qfold summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 0; cursor: pointer; list-style: none; }
+.qfold summary::-webkit-details-marker { display: none; }
+.qfold summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.qfold-title { font: 400 clamp(26px, 3.2vw, 50px)/1 var(--serif); text-transform: uppercase; letter-spacing: 0.004em; }
+.qfold-ico { position: relative; flex: none; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; transition: background-color 0.3s, color 0.3s; }
+.qfold-ico::before, .qfold-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
+.qfold-ico::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.qfold[open] .qfold-ico::after { transform: translate(-50%, -50%) rotate(0deg); }
+.qfold summary:hover .qfold-ico { background: var(--ink); color: var(--mist); }
+.qfold .qcols { padding: 1vh 0 6vh; }
+@media (prefers-reduced-motion: reduce) { .qfold-ico, .qfold-ico::after { transition: none; } }
 
 /* ---------- Making: staggered title ---------- */
 .stagger-head { position: relative; min-height: 112vh; margin-bottom: -6vh; }
