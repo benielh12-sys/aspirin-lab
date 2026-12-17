@@ -3877,6 +3877,7 @@ document.addEventListener('keydown', (e) => {
   }
   const onButton = tag === 'BUTTON';
   switch (k) {
+    case 'PageDown': case 'PageUp': { const d = k === 'PageDown' ? 1 : -1; toast(`${d > 0 ? 'Next' : 'Back'} · ${nav(d)}`); e.preventDefault(); break; }
     case '1': setMode('explore'); break;
     case '2': setMode('bonding'); break;
     case '3': setMode('groups'); break;
@@ -4258,13 +4259,17 @@ function nav(dir) {
     const i = BODY_ORDER.indexOf(state.bodyStep) + dir;
     if (i >= 0 && i < BODY_ORDER.length) { setBodyStep(BODY_ORDER[i]); return `In the body · ${BODY[state.bodyStep].title}`; }
   }
-  const next = MODE_ORDER[clamp(MODE_ORDER.indexOf(m) + dir, 0, MODE_ORDER.length - 1)];
+  const mi = MODE_ORDER.indexOf(m);
+  if (mi + dir < 0) return 'This is the start';
+  if (mi + dir >= MODE_ORDER.length) return 'That was the last step · swipe right to go back';
+  const next = MODE_ORDER[mi + dir];
   // Arriving from the right starts at the mode's last step, so swiping back retraces the way you came.
   if (next === 'body' && next !== m) state.bodyStep = BODY_ORDER.at(dir < 0 ? -1 : 0);
   setMode(next);
   if (next === 'bonding') setConcept(CONCEPT_ORDER.at(dir < 0 ? -1 : 0));
   if (next === 'groups') setGroup(GROUP_ORDER.at(dir < 0 ? -1 : 0));
   if (next === 'transfer' && dir < 0 && m !== 'transfer') { goStage(STAGES.length - 1); return `Stage ${STAGES.length}: ${STAGES.at(-1).title}`; }
+  if (next === 'transfer') return `Acetyl transfer · Stage 1: ${STAGES[0].title}`;
   return next === 'bonding' ? `Bonding · ${CONCEPTS[state.concept].title}` : next === 'groups' ? `Functional groups · ${GROUPS[state.group].name}`
     : next === 'body' ? `In the body · ${BODY[state.bodyStep].title}` : MODE_NAMES[next];
 }
@@ -4375,22 +4380,27 @@ function handActions(visible, now) {
       }
     }
   }
-  while (hs.rotHist.length && now - hs.rotHist[0].t > 400) hs.rotHist.shift();
+  // The swipe window spans about four tracking updates (never under 0.4 s), so a quick flick still counts on a
+  // busy laptop where hand tracking manages only a few updates a second.
+  const slow = hs.fps > 0 && hs.fps < 10;
+  const swipeWin = slow ? clamp(4000 / hs.fps, 400, 900) : 400;
+  while (hs.rotHist.length && now - hs.rotHist[0].t > swipeWin) hs.rotHist.shift();
 
   // Swipe: a quick sideways sweep. Any open-ish hand counts (a fast hand blurs, so its shape is often misread), but
   // not a pinch or a fist. Straight after a swipe, a sweep back the other way is only your hand coming back, so
   // it is ignored for a moment.
   h.hist.push({ x: h.palm.x, y: h.palm.y, t: now, open: h.gesture === 'Open palm' || h.gesture === 'Hand' });
-  while (h.hist.length && now - h.hist[0].t > 400) h.hist.shift();
-  if (!grabbing(h) && now > h.swipeReadyAt && h.hist.length >= 4) {
+  while (h.hist.length && now - h.hist[0].t > swipeWin) h.hist.shift();
+  if (!grabbing(h) && now > h.swipeReadyAt && h.hist.length >= (slow ? 3 : 4)) {
     const b = h.hist[h.hist.length - 1];
     let a = h.hist[0];
-    for (const e of h.hist) if (Math.abs(b.x - e.x) > Math.abs(b.x - a.x)) a = e;
+    // The sweep starts at the last moment the hand was at its far point, so a pause before it doesn't dilute its speed.
+    for (const e of h.hist) if (e !== b && Math.abs(b.x - e.x) >= Math.abs(b.x - a.x)) a = e;
     const dx = b.x - a.x, dy = b.y - a.y, dir = dx < 0 ? 1 : -1;
     const speed = Math.abs(dx) / Math.max((b.t - a.t) / 1000, 0.05);
     const openShare = h.hist.filter((e) => e.open).length / h.hist.length;
     const comingBack = dir !== hs.swipe.dir && now - hs.swipe.t < 1100;
-    if (Math.abs(dx) > 0.2 && Math.abs(dy) < Math.abs(dx) * 0.7 && speed > 0.8 && openShare >= 0.5 && !comingBack) {
+    if (Math.abs(dx) > 0.2 && Math.abs(dy) < Math.abs(dx) * 0.7 && speed > (slow ? 0.65 : 0.8) && openShare >= 0.5 && !comingBack) {
       if (tut.open) {
         // In the guide, swipes turn its pages.
         tutPractice('swipe');
