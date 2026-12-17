@@ -3959,8 +3959,7 @@ class HandTracker {
     this.video = video;
     this.onResult = onResult;
     this.running = false;
-    this.busy = false;
-    this.busySince = 0;
+    this.inFlight = null; // timestamp of the one camera frame the worker is working on
     this.mode = null;
   }
   async start() {
@@ -3993,7 +3992,14 @@ class HandTracker {
         const m = e.data;
         if (m.type === 'ready') { clearTimeout(timeout); this.abortInit = null; this.worker = w; this.delegate = m.delegate; resolve(); }
         else if (m.type === 'error') { clearTimeout(timeout); this.abortInit = null; w.terminate(); reject(new Error(m.message)); }
-        else if (m.type === 'result') { this.busy = false; if (this.running) { this.onResult(m, performance.now()); this.pump(); } }
+        else if (m.type === 'result') {
+          // Only the frame being waited for sends the next one. A late answer to a frame that was given up on is
+          // dropped, so a freeze can never leave extra frames queued in the worker: each queued frame adds a whole
+          // model run of delay, and the queue never drained, so the lag grew with every hiccup.
+          if (m.ts !== this.inFlight) return;
+          this.inFlight = null;
+          if (this.running) { this.onResult(m, performance.now()); this.pump(); }
+        }
       };
       w.onerror = (e) => { clearTimeout(timeout); w.terminate(); reject(e); };
       w.postMessage({ type: 'init', ...MP, prefer: PREFER_DELEGATE });
@@ -4022,24 +4028,22 @@ class HandTracker {
     const v = this.video;
     if (v.readyState < 2 || v.currentTime === this.lastTime) return;
     const now = performance.now();
-    if (this.busy && now - this.busySince > 1000) this.busy = false;
-    if (this.busy) return;
+    // One frame at a time. A frame still out after 4 s is taken as lost, so tracking can't stall for good.
+    if (this.inFlight !== null && now - this.inFlight < 4000) return;
     this.lastTime = v.currentTime;
-    this.busy = true;
-    this.busySince = now;
     if (this.mode === 'worker') {
+      const ts = this.inFlight = now;
       const w = Math.min(400, v.videoWidth || 400);
       const h = Math.round(w * ((v.videoHeight || 360) / (v.videoWidth || 480)));
       createImageBitmap(v, { resizeWidth: w, resizeHeight: h, resizeQuality: 'low' })
         .catch(() => createImageBitmap(v))
-        .then((bmp) => this.worker.postMessage({ type: 'frame', bitmap: bmp, ts: now }, [bmp]))
-        .catch(() => { this.busy = false; });
+        .then((bmp) => this.worker.postMessage({ type: 'frame', bitmap: bmp, ts }, [bmp]))
+        .catch(() => { if (this.inFlight === ts) this.inFlight = null; });
     } else {
       try {
         const r = this.landmarker.detectForVideo(v, now);
         this.onResult({ landmarks: r.landmarks, handedness: r.handedness.map((h) => h[0]?.categoryName || 'Right'), ts: now }, performance.now());
       } catch (err) { console.error(err); }
-      this.busy = false;
     }
   }
   stop() {
