@@ -1080,10 +1080,13 @@ const QUALITY = [
 // ?quality=N pins a level (for testing). Otherwise start sharp and let the governor adapt; it waits a few
 // seconds first because start-up (compiling, loading the hand model) is briefly slow on every machine.
 const pinnedQuality = new URLSearchParams(location.search).get('quality');
+// Big Retina screens start one notch lighter: full 2x with bloom is more than most laptop GPUs can hold at 60 fps,
+// and starting there meant a few laggy seconds and a visible hitch at every step down.
+const bigScreen = innerWidth * innerHeight * Math.min(window.devicePixelRatio || 1, 2) ** 2 > 2.5e6;
 const perf = {
-  level: pinnedQuality !== null ? clamp(Number(pinnedQuality) || 0, 0, 4) : coarse ? 2 : 0,
+  level: pinnedQuality !== null ? clamp(Number(pinnedQuality) || 0, 0, 4) : coarse ? 2 : bigScreen ? 1 : 0,
   pinned: pinnedQuality !== null,
-  sum: 0, n: 0, windowStart: performance.now(), lastChange: performance.now() + 5000, good: 0, upAfter: 6,
+  sum: 0, n: 0, windowStart: performance.now(), lastChange: performance.now() + 5000, good: 0, upAfter: 6, failedUps: 0,
 };
 const pixelRatio = () => Math.min(window.devicePixelRatio || 1, QUALITY[perf.level].pr);
 renderer.setPixelRatio(pixelRatio());
@@ -1139,9 +1142,12 @@ function trackPerf(frameMs, now) {
   perf.sum = 0; perf.n = 0; perf.windowStart = now;
   if (perf.pinned || document.hidden || now < perf.lastChange) return;
   if (avg > 21 && perf.level < QUALITY.length - 1) {
-    if (perf.triedUp) perf.upAfter = Math.min(perf.upAfter * 2, 96);
+    // A sharper level that didn't hold: after two such tries, stay put, because every switch costs a stutter.
+    if (perf.triedUp) { perf.upAfter = Math.min(perf.upAfter * 2, 96); if (++perf.failedUps >= 2) perf.upAfter = Infinity; }
     perf.triedUp = false;
-    perf.level++; perf.lastChange = now + 1500; perf.good = 0; applyQuality();
+    // Far too slow (under ~30 fps): skip a level, so it reaches a smooth setting in one stutter instead of two.
+    perf.level = Math.min(QUALITY.length - 1, perf.level + (avg > 33 ? 2 : 1));
+    perf.lastChange = now + 1500; perf.good = 0; applyQuality();
   } else if (avg < 17.6 && perf.level > 0) {
     if (++perf.good >= perf.upAfter) { perf.level--; perf.triedUp = true; perf.lastChange = now + 3000; perf.good = 0; applyQuality(); }
   } else perf.good = 0;
