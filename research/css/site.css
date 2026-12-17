@@ -239,7 +239,7 @@ main > section { position: relative; padding-left: var(--rail); padding-right: v
 /* Captions line up with the text column. */
 .fig figcaption { margin-top: 18px; padding-left: calc((100% - 8vw) * 3 / 11 + 4vw); max-width: calc((100% - 8vw) * 10 / 11 + 4vw); font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
 .fig figcaption b { font-family: var(--wide); font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-right: 6px; }
-.fig figcaption .credit { display: block; margin-top: 6px; font-style: italic; }
+.fig figcaption .credit { font-style: italic; }
 .fig-narrow .plate { max-width: 820px; margin: 0 auto; }
 .fig-narrow figcaption { max-width: none; }
 
